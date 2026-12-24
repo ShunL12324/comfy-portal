@@ -48,15 +48,6 @@ Comfy Portal is an independent mobile client application that provides an interf
   - Ensuring they have the right to use and operate ComfyUI servers
   - Understanding and following the terms of the GPLv3 license for their ComfyUI installation
 
-## Notifications
-
-- We may send you App-related notices, announcements, and updates through:
-  - In-App notifications
-  - Email communications
-  - App Store updates
-- By using the App, you consent to receive such communications from us
-- Critical updates about security or terms changes will be sent via email
-
 ## 3. License Scope
 
 The license granted is:
@@ -149,7 +140,7 @@ Users must understand and agree that:
 ### Other Services
 
 - The App may use our web services for displaying documentation
-- System-level services (like crash reporting) are handled by your device's operating system
+- When the App crashes, it sends a report to Sentry. Our [Privacy Policy](/privacy) says what the report contains
 - You must comply with applicable third-party terms when using the App
 
 ## 9. Intellectual Property
@@ -182,7 +173,6 @@ We, not Apple, are responsible for addressing any claims relating to the App or 
 - Product liability claims
 - Any claim that the App fails to conform to legal or regulatory requirements
 - Claims arising under consumer protection, privacy, or similar legislation
-- Claims in connection with the use of the HealthKit and HomeKit frameworks
 
 ## 12. Legal Compliance
 
@@ -205,30 +195,7 @@ We shall not be liable for:
 - Data usage or carrier charges
 - Loss of local data or settings
 
-## 14. Subscriptions and Payments
-
-### Subscription Terms
-
-- Subscription features and pricing will be clearly indicated in the App
-- Subscriptions automatically renew unless cancelled at least 24 hours before the end of the current period
-- Payment will be charged to your Apple ID account at confirmation of purchase
-- Your account will be charged for renewal within 24 hours prior to the end of the current period
-
-### Subscription Management
-
-- You can manage and cancel your subscription through your Apple ID account settings
-- Cancellation will take effect at the end of the current subscription period
-- No refunds will be provided for the unused portion of the current subscription period
-- Any unused portion of a free trial period will be forfeited when purchasing a subscription
-
-### Price Changes
-
-- We reserve the right to change subscription prices
-- Price changes will be notified to users in advance
-- Price changes will take effect at the next subscription renewal
-- You will have the opportunity to review and accept the new price, or cancel your subscription
-
-## 15. Termination
+## 14. Termination
 
 ### Our Termination Rights
 
@@ -245,7 +212,6 @@ Upon termination:
 
 - Your right to use the App will immediately cease
 - You are responsible for backing up your local data
-- You may lose access to any subscription features
 - Certain provisions of these Terms will continue to remain in effect
 
 ### Surviving Provisions
@@ -257,20 +223,19 @@ The following sections survive termination:
 - Governing Law
 - Any other provisions meant to survive termination
 
-## 16. Modifications to Service
+## 15. Modifications to Service
 
 We reserve the right to:
 
 - Modify or discontinue the App at any time
 - Update these terms of service
 - Require you to accept updated terms to continue using the App
-- Change the pricing of any paid features with appropriate notice
 
-## 17. Third Party Beneficiary
+## 16. Third Party Beneficiary
 
 You acknowledge and agree that Apple and its subsidiaries are third-party beneficiaries of this agreement. Upon your acceptance of these terms, Apple will have the right (and will be deemed to have accepted the right) to enforce these terms against you as a third-party beneficiary.
 
-## 18. Severability
+## 17. Severability
 
 If any provision of these Terms is found to be unenforceable or invalid:
 
@@ -278,15 +243,15 @@ If any provision of these Terms is found to be unenforceable or invalid:
 - The remaining provisions will continue in full force and effect
 - The invalid or unenforceable portion will be deemed superseded by a valid, enforceable provision that most closely matches the intent of the original provision
 
-## 19. Entire Agreement
+## 18. Entire Agreement
 
 These Terms constitute the entire agreement between you and us regarding your use of the App, and supersede and replace any prior agreements we might have had between us regarding the App. No waiver of any part of these Terms will be deemed a further or continuing waiver of such term or any other term.
 
-## 20. Governing Law
+## 19. Governing Law
 
-These terms shall be governed by and construed in accordance with the laws of the jurisdiction in which the App developers operate, without regard to its conflict of law provisions.
+These terms shall be governed by and construed in accordance with the laws of the jurisdiction where the developer, Lotusfino Inc., is located, without regard to its conflict of law provisions.
 
-## 21. Developer Information and Contact
+## 20. Developer Information and Contact
 
 For any questions, support, complaints, or claims regarding the App, please contact us:
 

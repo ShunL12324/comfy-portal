@@ -41,7 +41,7 @@
 
 | Feature | Description |
 | :--- | :--- |
-| **Native Experience** | Built with React Native and Expo for a smooth, responsive native feel. |
+| **Native Experience** | Built for a smooth, responsive native feel. |
 | **Real-time Monitor** | Watch generation progress step-by-step and preview results instantly. Jobs keep running when you leave the screen or background the app, and are picked back up when you return. |
 | **Seamless Connect** | Connect to local (LAN) or remote (Cloud/RunPod) ComfyUI instances. |
 | **Workflow Manager** | View, manage, and execute your workflows on the go — import from a file, a URL or the clipboard, or sync them straight from your server. |

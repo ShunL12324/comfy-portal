@@ -4,7 +4,7 @@ lang: zh
 
 # Comfy Portal 文档
 
-欢迎来到 Comfy Portal 的官方文档。Comfy Portal 是一款 iPhone 与 iPad 原生 App，用来连接您自己的 ComfyUI 服务器。
+欢迎来到 Comfy Portal 的官方文档。Comfy Portal 是一款 iPhone 与 iPad App，用来连接您自己的 ComfyUI 服务器。
 
 ## 快速入门
 
@@ -28,6 +28,6 @@ lang: zh
 如果您在使用过程中遇到任何问题或需要帮助，请通过以下方式联系我们：
 
 - 电子邮件：liushun0574@gmail.com
-- GitHub Issues：[提交问题](https://github.com/ShunL12324/issues)
+- GitHub Issues：[提交问题](https://github.com/ShunL12324/comfy-portal/issues)
 
 [English Version](/) 

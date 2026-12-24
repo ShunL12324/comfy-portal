@@ -6,7 +6,7 @@ lang: en
 
 [中文文档](/zh/)
 
-Welcome to the official documentation for Comfy Portal. Comfy Portal is a native app for iPhone and iPad that connects to your own ComfyUI servers.
+Welcome to the official documentation for Comfy Portal. Comfy Portal is an app for iPhone and iPad that connects to your own ComfyUI servers.
 
 ## Getting Started
 
@@ -30,4 +30,4 @@ Choose one of the following guides to get started with Comfy Portal:
 If you encounter any issues or need assistance:
 
 - Email: liushun0574@gmail.com
-- GitHub Issues: [Submit an issue](https://github.com/ShunL12324/issues)
+- GitHub Issues: [Submit an issue](https://github.com/ShunL12324/comfy-portal/issues)

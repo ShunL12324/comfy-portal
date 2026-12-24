@@ -12,7 +12,7 @@ export default defineConfig({
       { icon: 'github', link: 'https://github.com/ShunL12324/comfy-portal' }
     ],
     footer: {
-      message: 'Released under the MIT License.',
+      message: 'Released under the Comfy Portal Source Available License.',
       copyright: 'Copyright © 2026 Lotusfino Inc.'
     }
   },
