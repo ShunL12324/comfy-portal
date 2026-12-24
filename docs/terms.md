@@ -5,7 +5,7 @@ permalink: /terms/
 
 # Terms of Service
 
-Last updated: February 1, 2025
+Last updated: December 25, 2026
 
 ## Definitions
 
@@ -18,7 +18,7 @@ Last updated: February 1, 2025
 
 ## 1. Acceptance of Terms
 
-By downloading, installing, or using Comfy Portal ("the App"), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not use our services. The App is intended for users 17 years of age or older.
+By downloading, installing, or using Comfy Portal ("the App"), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not use our services. The App is intended for users 13 years of age or older.
 
 This agreement is between you and the App developers only, and not with Apple or the ComfyUI project. We, not Apple or ComfyUI, are solely responsible for the App and its content.
 
@@ -104,8 +104,8 @@ You are responsible for:
 
 ## 5. Age Restrictions and Content
 
-- The App is rated 17+ and intended for mature users only
-- Users must be at least 17 years old to use the App
+- The App is rated 13+
+- Users must be at least 13 years old to use the App
 - Users are responsible for:
   - Any mature content they may generate through AI models
   - Complying with local regulations regarding AI content generation
@@ -290,6 +290,6 @@ These terms shall be governed by and construed in accordance with the laws of th
 
 For any questions, support, complaints, or claims regarding the App, please contact us:
 
-- **Email**: aiforsure66@gmail.com
+- **Email**: liushun0574@gmail.com
 
 We will make our best effort to respond to your inquiries within 2 business days.

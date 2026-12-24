@@ -5,125 +5,44 @@ permalink: /privacy/
 
 # Privacy Policy
 
-Last updated: February 23, 2026
+Last updated: December 25, 2026
 
-## Introduction
+Comfy Portal connects your device to ComfyUI servers that you choose. We do not run those servers, and we do not receive your prompts, workflows, pictures or keys.
 
-Welcome to Comfy Portal. We take your privacy seriously and want to be transparent about our practices. Comfy Portal is a utility app designed to help you manage and run your ComfyUI workflows. We believe in data minimalism and user privacy.
+## What stays on your device
 
-## Data Collection
+Server addresses, workflows, results, conversations and settings are stored on your device. In version 2.0 and later, server tokens, API keys and SSH credentials are stored in Keychain. In version 1.1 and earlier, they are kept in the app’s own storage on your device. Deleting a server, a result or a key in the app removes it from the app. Items in Keychain can remain after you delete the app, so remove keys in the app first.
 
-**We do not collect any personal information.** Comfy Portal operates as a standalone tool with all user data stored locally on your device:
+## What we receive: crash reports
 
-- **Server Connections:** Your ComfyUI server addresses are stored locally on your device only
-- **Generated Images:** All images are processed and stored locally
-- **App Settings:** Your preferences and settings are stored locally on your device
+When the app crashes, it sends a report to [Sentry](https://sentry.io/privacy/), which stores it for us. We use it only to fix the app.
 
-### Crash Reporting & Error Monitoring
+- **Version 2.0 and later:** the report contains the technical trace of the crash and the version of iOS and of the app. It contains no names, prompts, pictures, server addresses or keys. The app does not record the screen.
+- **Version 1.1 and earlier:** reports also contain error logs, the device model and, for some sessions, a replay of the screen in which text and pictures are masked.
 
-We use [Sentry](https://sentry.io) to collect anonymous crash reports and error logs to help us improve app stability. Sentry collects:
+Like any internet service, Sentry sees the IP address a report comes from. We do not use it to identify you. Sentry deletes reports after its retention period. To ask for deletion earlier, write to us.
 
-- Crash stack traces and error logs
-- Device information (OS version, device model)
-- App version
-- Session replay on errors (to help reproduce and fix issues)
+We use no analytics and no advertising, and we do not track you.
 
-Sentry does **not** collect:
+## What goes to services you choose
 
-- Personal identifiable information (IP addresses, usernames, etc.)
-- Your ComfyUI workflow content or generated images
-- Server connection credentials
+- **Your ComfyUI server** receives the workflows you run, with their prompts, and the pictures, videos and sound you use as input or upload.
+- **Your AI provider**, if you set one up, receives your messages to Agent, the files and pictures you attach, the workflow in use, details of your server, and what Agent's tools return, such as files and command output. This goes directly from your device, with your own API key. From version 2.0, the app asks for your permission first, and you can withdraw it in Settings, under AI Provider.
+- **Hugging Face and Civitai** receive the token you saved for them when you check it or download a model.
+- **Your own computer**, if you set up SSH, receives the commands that Agent runs, and a Hugging Face or Civitai token when it downloads a model that needs one.
+- **Other websites** receive a request when you ask Agent to fetch something from them.
 
-For more information, see [Sentry's Privacy Policy](https://sentry.io/privacy/).
+Each of these has its own privacy policy and decides how long it keeps your data. Use servers and providers you trust. You can remove a server, a provider or a key in the app at any time.
 
-## Local Storage
+## Permissions
 
-All data is stored locally on your device:
+- **Local Network:** to reach a ComfyUI server on your network.
+- **Camera and Photos:** to use a picture as input or attach it for Agent, and to save results. A picture you choose is sent to your ComfyUI server or your AI provider, depending on where you use it.
 
-- Server connection information is saved in your device's local storage
-- Generated images are saved to your device's storage
-- App settings and preferences remain on your device
+## Age
 
-We have no access to any of this information as it never leaves your device.
+The app is not intended for people under 13. It contains no AI models, but the models on your server may create content for adults.
 
-## System Crash Reports
+## Changes and contact
 
-In addition to our Sentry integration, please be aware that:
-
-- Your device's operating system (iOS/Android) may collect its own crash reports
-- These system-level crash reports are handled by Apple/Google according to their respective privacy policies
-- You can control system crash reporting settings through your device's settings
-
-## Third-Party Services
-
-The app connects to:
-
-- Your self-hosted ComfyUI servers (as configured by you)
-- [Sentry](https://sentry.io) for anonymous crash reporting and error monitoring
-- Our GitHub Pages for displaying this privacy policy and terms of service
-
-We do not use any analytics services or tracking tools that collect personal data.
-
-## Third-Party Server Usage
-
-**Important Notice About Third-Party Servers:**
-
-- If you choose to connect to a ComfyUI server operated by a third party:
-  - We are not responsible for the privacy practices of that server
-  - Your data (including images and prompts) may be processed, stored, or logged by the third-party server
-  - The third-party server operator may have their own privacy policies and data collection practices
-  - Your prompts might contain personal preferences or sensitive information
-  - We strongly recommend:
-    - Only connecting to servers you trust
-    - Reading the privacy policy of any third-party server you use
-    - Using your own self-hosted server for sensitive content
-    - Being mindful of the personal information you include in your prompts
-  - We cannot guarantee the privacy or security of data transmitted to third-party servers
-
-## Your Data Rights
-
-Since we don't collect any data, there is no need for:
-
-- Data access requests
-- Data deletion requests
-- Data portability
-
-All your data is under your direct control on your device.
-
-## App Permissions
-
-The app requests the following permissions for basic functionality:
-
-- **Photo Library Access:**
-  - To save generated images to your photo library
-  - To set preview images for your workflows
-  - We never upload your photos to any server
-  - All image processing is done locally on your device
-- **Network Access:**
-  - Only used for connecting to your ComfyUI servers
-  - Required for fetching this privacy policy and terms of service from GitHub Pages
-- **Storage Access:**
-  - For saving app settings and workflow configurations locally
-  - For temporary storage of generated images before saving to photo library
-
-## Age Restrictions
-
-Comfy Portal is rated 17+ and is intended for mature users only. This rating reflects:
-
-- The technical nature of the app requiring server infrastructure knowledge
-- The potential mature content that can be generated through AI models
-- The responsibility required in using AI generation tools
-
-The app is not intended for users under 17 years of age. Users must comply with their local age restrictions and regulations regarding AI content generation tools.
-
-## Changes to This Policy
-
-We may update this privacy policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. We will notify you of any material changes by posting the new policy on this page.
-
-## Contact Us
-
-If you have any questions about this privacy policy or our privacy practices, please contact us:
-
-- **Email**: aiforsure66@gmail.com
-
-We will make our best effort to respond to your inquiries within 2 business days.
+We post changes on this page. Questions and requests: liushun0574@gmail.com

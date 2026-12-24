@@ -4,7 +4,7 @@ lang: zh
 
 # Comfy Portal 文档
 
-欢迎来到 Comfy Portal 的官方文档。Comfy Portal 是一款为 ComfyUI 打造的现代化 iOS 客户端应用，让您能够直接在 iOS 设备上与 ComfyUI 服务器进行交互，使 AI 图像生成变得更加便捷和移动化。
+欢迎来到 Comfy Portal 的官方文档。Comfy Portal 是一款 iPhone 与 iPad 原生 App，用来连接您自己的 ComfyUI 服务器。
 
 ## 快速入门
 

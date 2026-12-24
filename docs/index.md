@@ -6,7 +6,7 @@ lang: en
 
 [中文文档](/zh/)
 
-Welcome to the official documentation for Comfy Portal. Comfy Portal is a modern iOS client application built with React Native for ComfyUI, enabling users to interact with ComfyUI servers directly from their iOS devices.
+Welcome to the official documentation for Comfy Portal. Comfy Portal is a native app for iPhone and iPad that connects to your own ComfyUI servers.
 
 ## Getting Started
 
