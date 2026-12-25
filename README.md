@@ -4,6 +4,7 @@
   <p><b>ComfyUI on iPhone and iPad</b></p>
   <p>
     <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="assets/badges/app-store.svg" alt="Download on the App Store" height="44"></a>
+    <br><sub>Version 2.0 is coming soon. The App Store has 1.1.0 today.</sub>
   </p>
   <p>
     <a href="https://shunl12324.github.io/comfy-portal/#film">Watch the film</a> ·
@@ -44,17 +45,17 @@ The agent finds out why a run failed, changes the workflow and checks the server
   <img src="repo-assets/readme/04-connect-en.webp" width="32%" alt="The list of servers, with the graphics memory of the one in use">
 </p>
 
-## New in 2.0
+## Coming in 2.0
 
-Comfy Portal 2.0 is a new native app for iPhone and iPad, with a new design in light and dark, a queue, a new gallery and new agent tools. Your servers, workflows, results and settings from 1.1 move over the first time you open it.
+Comfy Portal 2.0 is a new native app for iPhone and iPad, with a new design in light and dark, a queue, a new gallery and new agent tools. Your servers, workflows, results and settings from 1.1 will move over the first time you open it.
 
 | Your device | Version | Get it from |
 | :-- | :-- | :-- |
-| iPhone and iPad, iOS 26.1 or later | **2.0** | [App Store](https://apps.apple.com/us/app/comfy-portal/id6741044736) |
-| iPhone and iPad, iOS 15.1 to 26.0 | 1.1.0, the previous app | [App Store](https://apps.apple.com/us/app/comfy-portal/id6741044736), if you have downloaded it before |
-| Android | 1.1.0, the previous app | [APK on Releases](https://github.com/ShunL12324/comfy-portal/releases/tag/release-v1.1.0) |
+| iPhone and iPad, iOS 26.1 or later | **2.0** | Coming soon to the App Store |
+| iPhone and iPad, iOS 15.1 or later | 1.1.0, the current app | [App Store](https://apps.apple.com/us/app/comfy-portal/id6741044736) |
+| Android | 1.1.0, the current app | [APK on Releases](https://github.com/ShunL12324/comfy-portal/releases/tag/release-v1.1.0) |
 
-Version 1.1.0 has a different design and different features from those shown above. See [Releases](https://github.com/ShunL12324/comfy-portal/releases) for what changed in each version.
+Version 1.1.0 has a different design and different features from those shown here, and [adds a server a little differently](https://shunl12324.github.io/comfy-portal/guide/faq#version-1-1-0). See [Releases](https://github.com/ShunL12324/comfy-portal/releases) for what changed in each version.
 
 ## Connect a server
 

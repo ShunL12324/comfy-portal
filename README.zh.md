@@ -4,6 +4,7 @@
   <p><b>ComfyUI，尽在 iPhone 与 iPad</b></p>
   <p>
     <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="assets/badges/app-store.svg" alt="在 App Store 下载" height="44"></a>
+    <br><sub>2.0 即将推出，App Store 目前提供 1.1.0。</sub>
   </p>
   <p>
     <a href="https://shunl12324.github.io/comfy-portal/zh/#film">观看影片</a> ·
@@ -44,17 +45,17 @@ Comfy Portal 连接你自己的 [ComfyUI](https://github.com/comfyanonymous/Comf
   <img src="repo-assets/readme/04-connect-zh.webp" width="32%" alt="服务器列表，以及当前服务器的显存用量">
 </p>
 
-## 2.0 新增内容
+## 2.0 即将推出
 
-Comfy Portal 2.0，为 iPhone 与 iPad 全新原生打造。全新设计，浅色深色皆宜。新增任务队列，图库与 Agent 焕然一新。首次打开时，1.1 版的服务器、工作流、作品与设置会自动搬过来。App 界面目前为英文。
+Comfy Portal 2.0，为 iPhone 与 iPad 全新原生打造。全新设计，浅色深色皆宜。新增任务队列，图库与 Agent 焕然一新。首次打开时，1.1 版的服务器、工作流、作品与设置将自动搬过来。App 界面目前为英文。
 
 | 你的设备 | 版本 | 下载 |
 | :-- | :-- | :-- |
-| iOS 26.1 及更高版本的 iPhone 与 iPad | **2.0** | [App Store](https://apps.apple.com/us/app/comfy-portal/id6741044736) |
-| iOS 15.1 至 26.0 的 iPhone 与 iPad | 1.1.0，上一代 App | [App Store](https://apps.apple.com/us/app/comfy-portal/id6741044736)，限以前下载过的账户 |
-| Android | 1.1.0，上一代 App | [Releases 中的 APK](https://github.com/ShunL12324/comfy-portal/releases/tag/release-v1.1.0) |
+| iOS 26.1 及更高版本的 iPhone 与 iPad | **2.0** | 即将登陆 App Store |
+| iOS 15.1 及更高版本的 iPhone 与 iPad | 1.1.0，目前的 App | [App Store](https://apps.apple.com/us/app/comfy-portal/id6741044736) |
+| Android | 1.1.0，目前的 App | [Releases 中的 APK](https://github.com/ShunL12324/comfy-portal/releases/tag/release-v1.1.0) |
 
-1.1.0 的设计与功能，和上文所示有所不同。各版本的更新内容，请见 [Releases](https://github.com/ShunL12324/comfy-portal/releases)。
+1.1.0 的设计与功能，和此处所示有所不同，[添加服务器的步骤](<https://shunl12324.github.io/comfy-portal/zh/guide/faq#_1-1-0-版>)也略有差别。各版本的更新内容，请见 [Releases](https://github.com/ShunL12324/comfy-portal/releases)。
 
 ## 连上你的服务器
 
