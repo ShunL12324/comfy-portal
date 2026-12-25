@@ -49,17 +49,24 @@ html:lang(zh) { line-break: strict; font-family: 'Plex SC Marks', Plex, 'Plex SC
 .top .name { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; letter-spacing: -0.01em; }
 .top nav { display: flex; align-items: center; gap: 1.75rem; }
 .top nav a { color: var(--soft); transition: color 0.2s; }
+.top nav a:not(.pill) { padding-block: 0.75rem; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+.top nav .stars { display: flex; align-items: center; gap: 0.4rem; font-variant-numeric: tabular-nums; }
+.stars svg { fill: currentColor; }
 .top nav a.pill { color: var(--ink); background: rgb(var(--veil) / 0.12); font-weight: 500; padding: 0.34rem 0.95rem; border-radius: 99px; transition: background 0.25s; }
 .top nav a.pill:hover { background: rgb(var(--veil) / 0.2); }
+.top nav .narrow { display: none; }
 @media (max-width: 40rem) {
   :root { --edge: 1.25rem; }
   .top { font-size: 0.875rem; }
-  .top nav { gap: 1.1rem; }
+  .top nav { gap: clamp(0.8rem, 3.5vw, 1.1rem); }
+  .top nav .stars { gap: 0.34rem; }
+  .top nav a.pill { padding-inline: 0.8rem; }
   .top .name { gap: 0.5rem; }
   .top nav .wide { display: none; }
+  .top nav .narrow { display: inline; }
 }
-@media (max-width: 24rem) { .top .name span { display: none; } }
+@media (max-width: 24rem) { .top .name span { display: none; } .top nav { gap: 1.1rem; } }
 
 /* Nothing moves from the browser's own colours to these while the page is being built. */
 html:not(.ready) *, html:not(.ready) ::before, html:not(.ready) ::after { transition: none !important; }

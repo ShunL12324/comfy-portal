@@ -2,6 +2,7 @@
 import '../styles/base.css';
 import '../styles/embed.css';
 import Mark from '../components/Mark.astro';
+import Stars from '../components/Stars.astro';
 import { APP_STORE, frame, outside, to, type Lang } from '../copy/home';
 interface Props {
   lang: Lang;
@@ -63,8 +64,9 @@ const url = (p: string) => new URL(to(p), Astro.site).href;
       <nav>
         <a href={to(lang === 'zh' ? '/zh/guide/' : '/guide/')} aria-current={path.startsWith('/guide') && path !== '/guide/faq' ? 'page' : undefined}>{t.guide}</a>
         <a class="wide" href={to(lang === 'zh' ? '/zh/guide/faq' : '/guide/faq')} aria-current={path === '/guide/faq' ? 'page' : undefined}>{t.questions}</a>
-        <a href={to(there)} lang={lang === 'zh' ? 'en' : 'zh-Hans'} hreflang={lang === 'zh' ? 'en' : 'zh-Hans'}>{t.other}</a>
-        <a class="pill" href={APP_STORE}>{t.get}</a>
+        <a href={to(there)} lang={lang === 'zh' ? 'en' : 'zh-Hans'} hreflang={lang === 'zh' ? 'en' : 'zh-Hans'} aria-label={t.other[0]}><span class="wide">{t.other[0]}</span><span class="narrow">{t.other[1]}</span></a>
+        <Stars lang={lang} />
+        <a class="pill" href={APP_STORE} aria-label={t.get.join('')}>{t.get[0]}<span class="wide">{t.get[1]}</span></a>
       </nav>
     </header>
     <slot />

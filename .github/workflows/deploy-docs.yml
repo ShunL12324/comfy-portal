@@ -46,6 +46,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # For the top bar. With the token of this run, because GitHub often refuses its machines when they ask without one.
+      # If there is no number, the build goes on without it.
+      - name: Count the stars
+        run: echo "STARS=$(gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count | grep -xE '[0-9]+')" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Build the website
         run: pnpm build
 
