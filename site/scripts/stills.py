@@ -16,6 +16,7 @@ def take(size):
     with sync_playwright() as p:
         b = p.chromium.launch(channel='chrome', headless=True, args=['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--hide-scrollbars', '--autoplay-policy=no-user-gesture-required'])
         g = b.new_context(**SIZES[size]).new_page(); g.goto(f'{HOST}/'); g.wait_for_function('window.stage && window.stage.furnished', timeout=30000); g.wait_for_timeout(3200)
+        g.evaluate('look.words = []')  # as drawn, whatever the words of this language take
         g.add_style_tag(content='.words, .top, .solid, .foot, astro-dev-toolbar { visibility: hidden !important }')
         for name, (t, wait) in ACTS.items():
             g.evaluate(f'seek({t})'); g.wait_for_timeout(wait)

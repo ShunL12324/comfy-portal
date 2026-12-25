@@ -15,7 +15,7 @@ export const home = {
     stage: 'An iPhone with the Comfy Portal gallery stands in the middle of three rings of pictures.',
     page: {
       title: 'Your workflow, |on one page.',
-      text: 'Pin the settings you use and leave the rest out of sight. Prompts, models, sizes, seeds and images each have a control made for them.',
+      text: 'Pin the settings you use and leave the rest out of sight. Prompts, models, seeds and images each get a control that fits.',
       more: 'Import a workflow from a file or the clipboard, start from a template, or sync the ones saved on your server.',
       alt: 'The nodes of a workflow leave their cables and settle on one page in the app: the prompt, the sampler and a LoRA.',
     },

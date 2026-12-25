@@ -3,7 +3,8 @@ import { outside, to } from '../copy/home';
 import { words } from '../copy/words';
 // Text with `code`, **a name in the app** and [a link](address). Chinese words stay together at the end of a line.
 const { text } = Astro.props as { text: string };
-const pieces = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).filter(Boolean);
+// "iOS 26.1" stays on one line.
+const pieces = text.replace(/(iOS|iPadOS|Safari|Portal) (?=\d)/g, '$1\u00a0').split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/).filter(Boolean);
 ---
 {pieces.map((p) => {
   if (p.startsWith('`')) return <code>{p.slice(1, -1)}</code>;

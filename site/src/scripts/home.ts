@@ -36,11 +36,18 @@ if (location.hash === '#film') openFilm();
 let places: { start: number; stay: number }[] = [];
 let view = innerHeight;
 let edge = { top: 0, bottom: 0 };
+let spoken: { words: number[]; last: number } = { words: [], last: 0 };
 /** Text that passes under the bar at the top needs a ground there; the stage does not. */
 function bar() {
   const y = scrollY;
   const { start, stay } = places[places.length - 1];
   root.classList.toggle('over', (y > edge.top - 56 && y < edge.bottom - 24) || y > start + stay + 4 || (y > view * 0.2 && !root.classList.contains('play')));
+}
+/** Steps open one after the other: the words are counted with the longest of them open. */
+function folded(words: HTMLElement) {
+  if (!upright.matches || !root.classList.contains('live')) return 0;
+  const parts = [...words.querySelectorAll<HTMLElement>('.more-of-it')];
+  return parts.length ? Math.max(...parts.map((p) => p.firstElementChild!.scrollHeight)) - parts.reduce((sum, p) => sum + p.offsetHeight, 0) : 0;
 }
 function measure() {
   view = canvas.clientHeight || innerHeight;
@@ -48,6 +55,7 @@ function measure() {
   places = acts.map(({ el }) => ({ start: el.getBoundingClientRect().top + y, stay: Math.max(1, el.offsetHeight - view) }));
   const r = solid.getBoundingClientRect();
   edge = { top: r.top + y, bottom: r.bottom + y };
+  spoken = { words: acts.slice(0, -1).map(({ words }) => words.offsetTop + words.offsetHeight + folded(words)), last: acts[acts.length - 1].words.offsetTop };
   bar();
 }
 /** The place on the score that belongs to a place on the page. */
@@ -129,21 +137,24 @@ async function live() {
   const clips = { run: new Clip('run'), agent: new Clip('agent'), servers: new Clip('servers') };
 
   const stage: Stage = new Stage(canvas, { works, screen: gallery });
-  const look: Look = { upright: false, aspect: 1, time: 0, px: 0, py: 0, opening: 0, agent: 0 };
+  const look: Look = { upright: false, width: 1, height: 1, ...spoken, time: 0, px: 0, py: 0, opening: 0, agent: 0 };
   let ratio = Math.min(devicePixelRatio, 2);
   const arrange = () => stage.arrange(camera(1.6, look), look.upright);
-  function fit() {
+  /** The score is told how much room the words leave. */
+  function read() {
     measure();
-    const w = canvas.clientWidth;
-    look.aspect = w / view;
-    look.upright = upright.matches;
-    stage.resize(w, view, ratio);
+    Object.assign(look, spoken, { width: canvas.clientWidth, height: view, upright: upright.matches });
     arrange();
+  }
+  function fit() {
+    stage.resize(canvas.clientWidth, canvas.clientHeight, ratio);
+    read();
   }
   stage.onLayout = arrange;
   fit();
   addEventListener('resize', fit);
-  new ResizeObserver(measure).observe(main);
+  new ResizeObserver(read).observe(main);
+  document.fonts.ready.then(read);
 
   let t = toScore(scrollY);
   let goal = t;
@@ -215,6 +226,7 @@ async function live() {
   let last = before;
   requestAnimationFrame(tick);
   root.classList.add('live');
+  read();
 
   // The rest of the scenery follows once the first picture stands.
   await sleep(look.opening < 1 ? 900 : 0);

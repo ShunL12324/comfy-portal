@@ -53,6 +53,18 @@ const tall: Key[] = [
 const lines = (keys: Key[]) => Array.from({ length: 9 }, (_, i) => track(keys.map((k) => [k[0], k[i + 1]] as [number, number])));
 const paths = { wide: lines(wide), tall: lines(tall) };
 
+/**
+ * The upright score is drawn for a phone of 390 × 844 points. Browsers leave less of it, and words take more lines or fewer:
+ * the things of an act follow its last line, and shrink a little before they run out of the window at the bottom.
+ * `tops` is where they begin there, `GAPS` the air above them.
+ */
+const DRAWN = { width: 390, height: 844, tops: [450, 337, 347, 381, 334, 389] };
+const GAPS = [54, 50, 60, 84, 50, 32];
+const LEAST = [0.8, 0.8, 0.7, 0.9, 0.8, 0.8];
+const inActs = (v: number[]) => track(v.flatMap((x, i) => [[2 * i, x], [2 * i + 1, x]] as [number, number][]));
+/** How far the window belongs to the words: not while the nodes of the workflow fill it. */
+const spoken = track([[0, 1], [1, 0], [1.76, 0], [2.14, 1]]);
+
 const LIFT = [2.62, 1.62, 0.62, 0];
 /** The picture on the run page: its middle on the screen in points, and its height. */
 const PREVIEW = { x: 196, y: 288, height: 345 };
@@ -66,7 +78,6 @@ export interface Screens {
 
 export interface Look {
   upright: boolean;
-  aspect: number;
   /** Seconds since the start. */
   time: number;
   /** The pointer, -1…1, already calm. */
@@ -76,29 +87,50 @@ export interface Look {
   opening: number;
   /** Seconds the agent's recording has played. */
   agent: number;
+  /** The window, and in it the last line of the words of every act (none: as drawn); `last` is where the words of the last act begin. In points. */
+  width: number;
+  height: number;
+  words: number[];
+  last: number;
 }
 
 const rad = Math.PI / 180;
 
-export function camera(t: number, look: Pick<Look, 'upright' | 'aspect'>, px = 0, py = 0): Moment['camera'] {
+type View = Pick<Look, 'upright' | 'width' | 'height' | 'words' | 'last'>;
+
+export function camera(t: number, look: View, px = 0, py = 0): Moment['camera'] {
   const [tx, ty, tz, turn, height, distance, high, x, y] = (look.upright ? paths.tall : paths.wide).map((f) => f(t));
   if (t > 11.5) return end(t, look);
   const a = (turn + px * 2.6) * rad;
-  // A window that is wider or narrower than the one this was drawn for sees more above and below, or less.
-  const ratio = look.upright ? clamp(0.46 / look.aspect, 0.72, 1.12) : clamp(1.6 / look.aspect, 0.86, 1.5);
-  const k = look.upright ? ratio : ratio > 1 ? ratio : 1;
-  return { from: [tx + distance * Math.sin(a), height - py * 0.16, tz + distance * Math.cos(a)], to: [tx, ty, tz], high: high * k, x, y };
+  const place = { from: [tx + distance * Math.sin(a), height - py * 0.16, tz + distance * Math.cos(a)] as Place, to: [tx, ty, tz] as Place, x };
+  const aspect = look.width / look.height;
+  // A window that is narrower than the one this was drawn for sees more above and below.
+  if (!look.upright) return { ...place, high: high * clamp(1.6 / aspect, 1, 1.5), y };
+  const drawn = { ...place, high: high * clamp(0.46 / aspect, 0.72, 1.12), y };
+  const k = look.words.length ? spoken(t) : 0;
+  if (!k) return drawn;
+  const wide = look.width / DRAWN.width;
+  const tops = look.words.map((end, i) => end + GAPS[i] * clamp((look.height - end) / 580, 0.5, wide));
+  const sizes = DRAWN.tops.map((top, i) => clamp((look.height - tops[i]) / (DRAWN.height - top), LEAST[i] * wide, wide));
+  const middle = inActs(tops)(t) + ((0.5 - y) * DRAWN.height - inActs(DRAWN.tops)(t)) * inActs(sizes)(t);
+  return { ...place, high: lerp(drawn.high, (high * look.height) / DRAWN.height / inActs(sizes)(t), k), y: lerp(y, 0.5 - middle / look.height, k) };
 }
 
+/** The size of the tile that the stage becomes. */
+const TILE = 10.16;
+
 /** The end: up and over the stage until it is seen from straight above, like the icon. */
-function end(t: number, { upright, aspect }: Pick<Look, 'upright' | 'aspect'>): Moment['camera'] {
+function end(t: number, { upright, width, height, last }: View): Moment['camera'] {
   const u = smoother(seg(t, 11.55, 12.6));
   const e = lerp(17, 89.95, u) * rad;
   const a = lerp(-26, -90, smooth(u)) * rad;
   const d = lerp(13, 34, u ** 1.5);
   const y = lerp(0.35, 0, u);
-  const high = upright ? lerp(9, 24.5 * clamp(0.46 / aspect, 0.8, 1.2), u) : lerp(6.4, 15.4 * clamp(1.6 / aspect, 1, 1.4), u);
-  return { from: [Math.cos(e) * Math.sin(a) * d, y + Math.sin(e) * d, Math.cos(e) * Math.cos(a) * d], to: [0, y, 0], high, x: upright ? 0 : -0.205 * u, y: upright ? 0.13 * u : 0 };
+  const aspect = width / height;
+  const bar = 64 / height;
+  const free = last / height - bar;
+  const high = upright ? lerp(9, TILE / Math.min(0.8 * aspect, 0.84 * free), u) : lerp(6.4, 15.4 * clamp(1.6 / aspect, 1, 1.4), u);
+  return { from: [Math.cos(e) * Math.sin(a) * d, y + Math.sin(e) * d, Math.cos(e) * Math.cos(a) * d], to: [0, y, 0], high, x: upright ? 0 : -0.205 * u, y: upright ? (0.5 - bar - free / 2) * u : 0 };
 }
 
 export function compose(t: number, look: Look, screens: Screens, cell: ((pad: Moment['pad']) => { at: Place; scale: number }) | null): Moment {

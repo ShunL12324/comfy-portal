@@ -112,16 +112,29 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .connect li p { font-size: 1rem; line-height: 1.42; }
   /* Only the step that is on is open: the phone needs the room. */
   .live .more-of-it { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--settle), opacity 0.3s; }
-  .live .more-of-it > div { overflow: hidden; min-height: 0; }
+  .live .more-of-it > div { overflow-y: clip; min-height: 0; }
   .live .now .more-of-it { grid-template-rows: 1fr; opacity: 1; }
   .connect .code { margin: 0.5rem 0 0 -2.6rem; }
   .where { display: none; }
-  /* As a picture the act is as long as its steps, and the phone stands below them. */
-  html:not(.play) .connect, html:not(.play) .connect .pin { height: auto; }
-  html:not(.play) .connect .words { position: relative; padding-top: 4.75rem; top: 0; }
-  html:not(.play) .connect .view { position: relative; display: block; height: 62svh; }
-  html:not(.play) .connect .view img { object-position: 50% 100%; }
-  html:not(.play) .connect .pin { display: flex; flex-direction: column-reverse; }
+  /* As a picture an act is as long as it needs to be: the words, and below them the part of the picture that stands below them
+     (`--from` points from its top, of 844). */
+  html:not(.play) .act, html:not(.play) .pin { position: relative; height: auto; }
+  html:not(.play) .pin, html:not(.play) .open { display: flex; flex-direction: column-reverse; }
+  html:not(.play) .words { position: relative; inset: auto; }
+  html:not(.play) .pin .words { padding-top: 4.75rem; }
+  html:not(.play) .view { position: relative; aspect-ratio: 390 / calc(844 - var(--from)); width: min(100%, 34rem); margin: 0 auto; -webkit-mask: linear-gradient(transparent, #000 1.75rem calc(100% - 4rem), transparent); mask: linear-gradient(transparent, #000 1.75rem calc(100% - 4rem), transparent); }
+  html:not(.play) .view img { position: absolute; inset: 0; object-position: 50% 100%; }
+  .open { --from: 396; }
+  .page { --from: 297; }
+  .shape { --from: 303; }
+  .gallery { --from: 321; }
+  .agent { --from: 294; }
+  .connect { --from: 357; }
+  html:not(.play) .end .pin { flex-direction: column; }
+  html:not(.play) .end .view { aspect-ratio: 1; width: min(76%, 24rem); mask: none; -webkit-mask: none; }
+  html:not(.play) .end .view img { object-position: 50% 18.6%; }
+  html:not(.play) .end .words { padding: 1.5rem var(--edge) 4rem; }
+  .play.cover .open .view img { object-position: 50% 0; }
   .solid { padding: 5rem 0 4rem; }
   .split { grid-template-columns: 1fr; gap: 1.75rem; }
   .split + .split { margin-top: 5.5rem; }
@@ -133,6 +146,10 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .end .small { margin-inline: auto; font-size: 0.875rem; margin-top: 1.25rem; }
   .film { width: calc(100vw - 1.5rem); }
   .film video { border-radius: 12px; }
+}
+@media (max-aspect-ratio: 4 / 5) and (min-width: 37rem) {
+  /* The picture is narrower than the window: its sides fade as well. */
+  html:not(.play) .act:not(.end) .view { mask: linear-gradient(transparent, #000 1.75rem calc(100% - 4rem), transparent), linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask-composite: intersect; }
 }
 
 /* A phone on its side: titles, and only what belongs to them. */
@@ -152,7 +169,7 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .connect h3 { font-size: 1rem; }
   .connect li p { font-size: 0.875rem; }
   .live .more-of-it { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--settle), opacity 0.3s; }
-  .live .more-of-it > div { overflow: hidden; min-height: 0; }
+  .live .more-of-it > div { overflow-y: clip; min-height: 0; }
   .live .now .more-of-it { grid-template-rows: 1fr; opacity: 1; }
   .end .small { font-size: 0.8125rem; margin-top: 0.875rem; }
   .end .badge { margin-top: 1rem; }

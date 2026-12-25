@@ -119,6 +119,7 @@ html:not(.js) .switch, html:not(.js) .field { display: none; }
 .glance { display: none; }
 html:not(.js) .side { display: none; }
 @media (min-width: 62rem) and (min-aspect-ratio: 4 / 5) {
+  .guide > :not(.scene, .side) { width: min(36rem, 52vw); }
   .side { position: fixed; top: 0; right: var(--edge); bottom: 0; width: 26rem; align-items: center; padding: var(--top) 0 0; }
   .side .device { width: min(19rem, 38svh); }
   .play .side { display: none; }
@@ -127,6 +128,7 @@ html:not(.js) .side { display: none; }
 @media (max-width: 61.99rem), (max-aspect-ratio: 4 / 5) {
   .scene { display: none; }
   .guide > :not(.scene, .side) { margin-inline: auto; }
+  .next { min-height: 0; padding: 9rem 0; }
   /* Its lower part is only keys: it fades into the page. */
   .side, .glance { overflow: clip; height: 27rem; -webkit-mask: linear-gradient(#000 62%, transparent 96%); mask: linear-gradient(#000 62%, transparent 96%); }
   .glance { display: grid; position: relative; height: 23rem; padding-top: 3.25rem; margin: 0 calc(-1 * var(--edge)); }
@@ -149,5 +151,5 @@ html:not(.js) .side { display: none; }
   .guide .answer { margin-left: 1rem; }
   .fields > div, .cases > div { grid-template-columns: 1fr; gap: 0.375rem; }
   .cases dt { font-size: 1.125rem; }
-  .next { min-height: 0; padding: 7rem 0 7rem; }
+  .next { padding: 7rem 0; }
 }
