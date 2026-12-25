@@ -16,19 +16,19 @@ pick_simulator_destination() {
     echo "platform=iOS Simulator,id=${IOS_SIM_UDID}"
     return
   fi
+  # Always the same one on the same Mac: a running iPhone, else the newest iOS, there a Pro. The tests hold positions against
+  # the screen of an ordinary iPhone, so not iPhone Duo; it can be named with IOS_SIM_UDID.
   local udid
   udid="$(xcrun simctl list devices available -j | python3 -c '
-import json, sys
-data = json.load(sys.stdin)
-candidates = []
-for rt, devs in data.get("devices", {}).items():
-    if "iOS" not in rt:
-        continue
-    for d in devs:
-        if d.get("isAvailable") and "iPhone" in d.get("name", ""):
-            candidates.append((d.get("state") == "Booted", rt, d["udid"], d["name"]))
-candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
-print(candidates[0][2] if candidates else "")
+import json, re, sys
+found = []
+for runtime, devices in json.load(sys.stdin)["devices"].items():
+    version = re.search(r"iOS-([\d-]+)$", runtime)
+    for device in devices if version else []:
+        name = device["name"]
+        if device["isAvailable"] and "iPhone" in name and "Duo" not in name:
+            found.append((device["state"] == "Booted", [int(n) for n in version[1].split("-")], name.endswith("Pro"), name, device["udid"]))
+print(max(found)[-1] if found else "")
 ')"
   if [[ -z "$udid" ]]; then
     echo "No available iPhone Simulator found" >&2
