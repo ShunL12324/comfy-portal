@@ -1,3 +1,6 @@
+// Once the page has stood in the window as it is meant to look, colours and sizes may move.
+requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+
 /** The buttons beside commands copy what stands next to them. */
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   const name = b.textContent!;

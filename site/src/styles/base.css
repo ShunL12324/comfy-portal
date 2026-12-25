@@ -63,6 +63,8 @@ html:not(.over) .top::after { opacity: 0; }
 }
 @media (max-width: 24rem) { .top .name span { display: none; } }
 
+/* Nothing moves from the browser's own colours to these while the page is being built. */
+html:not(.ready) *, html:not(.ready) ::before, html:not(.ready) ::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 
 .badge { display: inline-block; border-radius: 9px; transition: opacity 0.2s; }

@@ -9,10 +9,10 @@
 .view { position: absolute; inset: 0; z-index: -1; }
 .view img { width: 100%; height: 100%; object-fit: cover; }
 .play .view { display: none; }
-/* It takes long: the first picture stands in until the stage is there. */
-.play.cover .open .view { display: block; position: fixed; animation: appear 0.6s both; }
-.play.cover.live .open .view { display: none; }
-@keyframes appear { from { opacity: 0; } }
+/* If the stage takes its time, the first picture stands in for it. */
+.play .open .view { display: block; position: fixed; opacity: 0; animation: stand-in 0.6s 1.8s forwards; }
+.play.live .open .view { animation: none; visibility: hidden; }
+@keyframes stand-in { to { opacity: 1; } }
 .words { opacity: var(--seen, 1); }
 .words h2 { font-size: clamp(2.5rem, 4.3vw, 3.875rem); line-height: 1.04; letter-spacing: -0.032em; }
 .words h1 span, .words h2 span, .split h2 span { display: inline-block; white-space: pre-wrap; }
@@ -134,7 +134,7 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   html:not(.play) .end .view { aspect-ratio: 1; width: min(76%, 24rem); mask: none; -webkit-mask: none; }
   html:not(.play) .end .view img { object-position: 50% 18.6%; }
   html:not(.play) .end .words { padding: 1.5rem var(--edge) 4rem; }
-  .play.cover .open .view img { object-position: 50% 0; }
+  .play .open .view img { object-position: 50% 0; }
   .solid { padding: 5rem 0 4rem; }
   .split { grid-template-columns: 1fr; gap: 1.75rem; }
   .split + .split { margin-top: 5.5rem; }
@@ -147,6 +147,11 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .film { width: calc(100vw - 1.5rem); }
   .film video { border-radius: 12px; }
 }
+@media (max-aspect-ratio: 4 / 5) and (pointer: coarse) {
+  /* A phone's browser keeps its bar on the colour of the page: the stage fades into it. */
+  .play main::after { content: ''; position: fixed; inset: auto 0 0; height: 2.75rem; background: linear-gradient(rgb(10 10 11 / 0), var(--paper)); pointer-events: none; }
+}
+
 @media (max-aspect-ratio: 4 / 5) and (min-width: 37rem) {
   /* The picture is narrower than the window: its sides fade as well. */
   html:not(.play) .act:not(.end) .view { mask: linear-gradient(transparent, #000 1.75rem calc(100% - 4rem), transparent), linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask-composite: intersect; }

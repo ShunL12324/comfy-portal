@@ -95,7 +95,6 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function live() {
   if (!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) throw new Error('This browser draws no 3D pictures.');
-  const late = setTimeout(() => root.classList.add('cover'), 2400);
   const [{ Stage, picture, VideoTexture, SRGBColorSpace, LinearMipmapLinearFilter }, { compose, camera }] = await Promise.all([import('../stage/stage'), import('../stage/score')]);
   const small = innerWidth * devicePixelRatio < 1400;
   const [works, gallery] = await Promise.all([picture(`${files}works-${small ? 2048 : 4096}.avif`), picture(`${files}gallery.avif`)]);
@@ -159,8 +158,10 @@ async function live() {
   let t = toScore(scrollY);
   let goal = t;
   let shade = 1;
-  clearTimeout(late);
-  if (t > 0.6 || root.classList.contains('cover')) look.opening = 1;
+  // If the first picture has already stood in for the stage, the stage takes over from it as it is.
+  const cover = acts[0].el.querySelector<HTMLElement>('.view')!;
+  const shown = +getComputedStyle(cover).opacity;
+  if (t > 0.6 || shown > 0) look.opening = 1;
   const pointer = { x: 0, y: 0 };
   addEventListener('pointermove', (e) => {
     const x = (e.clientX / innerWidth) * 2 - 1;
@@ -226,6 +227,10 @@ async function live() {
   let last = before;
   requestAnimationFrame(tick);
   root.classList.add('live');
+  if (shown > 0) {
+    canvas.style.transition = 'none';
+    cover.animate({ opacity: [shown, 0], visibility: ['visible', 'visible'] }, 700);
+  }
   read();
 
   // The rest of the scenery follows once the first picture stands.
@@ -245,6 +250,8 @@ async function live() {
       return b;
     };
     Object.assign(window, { stage, look, seek, score: () => t });
+    const at = new URLSearchParams(location.search).get('t');
+    if (at) seek(+at);
   }
 }
 
@@ -255,7 +262,7 @@ if (root.classList.contains('play')) {
   live().catch((e) => {
     // No 3D here: the acts are pictures.
     console.warn(e);
-    root.classList.remove('play', 'live', 'cover');
+    root.classList.remove('play', 'live');
     for (const { words } of acts) {
       words.style.cssText = '';
       words.inert = false;
