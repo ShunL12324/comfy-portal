@@ -3,9 +3,11 @@
 .play .stage { display: block; }
 .live .stage { opacity: 1; }
 .act { position: relative; z-index: 1; height: 100svh; pointer-events: none; }
-.play .act { height: calc(100svh + var(--pin, 0svh)); margin-top: var(--gap, 0svh); }
+/* `--pin`: how long an act stays. `--before`, `--after`: how much earlier and later its words are held, in windows, so that they can
+   come and go in their place. */
+.play .act { height: calc(100svh + var(--pin, 0svh) + (var(--before, 0) + var(--after, 0)) * 100svh); margin: calc(var(--gap, 0svh) - var(--before, 0) * 100svh) 0 calc(var(--after, 0) * -100svh); }
 .act .words { pointer-events: auto; }
-.pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.pin, .play .hold { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .view { position: absolute; inset: 0; z-index: -1; }
 .view img { width: 100%; height: 100%; object-fit: cover; }
 .play .view { display: none; }
@@ -14,7 +16,7 @@
 .play.live .open .view { animation: none; visibility: hidden; }
 @keyframes stand-in { to { opacity: 1; } }
 .words { opacity: var(--seen, 1); }
-.words h2 { font-size: clamp(2.5rem, 4.3vw, 3.875rem); line-height: 1.04; letter-spacing: -0.032em; }
+.words h2 { font-size: clamp(2.375rem, min(4.3vw, 6.9svh), 3.875rem); line-height: 1.04; letter-spacing: -0.032em; }
 .words h1 span, .words h2 span, .split h2 span { display: inline-block; white-space: pre-wrap; }
 :lang(zh) :is(h1, h2) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
 :lang(zh) :is(h1, h2) .stop:not(:last-child) { margin-right: 0.14em; }
@@ -24,7 +26,7 @@
 
 .open { --pin: 78svh; }
 .open .words { padding-top: clamp(5.25rem, 12.5svh, 8.5rem); text-align: center; display: flex; flex-direction: column; align-items: center; }
-.open h1 { font-size: clamp(3.25rem, 6.6vw, 6rem); line-height: 1; letter-spacing: -0.042em; }
+.open h1 { font-size: clamp(3rem, min(6.6vw, 10.6svh), 6rem); line-height: 1; letter-spacing: -0.042em; }
 .open .words p { margin-top: 1.5rem; max-width: 40rem; text-wrap: balance; }
 .do { margin-top: 1.875rem; display: flex; align-items: center; gap: 1.75rem; }
 .watch { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 500; color: var(--ink); padding: 0.6rem 0; }
@@ -33,9 +35,9 @@
 
 .page { --gap: 95svh; --pin: 130svh; }
 .shape { --gap: 75svh; --pin: 165svh; }
-.gallery { --gap: 80svh; --pin: 120svh; }
+.gallery { --gap: 80svh; --pin: 120svh; --before: 0.12; --after: 0.18; }
 .agent { --gap: 55svh; --pin: 130svh; }
-.connect { --gap: 45svh; --pin: 130svh; }
+.connect { --gap: 45svh; --pin: 130svh; --after: 0.18; }
 .pin .words { position: absolute; top: 50%; transform: translateY(-50%); width: min(27.5rem, 34vw); }
 .page .words, .connect .words { left: var(--edge); }
 .shape .words, .agent .words { right: var(--edge); }
@@ -96,6 +98,8 @@ details[open]::details-content { block-size: auto; opacity: 1; }
 .film button:hover { background: rgb(255 255 255 / 0.2); }
 
 @media (max-aspect-ratio: 4 / 5) {
+  .page, .shape, .agent, .connect { --after: 0.18; }
+  .shape, .agent, .connect { --before: 0.12; }
   .words h2 { font-size: clamp(2.375rem, 10.4vw, 3.5rem); }
   .words p { font-size: 1.0625rem; line-height: 1.5; }
   .words h2 + p { margin-top: 0.875rem; }
@@ -153,12 +157,18 @@ details[open]::details-content { block-size: auto; opacity: 1; }
 }
 
 @media (max-aspect-ratio: 4 / 5) and (min-width: 37rem) {
+  .words p { font-size: 1.25rem; }
+  .pin .words p { max-width: 35rem; }
+  .gallery .words p { max-width: 42rem; }
+  .connect h3 { font-size: 1.3125rem; }
+  .connect li p { font-size: 1.125rem; }
   /* The picture is narrower than the window: its sides fade as well. */
   html:not(.play) .act:not(.end) .view { mask: linear-gradient(transparent, #000 1.75rem calc(100% - 4rem), transparent), linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask-composite: intersect; }
 }
 
 /* A phone on its side: titles, and only what belongs to them. */
 @media (max-height: 30rem) and (min-aspect-ratio: 4 / 5) {
+  .top::before { bottom: 0; }
   .open .words { padding-top: 3.75rem; }
   .open h1 { font-size: 2.25rem; }
   .open .words p, .gallery .words p, .words .more, .where { display: none; }

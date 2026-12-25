@@ -54,17 +54,19 @@ const lines = (keys: Key[]) => Array.from({ length: 9 }, (_, i) => track(keys.ma
 const paths = { wide: lines(wide), tall: lines(tall) };
 
 /**
- * The upright score is drawn for a phone of 390 × 844 points. Browsers leave less of it, and words take more lines or fewer:
- * the things of an act follow its last line, and shrink a little before they run out of the window at the bottom.
- * `tops` is where they begin there, `GAPS` the air above them.
+ * Both scores are drawn for one window: a phone of 390 × 844 points, a computer's of 1440 × 900. Browsers leave less of it, and
+ * words take more lines or fewer: things that stand below words follow their last line, and shrink a little before they run out of
+ * the window at the bottom. `tops` is where they begin there, `gaps` the air above them, `least` how small they may become, and
+ * `spoken` how far the window belongs to the words: not while the nodes of the workflow fill it, nor while words stand beside things.
  */
-const DRAWN = { width: 390, height: 844, tops: [450, 337, 347, 381, 334, 389] };
-const GAPS = [54, 50, 60, 84, 50, 32];
-const LEAST = [0.8, 0.8, 0.7, 0.9, 0.8, 0.8];
+const DRAWN = {
+  tall: { width: 390, height: 844, tops: [450, 337, 347, 381, 334, 389], gaps: [54, 50, 60, 84, 50, 32], least: [0.8, 0.8, 0.7, 0.9, 0.8, 0.8], spoken: track([[0, 1], [1, 0], [1.76, 0], [2.14, 1]]) },
+  wide: { width: 1440, height: 900, tops: [430, 430, 264, 264, 264, 264], gaps: [44, 44, 30, 30, 30, 30], least: [0.86, 0.86, 0.7, 0.7, 0.7, 0.7], spoken: track([[0, 1], [1, 0], [5.3, 0], [5.8, 1], [7, 1], [7.45, 0]]) },
+};
 const inActs = (v: number[]) => track(v.flatMap((x, i) => [[2 * i, x], [2 * i + 1, x]] as [number, number][]));
-/** How far the window belongs to the words: not while the nodes of the workflow fill it. */
-const spoken = track([[0, 1], [1, 0], [1.76, 0], [2.14, 1]]);
 
+/** The height of the bar at the top. */
+const BAR = 56;
 const LIFT = [2.62, 1.62, 0.62, 0];
 /** The picture on the run page: its middle on the screen in points, and its height. */
 const PREVIEW = { x: 196, y: 288, height: 345 };
@@ -99,21 +101,29 @@ const rad = Math.PI / 180;
 type View = Pick<Look, 'upright' | 'width' | 'height' | 'words' | 'last'>;
 
 export function camera(t: number, look: View, px = 0, py = 0): Moment['camera'] {
-  const [tx, ty, tz, turn, height, distance, high, x, y] = (look.upright ? paths.tall : paths.wide).map((f) => f(t));
+  const [tx, ty, tz, turn, eye, distance, high, x, y] = (look.upright ? paths.tall : paths.wide).map((f) => f(t));
   if (t > 11.5) return end(t, look);
   const a = (turn + px * 2.6) * rad;
-  const place = { from: [tx + distance * Math.sin(a), height - py * 0.16, tz + distance * Math.cos(a)] as Place, to: [tx, ty, tz] as Place, x };
-  const aspect = look.width / look.height;
-  // A window that is narrower than the one this was drawn for sees more above and below.
-  if (!look.upright) return { ...place, high: high * clamp(1.6 / aspect, 1, 1.5), y };
-  const drawn = { ...place, high: high * clamp(0.46 / aspect, 0.72, 1.12), y };
-  const k = look.words.length ? spoken(t) : 0;
+  const place = { from: [tx + distance * Math.sin(a), eye - py * 0.16, tz + distance * Math.cos(a)] as Place, to: [tx, ty, tz] as Place, x };
+  const { width, height, words, upright } = look;
+  const aspect = width / height;
+  // A window that is narrower than the one this was drawn for sees more above and below. In a low one the bar at the top takes a
+  // larger share: things stand in the middle of what is below it.
+  const d = upright ? DRAWN.tall : DRAWN.wide;
+  const bar = upright ? 0 : clamp(BAR / height - BAR / d.height, 0, 0.1);
+  const drawn = { ...place, high: (high * (upright ? clamp(0.46 / aspect, 0.72, 1.12) : clamp(1.6 / aspect, 1, 1.5))) / (1 - bar), y: y - bar / 2 };
+  const k = words.length ? d.spoken(t) : 0;
   if (!k) return drawn;
-  const wide = look.width / DRAWN.width;
-  const tops = look.words.map((end, i) => end + GAPS[i] * clamp((look.height - end) / 580, 0.5, wide));
-  const sizes = DRAWN.tops.map((top, i) => clamp((look.height - tops[i]) / (DRAWN.height - top), LEAST[i] * wide, wide));
-  const middle = inActs(tops)(t) + ((0.5 - y) * DRAWN.height - inActs(DRAWN.tops)(t)) * inActs(sizes)(t);
-  return { ...place, high: lerp(drawn.high, (high * look.height) / DRAWN.height / inActs(sizes)(t), k), y: lerp(y, 0.5 - middle / look.height, k) };
+  // Sizes: points of this window for one of the window it was drawn for. The things turn about a middle, `up` is what is above it.
+  const full = upright ? width / d.width : (height / d.height) * (high / drawn.high);
+  const up = (0.5 - y) * d.height - inActs(d.tops)(t);
+  const tops = words.map((end, i) => {
+    const below = end + d.gaps[i] * clamp((height - end) / 580, 0.5, full);
+    return upright ? below : Math.max(below, (0.5 - drawn.y) * height - up * full);
+  });
+  const size = inActs(tops.map((top, i) => clamp((height - top) / (d.height - d.tops[i]), d.least[i] * full, full)))(t);
+  const middle = inActs(tops)(t) + up * size;
+  return { ...place, high: lerp(drawn.high, (high * height) / d.height / size, k), y: lerp(drawn.y, 0.5 - middle / height, k) };
 }
 
 /** The size of the tile that the stage becomes. */

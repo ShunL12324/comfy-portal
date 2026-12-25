@@ -7,6 +7,7 @@ const main = document.querySelector<HTMLElement>('main')!;
 const canvas = main.querySelector<HTMLCanvasElement>('.stage')!;
 const acts = [...main.querySelectorAll<HTMLElement>('[data-act]')].map((el) => ({ el, words: el.querySelector<HTMLElement>('.words')! }));
 const solid = main.querySelector<HTMLElement>('.solid')!;
+const head = document.querySelector<HTMLElement>('.top')!;
 const steps = [...main.querySelectorAll<HTMLElement>('.connect li')];
 const upright = matchMedia('(max-aspect-ratio: 4 / 5)');
 const files = main.dataset.stage!;
@@ -32,8 +33,9 @@ film.addEventListener('click', (e) => e.target === film && film.close());
 addEventListener('hashchange', () => location.hash === '#film' && openFilm());
 if (location.hash === '#film') openFilm();
 
-/** Where every act begins and how long it stays, in pixels of the page. */
-let places: { start: number; stay: number }[] = [];
+/** Where every act begins and how long it stays, in pixels of the page; how long its words are held before it and after it,
+    and how far they can travel before they reach the bar, in windows. */
+let places: { start: number; stay: number; before: number; after: number; free: number }[] = [];
 let view = innerHeight;
 let edge = { top: 0, bottom: 0 };
 let spoken: { words: number[]; last: number } = { words: [], last: 0 };
@@ -52,7 +54,18 @@ function folded(words: HTMLElement) {
 function measure() {
   view = canvas.clientHeight || innerHeight;
   const y = scrollY;
-  places = acts.map(({ el }) => ({ start: el.getBoundingClientRect().top + y, stay: Math.max(1, el.offsetHeight - view) }));
+  places = acts.map(({ el, words }) => {
+    const pin = words.offsetParent as HTMLElement;
+    const [before, after] = ['--before', '--after'].map((name) => (root.classList.contains('play') && +getComputedStyle(el).getPropertyValue(name)) || 0);
+    const room = before * pin.offsetHeight;
+    return {
+      start: el.getBoundingClientRect().top + y + room,
+      stay: Math.max(1, el.offsetHeight - view - room - after * pin.offsetHeight),
+      before,
+      after,
+      free: (words.offsetTop + words.firstElementChild!.getBoundingClientRect().top - words.getBoundingClientRect().top - (getComputedStyle(words).transform === 'none' ? 0 : words.offsetHeight / 2) - head.offsetHeight) / view,
+    };
+  });
   const r = solid.getBoundingClientRect();
   edge = { top: r.top + y, bottom: r.bottom + y };
   spoken = { words: acts.slice(0, -1).map(({ words }) => words.offsetTop + words.offsetHeight + folded(words)), last: acts[acts.length - 1].words.offsetTop };
@@ -77,19 +90,21 @@ function toScore(y: number) {
 /** The words come and go with the page; between two acts the stage has the window to itself. */
 function speak(y: number) {
   acts.forEach(({ el, words }, i) => {
-    const { start, stay } = places[i];
+    const { start, stay, before, after, free } = places[i];
     const name = el.dataset.act;
     // Above the iPad and beside the icon the words do not travel: they appear in their place once it is free.
     // In an upright window that is true of all of them, because the phone stands below the words there.
-    const waits = name === 'end' ? [0.1, 0.32] : upright.matches && name === 'page' ? [0.02, 0.18] : i > 0 && (name === 'gallery' || upright.matches) ? [-0.12, 0.06] : null;
+    const waits = name === 'end' ? [0.1, 0.32] : upright.matches && name === 'page' ? [0.02, 0.18] : before ? [-before, 0.06] : null;
     // The nodes of the workflow leave the place first where its words come up.
     const [a, b] = waits ?? (name === 'page' ? [-0.44, -0.1] : [-0.62, -0.18]);
     const come = i === 0 ? 1 : smooth(seg((y - start) / view, a, b));
-    const go = name === 'end' ? 1 : i === 0 ? 1 - smooth(seg(y / view, 0.12, 0.5)) : 1 - smooth(seg((y - start - stay) / view, 0.1, 0.46));
-    words.style.setProperty('--seen', (come * go).toFixed(3));
-    words.style.translate = waits ? `0 ${(Math.min(0, y - start) + (1 - come) * 28).toFixed(1)}px` : '';
+    // They are gone before they reach the bar at the top: those with little room above them fade where they stand.
+    const held = i === 0 || after > 0;
+    const gone = name === 'end' ? 0 : i === 0 ? smooth(seg(y / view, 0.03, 0.25)) : smooth(seg((y - start - stay) / view, 0, held ? after - 0.02 : Math.min(0.32, free)));
+    words.style.setProperty('--seen', (come * (1 - gone)).toFixed(3));
+    words.style.translate = `0 ${((waits ? (1 - come) * 28 : 0) - (held ? gone * Math.min(28, free * view * 0.8) : 0)).toFixed(1)}px`;
     // Words that are not there yet can be read aloud and reached with the keyboard, but not clicked.
-    words.style.pointerEvents = come * go < 0.05 ? 'none' : '';
+    words.style.pointerEvents = come * (1 - gone) < 0.05 ? 'none' : '';
   });
 }
 /** The keyboard brings an act into its place. */
