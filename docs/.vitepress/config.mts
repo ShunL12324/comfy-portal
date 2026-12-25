@@ -2,12 +2,12 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: "Comfy Portal",
-  description: "Your AI Image Generation Assistant",
+  description: "ComfyUI on iPhone and iPad. Connect to your own server, run your workflows and keep every result.",
   cleanUrls: true,
   // base: '/comfy-portal/', // Comment out for local dev, uncomment for deployment
   
   themeConfig: {
-    // logo: '/assets/logo.png', // Assuming logo exists, adjust if needed
+    logo: '/icon.png',
     socialLinks: [
       { icon: 'github', link: 'https://github.com/ShunL12324/comfy-portal' }
     ],
@@ -45,6 +45,7 @@ export default defineConfig({
     zh: {
       label: '简体中文',
       lang: 'zh',
+      description: 'ComfyUI，尽在 iPhone 与 iPad。连接你自己的服务器，运行工作流，收好每一幅作品。',
       link: '/zh/',
       themeConfig: {
         nav: [

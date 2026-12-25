@@ -1,33 +1,8 @@
 ---
 lang: zh
+title: ComfyUI，尽在 iPhone 与 iPad
+layout: page
+sidebar: false
 ---
 
-# Comfy Portal 文档
-
-欢迎来到 Comfy Portal 的官方文档。Comfy Portal 是一款 iPhone 与 iPad App，用来连接您自己的 ComfyUI 服务器。
-
-## 快速入门
-
-选择以下指南之一开始使用 Comfy Portal：
-
-### 服务器设置指南
-
-- [本地服务器设置](/zh/guide/local-server) - 在您的计算机上运行 ComfyUI
-- [远程服务器设置](/zh/guide/remote-server) - 在远程服务器上托管 ComfyUI
-- [RunPod 服务器设置](/zh/guide/remote-server-runpod) - 在 RunPod 上部署 ComfyUI
-
-## 资源链接
-
-- [App Store 下载](https://apps.apple.com/us/app/id6741044736)
-- [GitHub 仓库](https://github.com/ShunL12324/comfy-portal)
-- [隐私政策](/zh/privacy)
-- [服务条款](/zh/terms)
-
-## 支持
-
-如果您在使用过程中遇到任何问题或需要帮助，请通过以下方式联系我们：
-
-- 电子邮件：liushun0574@gmail.com
-- GitHub Issues：[提交问题](https://github.com/ShunL12324/comfy-portal/issues)
-
-[English Version](/) 
+<HomePage lang="zh" />
