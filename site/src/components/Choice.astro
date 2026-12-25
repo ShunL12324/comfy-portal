@@ -1,0 +1,9 @@
+---
+// One of a few: a row of names with a mark that slides to the chosen one.
+interface Props { name: string; label: string; options: readonly { id: string; name: string }[] }
+const { name, label, options } = Astro.props;
+---
+<fieldset class="choice" data-choice={name}>
+  <legend class="hidden">{label}</legend>
+  {options.map((o, i) => <label><input type="radio" name={name} value={o.id} checked={i === 0} /><span>{o.name}</span></label>)}
+</fieldset>

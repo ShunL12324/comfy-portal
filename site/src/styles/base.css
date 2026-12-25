@@ -5,6 +5,10 @@
 @font-face { font-family: Plex SC; src: url('/comfy-portal/fonts/plex-sc-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+2000-206F, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF; }
 @font-face { font-family: Plex SC; src: url('/comfy-portal/fonts/plex-sc-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+2000-206F, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF; }
 
+/* Chinese quotation marks and dashes are as wide as a character, so they must not come from the Latin font. */
+@font-face { font-family: Plex SC Marks; src: url('/comfy-portal/fonts/plex-sc-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+2014, U+2018-201D, U+2026; }
+@font-face { font-family: Plex SC Marks; src: url('/comfy-portal/fonts/plex-sc-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+2014, U+2018-201D, U+2026; }
+
 :root {
   --paper: #0a0a0b;
   --well: #131315;
@@ -20,16 +24,18 @@
   color-scheme: dark;
 }
 *, ::before, ::after { box-sizing: border-box; margin: 0; }
-html { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.5 Plex, 'Plex SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-padding-top: calc(var(--top) + 1.5rem); }
+html { background: var(--paper); color: var(--ink); font: 400 clamp(1.0625rem, 0.56rem + 0.56 * min(1vw, 1.6vh), 1.25rem)/1.5 Plex, 'Plex SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-padding-top: calc(var(--top) + 1.5rem); }
 body { overflow-x: clip; }
+.w { white-space: nowrap; }
 a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
 ul, ol { list-style: none; padding: 0; }
 img, svg, video, canvas { display: block; }
 img, video { max-width: 100%; height: auto; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3 { font-weight: 500; text-wrap: balance; }
 code { font: 400 0.9em/1.5 'Plex Mono', ui-monospace, monospace; }
-:lang(zh) { line-break: strict; }
+html:lang(zh) { line-break: strict; font-family: 'Plex SC Marks', Plex, 'Plex SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 6px; }
 ::selection { background: rgb(242 96 31 / 0.45); }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -37,7 +43,11 @@ code { font: 400 0.9em/1.5 'Plex Mono', ui-monospace, monospace; }
 .skip:focus { top: 0.6rem; }
 
 .top { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--top); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; font-size: 0.9375rem; }
-.top::before { content: ''; position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none; background: linear-gradient(rgb(10 10 11 / 0.92) 25%, rgb(10 10 11 / 0)); }
+.top::before, .top::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity 0.35s; }
+.top::before { bottom: -1.5rem; background: linear-gradient(rgb(10 10 11 / 0.92) 25%, rgb(10 10 11 / 0)); }
+.top::after { background: rgb(10 10 11 / 0.84); backdrop-filter: blur(22px) saturate(1.5); border-bottom: 1px solid var(--line); }
+html:not(.over) .top::after { opacity: 0; }
+.over .top::before { opacity: 0; }
 .top .name { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; letter-spacing: -0.01em; }
 .top nav { display: flex; align-items: center; gap: 1.75rem; }
 .top nav a { color: var(--soft); transition: color 0.2s; }
@@ -57,6 +67,17 @@ code { font: 400 0.9em/1.5 'Plex Mono', ui-monospace, monospace; }
 .badge:hover { opacity: 0.86; }
 .badge img { height: 3.125rem; width: auto; }
 
+.code { margin-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; background: rgb(28 28 31 / 0.78); border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem 0.6rem 0.55rem 1rem; }
+.code code { font-size: 0.8125rem; min-width: 0; overflow-wrap: anywhere; }
+.code code span { display: inline-block; }
+.code button { flex: none; min-width: 4.25rem; font-size: 0.8125rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 99px; background: rgb(255 255 255 / 0.1); transition: background 0.2s, color 0.2s; }
+.code button:hover { background: rgb(255 255 255 / 0.18); }
+.code button.done { background: var(--ink); color: #0a0a0b; }
+@media (max-width: 40rem) {
+  .code { padding: 0.4rem 0.4rem 0.4rem 0.8rem; }
+  .code code { font-size: 0.8rem; }
+}
+
 .foot { position: relative; z-index: 2; background: var(--paper); border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--faint); }
 .foot .in { max-width: 76rem; margin: 0 auto; padding: 3.5rem 0 3rem; width: calc(100% - 2 * var(--edge)); display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 2.5rem 2rem; }
 .foot h2 { font-size: 0.875rem; color: var(--ink); margin-bottom: 0.75rem; }
@@ -64,7 +85,7 @@ code { font: 400 0.9em/1.5 'Plex Mono', ui-monospace, monospace; }
 .foot a { transition: color 0.2s; }
 .foot li a:hover { color: var(--ink); }
 .foot .name { color: var(--ink); align-self: start; justify-self: start; }
-.foot p { grid-column: 1 / -1; font-size: 0.8125rem; line-height: 1.7; }
+.foot p { text-wrap: balance; grid-column: 1 / -1; font-size: 0.8125rem; line-height: 1.7; }
 @media (max-width: 52rem) {
   .foot .in { grid-template-columns: 1fr 1fr; padding: 2.75rem 0 2.5rem; }
   .foot .name { grid-column: 1 / -1; }

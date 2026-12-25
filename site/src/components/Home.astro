@@ -1,24 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import Badge from './Badge.astro';
+import Command from './Command.astro';
+import Lines from './Lines.astro';
+import Rich from './Rich.astro';
+import Still from './Still.astro';
 import '../styles/home.css';
-import { frame, home, outside, parts, to, type Lang } from '../copy/home';
+import { frame, home, to, type Lang } from '../copy/home';
 const { lang } = Astro.props as { lang: Lang };
 const t = home[lang];
+const view = (name: string) => ({ wide: to(`/stage/still-${name}-wide.avif`), tall: to(`/stage/still-${name}-tall.avif`) });
 const f = frame[lang];
 ---
 <Base lang={lang} title={t.head.title} text={t.head.text} path="/" kind="home">
+  <script is:inline slot="head">
+    // Without scripts, or with reduced motion, every act is a picture and the page does not move.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('play');
+  </script>
   <main id="content" data-stage={to('/stage/')}>
     <canvas class="stage" aria-hidden="true"></canvas>
     <p class="hidden">{t.stage}</p>
 
     <section class="act open" data-act="open">
+      <Still {...view('open')} first />
       <div class="words">
-        <h1>{parts(t.title).map((p) => <span>{p}</span>)}</h1>
-        <p>{parts(t.lead).map((p) => <span>{p}</span>)}</p>
+        <h1><Lines text={t.title} /></h1>
+        <p><Lines text={t.lead} /></p>
         <div class="do">
           <Badge lang={lang} />
-          <a class="play" href={to(`/film/film-${lang}.mp4`)} data-film><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z" fill="currentColor"></path></svg>{t.watch}</a>
+          <a class="watch" href={to(`/film/film-${lang}.mp4`)} data-film><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z" fill="currentColor"></path></svg>{t.watch}</a>
         </div>
       </div>
     </section>
@@ -26,10 +36,11 @@ const f = frame[lang];
     {(['page', 'shape', 'gallery', 'agent'] as const).map((k) => (
       <section class:list={['act', k]} data-act={k}>
         <div class="pin">
+          <Still {...view(k)} />
           <div class="words">
-            <h2>{parts(t[k].title).map((p) => <span>{p}</span>)}</h2>
-            <p>{parts(t[k].text).map((p) => <span>{p}</span>)}</p>
-            {'more' in t[k] && <p class="more">{(t[k] as { more: string }).more}</p>}
+            <h2><Lines text={t[k].title} /></h2>
+            <p><Lines text={t[k].text} /></p>
+            {'more' in t[k] && <p class="more"><Rich text={(t[k] as { more: string }).more} /></p>}
           </div>
           <p class="hidden">{t[k].alt}</p>
         </div>
@@ -38,15 +49,16 @@ const f = frame[lang];
 
     <section class="act connect" data-act="connect">
       <div class="pin">
+        <Still {...view('connect')} />
         <div class="words">
-          <h2>{parts(t.connect.title).map((p) => <span>{p}</span>)}</h2>
+          <h2><Lines text={t.connect.title} /></h2>
           <ol>
             {t.connect.steps.map((s) => (
               <li>
                 <h3>{s.name}</h3>
                 <div class="more-of-it"><div>
-                  <p>{s.text}</p>
-                  {s.code && <div class="code"><code>{s.code}</code><button type="button" data-copy={s.code} data-done={f.copied}>{f.copy}</button></div>}
+                  <p><Rich text={s.text} /></p>
+                  {s.code && <Command lang={lang} text={s.code} />}
                 </div></div>
               </li>
             ))}
@@ -59,7 +71,7 @@ const f = frame[lang];
 
     <div class="solid">
       <section class="split versions">
-        <h2>{parts(t.versions.title).map((p) => <span>{p}</span>)}</h2>
+        <h2><Lines text={t.versions.title} /></h2>
         <ul>
           {t.versions.rows.map((r) => (
             <li>
@@ -71,9 +83,9 @@ const f = frame[lang];
         </ul>
       </section>
       <section class="split questions">
-        <h2>{parts(t.questions.title).map((p) => <span>{p}</span>)}</h2>
+        <h2><Lines text={t.questions.title} /></h2>
         <div>
-          {t.questions.list.map((q) => <details name="q"><summary>{q.q}</summary><div class="answer"><p>{q.a}</p></div></details>)}
+          {t.questions.list.map((q) => <details name="q"><summary>{q.q}</summary><div class="answer"><p><Rich text={q.a} /></p></div></details>)}
           <a class="all" href={to(t.questions.href)}>{t.questions.all}</a>
         </div>
       </section>
@@ -81,11 +93,12 @@ const f = frame[lang];
 
     <section class="act end" data-act="end">
       <div class="pin">
+        <Still {...view('end')} />
         <div class="words">
-          <h2>{parts(t.end.title).map((p) => <span>{p}</span>)}</h2>
+          <h2><Lines text={t.end.title} /></h2>
           <Badge lang={lang} />
-          <p class="small">{t.end.need}</p>
-          <p class="small">{t.end.free}</p>
+          <p class="small"><Rich text={t.end.need} /></p>
+          <p class="small"><Rich text={t.end.free} /></p>
         </div>
       </div>
     </section>

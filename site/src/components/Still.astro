@@ -1,0 +1,6 @@
+---
+// An act as a picture: for reduced motion, for a browser without 3D, and as a cover while the stage is on its way.
+interface Props { wide: string; tall: string; first?: boolean }
+const { wide, tall, first } = Astro.props;
+---
+<picture class="view"><source media="(max-aspect-ratio: 4 / 5)" srcset={tall} width="780" height="1688" /><img src={wide} width="1920" height="1200" alt="" loading={first ? undefined : 'lazy'} decoding="async" /></picture>

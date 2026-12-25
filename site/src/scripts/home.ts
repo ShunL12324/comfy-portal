@@ -1,3 +1,4 @@
+import './copy';
 import { clamp, seg, smooth } from '../stage/motion';
 import type { Look, Screens } from '../stage/score';
 import type { Stage } from '../stage/stage';
@@ -7,9 +8,9 @@ const canvas = main.querySelector<HTMLCanvasElement>('.stage')!;
 const acts = [...main.querySelectorAll<HTMLElement>('[data-act]')].map((el) => ({ el, words: el.querySelector<HTMLElement>('.words')! }));
 const solid = main.querySelector<HTMLElement>('.solid')!;
 const steps = [...main.querySelectorAll<HTMLElement>('.connect li')];
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const upright = matchMedia('(max-aspect-ratio: 4 / 5)');
 const files = main.dataset.stage!;
+const root = document.documentElement;
 
 /* The film opens over the page. */
 const film = document.querySelector<HTMLDialogElement>('.film')!;
@@ -31,25 +32,23 @@ film.addEventListener('click', (e) => e.target === film && film.close());
 addEventListener('hashchange', () => location.hash === '#film' && openFilm());
 if (location.hash === '#film') openFilm();
 
-for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
-  const name = b.textContent!;
-  b.addEventListener('click', async () => {
-    await navigator.clipboard.writeText(b.dataset.copy!);
-    b.textContent = b.dataset.done!;
-    setTimeout(() => (b.textContent = name), 1600);
-  });
-}
-
 /** Where every act begins and how long it stays, in pixels of the page. */
 let places: { start: number; stay: number }[] = [];
 let view = innerHeight;
 let edge = { top: 0, bottom: 0 };
+/** Text that passes under the bar at the top needs a ground there; the stage does not. */
+function bar() {
+  const y = scrollY;
+  const { start, stay } = places[places.length - 1];
+  root.classList.toggle('over', (y > edge.top - 56 && y < edge.bottom - 24) || y > start + stay + 4 || (y > view * 0.2 && !root.classList.contains('play')));
+}
 function measure() {
   view = canvas.clientHeight || innerHeight;
   const y = scrollY;
   places = acts.map(({ el }) => ({ start: el.getBoundingClientRect().top + y, stay: Math.max(1, el.offsetHeight - view) }));
   const r = solid.getBoundingClientRect();
   edge = { top: r.top + y, bottom: r.bottom + y };
+  bar();
 }
 /** The place on the score that belongs to a place on the page. */
 function toScore(y: number) {
@@ -74,7 +73,7 @@ function speak(y: number) {
     const name = el.dataset.act;
     // Above the iPad and beside the icon the words do not travel: they appear in their place once it is free.
     // In an upright window that is true of all of them, because the phone stands below the words there.
-    const waits = name === 'end' ? [-0.3, -0.04] : i > 0 && (name === 'gallery' || upright.matches) ? [-0.12, 0.06] : null;
+    const waits = name === 'end' ? [0.1, 0.32] : upright.matches && name === 'page' ? [0.02, 0.18] : i > 0 && (name === 'gallery' || upright.matches) ? [-0.12, 0.06] : null;
     const [a, b] = waits ?? [-0.62, -0.18];
     const come = i === 0 ? 1 : smooth(seg((y - start) / view, a, b));
     const go = name === 'end' ? 1 : i === 0 ? 1 - smooth(seg(y / view, 0.12, 0.5)) : 1 - smooth(seg((y - start - stay) / view, 0.1, 0.46));
@@ -87,7 +86,9 @@ function speak(y: number) {
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function live() {
-  const [{ Stage, picture }, { compose, camera }, { VideoTexture, SRGBColorSpace, LinearMipmapLinearFilter }] = await Promise.all([import('../stage/stage'), import('../stage/score'), import('three')]);
+  if (!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) throw new Error('This browser draws no 3D pictures.');
+  const late = setTimeout(() => root.classList.add('cover'), 2400);
+  const [{ Stage, picture, VideoTexture, SRGBColorSpace, LinearMipmapLinearFilter }, { compose, camera }] = await Promise.all([import('../stage/stage'), import('../stage/score')]);
   const small = innerWidth * devicePixelRatio < 1400;
   const [works, gallery] = await Promise.all([picture(`${files}works-${small ? 2048 : 4096}.avif`), picture(`${files}gallery.avif`)]);
 
@@ -147,7 +148,8 @@ async function live() {
   let t = toScore(scrollY);
   let goal = t;
   let shade = 1;
-  if (t > 0.6) look.opening = 1;
+  clearTimeout(late);
+  if (t > 0.6 || root.classList.contains('cover')) look.opening = 1;
   const pointer = { x: 0, y: 0 };
   addEventListener('pointermove', (e) => {
     const x = (e.clientX / innerWidth) * 2 - 1;
@@ -212,7 +214,7 @@ async function live() {
   }
   let last = before;
   requestAnimationFrame(tick);
-  document.documentElement.classList.add('live');
+  root.classList.add('live');
 
   // The rest of the scenery follows once the first picture stands.
   await sleep(look.opening < 1 ? 900 : 0);
@@ -235,6 +237,16 @@ async function live() {
 }
 
 measure();
-speak(scrollY);
-if (!calm.matches) live().catch((e) => (console.error(e), document.documentElement.classList.add('still')));
-else document.documentElement.classList.add('still');
+addEventListener('scroll', bar, { passive: true });
+if (root.classList.contains('play')) {
+  speak(scrollY);
+  live().catch((e) => {
+    // No 3D here: the acts are pictures.
+    console.warn(e);
+    root.classList.remove('play', 'live', 'cover');
+    for (const { words } of acts) {
+      words.style.cssText = '';
+      words.inert = false;
+    }
+  });
+} else addEventListener('resize', measure);

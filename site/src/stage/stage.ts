@@ -27,6 +27,8 @@ import {
   type Material,
   type VideoTexture,
 } from 'three';
+/** For the pages, so that they don't pull in the whole library a second time. */
+export { CanvasTexture, LinearMipmapLinearFilter, SRGBColorSpace, VideoTexture } from 'three';
 import { Glow } from './glow';
 import { Graph } from './graph';
 import { Pad } from './pad';
@@ -97,7 +99,7 @@ export class Stage {
   private readonly solid: Material[] = [];
   private readonly rails: { group: Group; light: ShaderMaterial; body: MeshStandardMaterial }[] = [];
   private readonly metals: { material: MeshStandardMaterial; level: number }[] = [];
-  private readonly works: Works;
+  private readonly works?: Works;
   private readonly phone = new Group();
   private readonly screen: ShaderMaterial;
   private readonly mirror: Mesh<BufferGeometry, ShaderMaterial>;
@@ -122,7 +124,7 @@ export class Stage {
   private width = 1;
   private height = 1;
 
-  constructor(canvas: HTMLCanvasElement, maps: { works: Texture; screen: Texture }) {
+  constructor(canvas: HTMLCanvasElement, maps: { works: Texture | null; screen: Texture }) {
     const r = (this.renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }));
     r.outputColorSpace = SRGBColorSpace;
     r.toneMapping = NoToneMapping;
@@ -182,8 +184,10 @@ export class Stage {
     scale.position.z = CENTRE;
     scale.renderOrder = 3;
 
-    this.works = new Works(maps.works);
-    this.scene.add(this.works.mesh, this.works.reflection);
+    if (maps.works) {
+      this.works = new Works(maps.works);
+      this.scene.add(this.works.mesh, this.works.reflection);
+    }
 
     // A plain modern phone, without any maker's marks.
     const w = SCREEN.width + EDGE * 2;
@@ -371,12 +375,12 @@ export class Stage {
       light.uniforms.end.value = v.end;
       light.uniforms.gain.value = v.gain * m.light;
     });
-    this.works.place(
+    this.works?.place(
       [2, 1, 0].map((i, ring) => ({ turn: m.rails[i].turn, lift: m.rails[i].lift / [0.62, 1.62, 2.62][ring] })),
       m.works.stand,
       m.works.light,
     );
-    this.works.light = 0.96 * m.light;
+    if (this.works) this.works.light = 0.96 * m.light;
     for (const { material, level } of this.metals) material.envMapIntensity = level * m.light;
     this.phoneMetal.envMapIntensity = Math.max(m.phone.light, m.pad.light) * m.light;
     this.phoneGlass.envMapIntensity = 0.5 * Math.max(m.phone.light, m.pad.light) * m.light;
@@ -464,7 +468,7 @@ export class Stage {
     for (const s of this.solid) s.colorWrite = !on;
     for (const f of this.floor) f.colorWrite = !on;
     for (const { light } of this.rails) light.uniforms.glow.value = on ? 1 : 0;
-    this.works.glow = on;
+    if (this.works) this.works.glow = on;
     if (this.graph?.group.visible) this.graph.glow = on;
     if (this.wall?.group.visible) this.wall.glow = on;
     if (this.pad?.group.visible) this.pad.glow = on;

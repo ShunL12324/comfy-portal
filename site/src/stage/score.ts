@@ -33,22 +33,22 @@ const wide: Key[] = [
 const tall: Key[] = [
   [0, 0, 1.95, 0, 0, 2.2, 15.9, 6.3, 0, -0.27],
   [1, 0, 1.95, 0, 0, 2.3, 15.9, 7.4, 0, 0],
-  [1.3, 0, 3.1, 0.3, -4, 3.4, 15, 8.9, 0, -0.02],
-  [1.62, 0, 3.1, 0.4, -5, 3.3, 14.8, 8.8, 0, -0.02],
-  [2.05, 0, 1.8, 0.6, -6, 2.05, 13, 5.7, 0, -0.17],
+  [1.3, 0, 3.1, 0.3, -4, 3.4, 15, 8.9, 0, -0.03],
+  [1.76, 0, 3.1, 0.4, -5, 3.3, 14.8, 8.8, 0, -0.03],
+  [2.14, 0, 1.8, 0.6, -6, 2.05, 13, 5.7, 0, -0.17],
   [3, 0, 1.8, 0.6, -10, 1.95, 13, 5.5, 0, -0.17],
   [3.55, 0, 1.95, 0.2, -46, 2.8, 11, 7.2, 0, -0.1],
   [4, 0, 1.96, 0.1, -44, 2.7, 11, 6.7, 0, -0.17],
   [5, 0, 1.96, 0.1, -8, 2.3, 12, 6.5, 0, -0.17],
-  [5.5, 0, 2.3, 0.3, 0, 2.3, 15, 9, 0, 0],
+  [5.52, 0, 2.45, 0.3, 0, 2.4, 15, 12.6, 0, -0.06],
   [5.98, 0, 2.6, 0.3, 0, 2.5, 15, 12.8, 0, -0.13],
   [7, 0, 2.6, 0.3, 0, 2.55, 15, 12.4, 0, -0.13],
   [7.5, 0, 1.9, 0.6, 6, 2.6, 14, 8, 0, -0.14],
   [8, 0, 1.8, 0.6, 10, 2.4, 13, 5.7, 0, -0.17],
   [9, 0, 1.8, 0.6, 5, 2.2, 13, 5.5, 0, -0.17],
-  [9.6, 0, 1.6, 0.4, -4, 3.2, 14, 7.2, 0, -0.16],
-  [10, 0, 1.6, 0.4, -8, 3.2, 14, 6.6, 0, -0.18],
-  [11, 0, 1.6, 0.4, -12, 3.0, 14, 6.3, 0, -0.18],
+  [9.6, 0, 1.6, 0.4, -4, 3.2, 14, 7.6, 0, -0.17],
+  [10, 0, 1.6, 0.4, -8, 3.2, 14, 7.3, 0, -0.205],
+  [11, 0, 1.6, 0.4, -12, 3.0, 14, 7.1, 0, -0.205],
 ];
 const lines = (keys: Key[]) => Array.from({ length: 9 }, (_, i) => track(keys.map((k) => [k[0], k[i + 1]] as [number, number])));
 const paths = { wide: lines(wide), tall: lines(tall) };
@@ -97,7 +97,7 @@ function end(t: number, { upright, aspect }: Pick<Look, 'upright' | 'aspect'>): 
   const a = lerp(-26, -90, smooth(u)) * rad;
   const d = lerp(13, 34, u ** 1.5);
   const y = lerp(0.35, 0, u);
-  const high = upright ? lerp(9, 24.5 * clamp(0.46 / aspect, 0.8, 1.2), u) : lerp(6.4, 15.4, u);
+  const high = upright ? lerp(9, 24.5 * clamp(0.46 / aspect, 0.8, 1.2), u) : lerp(6.4, 15.4 * clamp(1.6 / aspect, 1, 1.4), u);
   return { from: [Math.cos(e) * Math.sin(a) * d, y + Math.sin(e) * d, Math.cos(e) * Math.cos(a) * d], to: [0, y, 0], high, x: upright ? 0 : -0.205 * u, y: upright ? 0.13 * u : 0 };
 }
 
@@ -120,7 +120,10 @@ export function compose(t: number, look: Look, screens: Screens, cell: ((pad: Mo
   if (t > 1) for (const r of rails) r.gain *= 1 - smooth(seg(t, 1.05, 1.5));
 
   // The workflow: light runs through the cables, they let go, the nodes find their place on the page.
-  const graph = { show: smooth(seg(t, 1.12, 1.36)), run: seg(t, 1.2, 1.6), cut: seg(t, 1.56, 1.72), fly: seg(t, 1.62, 2.42) };
+  // In an upright window they have to be there before the words, which stand where they come from.
+  const graph = upright
+    ? { show: smooth(seg(t, 1.12, 1.32)), run: seg(t, 1.2, 1.5), cut: seg(t, 1.46, 1.6), fly: seg(t, 1.52, 2.14) }
+    : { show: smooth(seg(t, 1.12, 1.36)), run: seg(t, 1.2, 1.6), cut: seg(t, 1.56, 1.72), fly: seg(t, 1.62, 2.42) };
   if (t > 2.2 && t < 3.4) rails.forEach((r, i) => ((r.gain = 0.55 * smooth(seg(t, 2.3 + i * 0.05, 2.6 + i * 0.05)) * (1 - smooth(seg(t, 3.0, 3.3)))), (r.end = 1.02 * smooth(seg(t, 2.25 + i * 0.05, 2.75 + i * 0.05)))));
 
   // The picture leaves the phone as a wall of noise and becomes a portrait, from the top down.

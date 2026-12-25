@@ -1,0 +1,7 @@
+---
+import { parts } from '../copy/home';
+import Rich from './Rich.astro';
+// A title in parts that stay together. Chinese stops are set narrow; between two parts on one line they keep a little air.
+const { text } = Astro.props as { text: string };
+---
+{parts(text).map((p) => <span class:list={{ stop: /[，。？！、：]$/.test(p) }}><Rich text={p} /></span>)}

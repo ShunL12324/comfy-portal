@@ -1,0 +1,9 @@
+---
+import { frame, type Lang } from '../copy/home';
+// A command with a button that copies it. It may only break before an option. `extra` is an option that can be added.
+interface Props { lang: Lang; text: string; extra?: string; class?: string }
+const { lang, text, extra, class: name } = Astro.props;
+const f = frame[lang];
+const pieces = text.split(/ (?=--)/);
+---
+<div class:list={['code', name]}><code>{pieces.map((p, i) => <>{i > 0 && ' '}<span>{p}</span></>)}{extra && <> <span class="extra" hidden>{extra}</span></>}</code><button type="button" data-copy data-done={f.copied}>{f.copy}</button></div>

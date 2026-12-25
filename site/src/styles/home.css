@@ -1,13 +1,23 @@
-/* The stage lies behind the page and never moves; the words pass over it. */
-.stage { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; opacity: 0; transition: opacity 0.7s; }
+/* The stage lies behind the page and never moves; the words pass over it. Without it (no `play`) every act is a picture. */
+.stage { display: none; position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; opacity: 0; transition: opacity 0.7s; }
+.play .stage { display: block; }
 .live .stage { opacity: 1; }
-.act { position: relative; z-index: 1; height: calc(100svh + var(--pin, 0svh)); margin-top: var(--gap, 0svh); pointer-events: none; }
+.act { position: relative; z-index: 1; height: 100svh; pointer-events: none; }
+.play .act { height: calc(100svh + var(--pin, 0svh)); margin-top: var(--gap, 0svh); }
 .act .words { pointer-events: auto; }
 .pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.view { position: absolute; inset: 0; z-index: -1; }
+.view img { width: 100%; height: 100%; object-fit: cover; }
+.play .view { display: none; }
+/* It takes long: the first picture stands in until the stage is there. */
+.play.cover .open .view { display: block; position: fixed; animation: appear 0.6s both; }
+.play.cover.live .open .view { display: none; }
+@keyframes appear { from { opacity: 0; } }
 .words { opacity: var(--seen, 1); }
 .words h2 { font-size: clamp(2.5rem, 4.3vw, 3.875rem); line-height: 1.04; letter-spacing: -0.032em; }
 .words h1 span, .words h2 span, .split h2 span { display: inline-block; white-space: pre-wrap; }
-:lang(zh) :is(h1, h2) { font-feature-settings: 'palt'; letter-spacing: -0.01em; }
+:lang(zh) :is(h1, h2) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
+:lang(zh) :is(h1, h2) .stop:not(:last-child) { margin-right: 0.14em; }
 .words p { color: var(--soft); font-size: 1.25rem; line-height: 1.48; letter-spacing: -0.008em; text-wrap: pretty; }
 .words h2 + p { margin-top: 1.375rem; }
 .words .more { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.5; color: var(--faint); }
@@ -17,9 +27,9 @@
 .open h1 { font-size: clamp(3.25rem, 6.6vw, 6rem); line-height: 1; letter-spacing: -0.042em; }
 .open .words p { margin-top: 1.5rem; max-width: 40rem; text-wrap: balance; }
 .do { margin-top: 1.875rem; display: flex; align-items: center; gap: 1.75rem; }
-.play { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 500; color: var(--ink); padding: 0.6rem 0; }
-.play svg { color: var(--signal); transition: transform 0.35s var(--settle); }
-.play:hover svg { transform: scale(1.18); }
+.watch { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 500; color: var(--ink); padding: 0.6rem 0; }
+.watch svg { color: var(--signal); transition: transform 0.35s var(--settle); }
+.watch:hover svg { transform: scale(1.18); }
 
 .page { --gap: 95svh; --pin: 130svh; }
 .shape { --gap: 75svh; --pin: 165svh; }
@@ -30,7 +40,7 @@
 .page .words, .connect .words { left: var(--edge); }
 .shape .words, .agent .words { right: var(--edge); }
 .gallery .words { top: 11.5svh; transform: none; left: 0; right: 0; width: auto; padding: 0 var(--edge); text-align: center; }
-.gallery .words p { max-width: 44rem; margin-inline: auto; margin-top: 1rem; }
+.gallery .words p { max-width: 44rem; margin-inline: auto; margin-top: 1rem; text-wrap: balance; }
 .gallery .words p span, .open .words p span { display: inline-block; }
 
 .connect .words { width: min(32rem, 40vw); }
@@ -40,10 +50,6 @@
 .connect li::before { content: counter(n); position: absolute; left: 0; top: 0.06rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.8125rem; font-weight: 600; color: #0a0a0b; background: color-mix(in srgb, var(--signal) calc(var(--on, 1) * 100%), #6a6a70); }
 .connect h3 { font-size: 1.1875rem; line-height: 1.4; letter-spacing: -0.01em; }
 .connect li p { font-size: 1.0625rem; margin-top: 0.2rem; }
-.code { margin-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; background: rgb(28 28 31 / 0.78); border: 1px solid var(--line); border-radius: 12px; padding: 0.6rem 0.7rem 0.6rem 1rem; }
-.code code { font-size: 0.8125rem; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
-.code button { flex: none; font-size: 0.8125rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 99px; background: rgb(255 255 255 / 0.1); transition: background 0.2s; }
-.code button:hover { background: rgb(255 255 255 / 0.18); }
 .where { margin-top: 2rem; padding-left: 2.6rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; }
 .words .where { font-size: 1rem; }
 .where a, .all, .versions a { color: var(--ink); text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 0.28em; transition: text-decoration-color 0.2s; }
@@ -55,6 +61,7 @@
 .split { width: calc(100% - 2 * var(--edge)); margin: 0 auto; display: grid; grid-template-columns: 5fr 7fr; gap: 2rem 3rem; align-items: start; }
 .split + .split { margin-top: 8.5rem; }
 .split h2 { font-size: clamp(2.125rem, 3.3vw, 2.875rem); line-height: 1.08; letter-spacing: -0.028em; }
+:lang(zh) .split h2 { max-width: 8em; }
 .versions li { display: grid; grid-template-columns: 6.5rem 1fr auto; align-items: baseline; gap: 0 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
 .versions li:last-child { border-bottom: 1px solid var(--line); }
 .versions b { font-size: 2.25rem; font-weight: 400; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--faint); }
@@ -99,7 +106,7 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .do { margin-top: 1.5rem; gap: 1.25rem; }
   .badge img { height: 2.875rem; }
   .pin .words, .gallery .words, .connect .words { top: 4.75rem; transform: none; left: 0; right: 0; width: auto; padding: 0 var(--edge); text-align: left; }
-  .gallery .words p { margin-top: 0.875rem; }
+  .gallery .words p { margin: 0.875rem 0 0; max-width: none; text-wrap: pretty; }
   .connect ol { margin-top: 1.25rem; }
   .connect li + li { margin-top: 0.875rem; }
   .connect li p { font-size: 1rem; line-height: 1.42; }
@@ -107,9 +114,14 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .live .more-of-it { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--settle), opacity 0.3s; }
   .live .more-of-it > div { overflow: hidden; min-height: 0; }
   .live .now .more-of-it { grid-template-rows: 1fr; opacity: 1; }
-  .code { padding: 0.4rem 0.4rem 0.4rem 0.8rem; margin-top: 0.5rem; }
-  .code code { font-size: 0.8125rem; white-space: normal; }
+  .connect .code { margin: 0.5rem 0 0 -2.6rem; }
   .where { display: none; }
+  /* As a picture the act is as long as its steps, and the phone stands below them. */
+  html:not(.play) .connect, html:not(.play) .connect .pin { height: auto; }
+  html:not(.play) .connect .words { position: relative; padding-top: 4.75rem; top: 0; }
+  html:not(.play) .connect .view { position: relative; display: block; height: 62svh; }
+  html:not(.play) .connect .view img { object-position: 50% 100%; }
+  html:not(.play) .connect .pin { display: flex; flex-direction: column-reverse; }
   .solid { padding: 5rem 0 4rem; }
   .split { grid-template-columns: 1fr; gap: 1.75rem; }
   .split + .split { margin-top: 5.5rem; }
@@ -121,4 +133,27 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .end .small { margin-inline: auto; font-size: 0.875rem; margin-top: 1.25rem; }
   .film { width: calc(100vw - 1.5rem); }
   .film video { border-radius: 12px; }
+}
+
+/* A phone on its side: titles, and only what belongs to them. */
+@media (max-height: 30rem) and (min-aspect-ratio: 4 / 5) {
+  .open .words { padding-top: 3.75rem; }
+  .open h1 { font-size: 2.25rem; }
+  .open .words p, .gallery .words p, .words .more, .where { display: none; }
+  .do { margin-top: 0.625rem; gap: 1.25rem; }
+  .badge img { height: 2.375rem; }
+  .words h2 { font-size: 1.875rem; }
+  .words p { font-size: 0.9375rem; line-height: 1.45; }
+  .words h2 + p { margin-top: 0.75rem; }
+  .pin .words { top: calc(50% + var(--top) / 2); }
+  .gallery .words { top: 3.5rem; }
+  .connect ol { margin-top: 0.875rem; }
+  .connect li + li { margin-top: 0.5rem; }
+  .connect h3 { font-size: 1rem; }
+  .connect li p { font-size: 0.875rem; }
+  .live .more-of-it { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--settle), opacity 0.3s; }
+  .live .more-of-it > div { overflow: hidden; min-height: 0; }
+  .live .now .more-of-it { grid-template-rows: 1fr; opacity: 1; }
+  .end .small { font-size: 0.8125rem; margin-top: 0.875rem; }
+  .end .badge { margin-top: 1rem; }
 }

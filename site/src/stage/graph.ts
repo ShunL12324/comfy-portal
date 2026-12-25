@@ -35,6 +35,10 @@ interface Plan {
   light: Partial<Record<Name, number>>;
   links: [Name, number, Name, number][];
   size: number;
+  /** In which order the pinned nodes land. */
+  order: Partial<Record<Name, number>>;
+  /** Their way: how soon they are above their place, how high and how far forward they swing. */
+  arch: [number, number, number];
 }
 const wide: Plan = {
   size: 1,
@@ -71,18 +75,20 @@ const wide: Plan = {
     ['decode', 0, 'upscale', 0],
     ['decode', 1, 'video', 0],
   ],
+  order: { lora: 0, prompt: 1, sampler: 2 },
+  arch: [0.55, 0.35, 1.1],
 };
 const tall: Plan = {
-  size: 1.12,
+  size: 1,
   at: {
-    checkpoint: [-0.6, 0.66, 0],
-    image: [-0.58, 0.31, -0.2],
-    latent: [-0.6, -0.02, 0],
-    lora: [0.02, 0.79, 0.3],
-    prompt: [0.03, 0.5, 0.6],
-    negative: [0.02, 0.27, 0.3],
-    control: [0, 0.04, 0],
-    sampler: [0.62, 0.4, 0.7],
+    checkpoint: [-0.66, 0.67, 0],
+    image: [-0.66, 0.41, -0.2],
+    latent: [-0.66, 0.2, 0],
+    lora: [0, 0.765, 0.2],
+    prompt: [0, 0.59, 0.4],
+    negative: [0, 0.45, 0.2],
+    control: [0, 0.28, 0],
+    sampler: [0.655, 0.5, 0.4],
   },
   light: { checkpoint: 0.05, image: 0.1, latent: 0.2, lora: 0.35, prompt: 0.42, negative: 0.46, control: 0.5, sampler: 0.8 },
   links: [
@@ -96,10 +102,12 @@ const tall: Plan = {
     ['latent', 0, 'control', 1],
     ['control', 0, 'sampler', 3],
   ],
+  order: { sampler: 0, lora: 1, prompt: 2 },
+  arch: [0.8, 0.1, 0.45],
 };
 
-/** The three nodes that are pinned to the page: where on the screen, in points, and in which order. */
-const PINNED: Partial<Record<Name, [number, number, number]>> = { lora: [201, 800, 0], prompt: [201, 597, 1], sampler: [201, 716, 2] };
+/** The three nodes that are pinned to the page: where on the screen, in points. */
+const PINNED: Partial<Record<Name, [number, number]>> = { lora: [201, 800], prompt: [201, 597], sampler: [201, 716] };
 const LAYERS: [number, number] = [38, 822];
 
 const faceVertex = /* glsl */ `
@@ -285,7 +293,7 @@ export class Graph {
   update(v: { show: number; run: number; cut: number; fly: number; time: number }, point: (x: number, y: number, lift: number, out: Vector3) => void, facing: Quaternion, scale: number) {
     this.group.visible = v.show > 0.001 && v.fly < 1;
     if (!this.group.visible) return;
-    const { size, light, links } = this.plan;
+    const { size, light, links, arch } = this.plan;
     for (const p of this.plates) {
       const pinned = PINNED[p.name];
       const u = p.face.uniforms;
@@ -304,7 +312,8 @@ export class Graph {
       let blank = 0;
       let ring = 0;
       if (pinned) {
-        const [x, y, order] = pinned;
+        const [x, y] = pinned;
+        const order = this.plan.order[p.name]!;
         const start = 0.03 + order * 0.2;
         const k = seg(v.fly, start, start + 0.42);
         const lift = spring(seg(v.fly, 0, 0.3), 0.7, 0.9);
@@ -312,9 +321,9 @@ export class Graph {
         p.mid.z += 0.55 * lift;
         const t = smoother(k);
         point(x, y, 0.1 - 0.074 * slow(seg(v.fly, start + 0.36, start + 0.46)), this.target);
-        const cx = lerp(p.mid.x, this.target.x, 0.55);
-        const cy = lerp(p.mid.y, this.target.y, 0.55) + 0.35;
-        const cz = lerp(p.mid.z, this.target.z, 0.55) + 1.1;
+        const cx = lerp(p.mid.x, this.target.x, arch[0]);
+        const cy = lerp(p.mid.y, this.target.y, 0.55) + arch[1];
+        const cz = lerp(p.mid.z, this.target.z, 0.55) + arch[2];
         const a = (1 - t) ** 2;
         const b = 2 * t * (1 - t);
         const c = t * t;
