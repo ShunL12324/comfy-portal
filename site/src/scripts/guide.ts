@@ -113,6 +113,8 @@ let seen = false;
 function flat() {
   device.append(screen.canvas);
   root.classList.add('flat');
+  // Its first picture stands before it comes into view.
+  screen.step(0);
   let last = performance.now();
   const tick = (now: number) => {
     if (!root.classList.contains('flat')) return;
