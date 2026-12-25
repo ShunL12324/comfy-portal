@@ -31,12 +31,12 @@ export default defineConfig({
           {
             text: 'Guide',
             items: [
-              { text: 'Introduction', link: '/guide/' },
+              { text: 'Set Up a Server', link: '/guide/' },
               { text: 'Local Server', link: '/guide/local-server' },
               { text: 'Remote Server', link: '/guide/remote-server' },
-              { text: 'RunPod Server', link: '/guide/remote-server-runpod' },
-              { text: 'Workflow JSON', link: '/guide/workflow-json' },
-              { text: 'FAQ', link: '/guide/faq' }
+              { text: 'RunPod', link: '/guide/remote-server-runpod' },
+              { text: 'Add Workflows', link: '/guide/workflow-json' },
+              { text: 'Questions and Answers', link: '/guide/faq' }
             ]
           }
         ]
@@ -48,8 +48,13 @@ export default defineConfig({
       description: 'ComfyUI，尽在 iPhone 与 iPad。连接你自己的服务器，运行工作流，收好每一幅作品。',
       link: '/zh/',
       themeConfig: {
+        outline: { label: '本页内容' },
+        docFooter: { prev: '上一篇', next: '下一篇' },
+        sidebarMenuLabel: '菜单',
+        returnToTopLabel: '返回顶部',
+        darkModeSwitchLabel: '外观',
         nav: [
-          { text: '指南', link: '/zh/guide/local-server' }, // Pointing to first guide as index is missing
+          { text: '指南', link: '/zh/guide/' },
           { text: '隐私政策', link: '/zh/privacy' },
           { text: '服务条款', link: '/zh/terms' }
         ],
@@ -57,10 +62,11 @@ export default defineConfig({
           {
             text: '指南',
             items: [
+              { text: '设置服务器', link: '/zh/guide/' },
               { text: '本地服务器', link: '/zh/guide/local-server' },
               { text: '远程服务器', link: '/zh/guide/remote-server' },
-              { text: 'RunPod 服务器', link: '/zh/guide/remote-server-runpod' },
-              { text: '工作流 JSON', link: '/zh/guide/workflow-json' },
+              { text: 'RunPod', link: '/zh/guide/remote-server-runpod' },
+              { text: '添加工作流', link: '/zh/guide/workflow-json' },
               { text: '常见问题', link: '/zh/guide/faq' }
             ]
           }

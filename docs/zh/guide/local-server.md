@@ -1,100 +1,51 @@
 ---
-title: 本地服务器设置
+title: 本地服务器
 lang: zh
 ---
 
-# 本地服务器设置指南
+# 本地服务器
 
-本指南将帮助您在本地计算机上设置 ComfyUI 服务器，以便与 Comfy Portal iOS 应用程序配合使用。
+连接同一 Wi-Fi 下电脑上的 ComfyUI。如果还没有 ComfyUI，请先[安装](https://docs.comfy.org/zh/get_started)。
 
-## 前提条件
+## 1. 启动 ComfyUI
 
-- Python 3.10 或更高版本
-- Git
-- NVIDIA GPU（推荐）或 CPU
-- 至少 8GB RAM
-- 足够的存储空间用于模型（建议 20GB+）
+默认情况下，只有电脑自己能访问 ComfyUI。启动时加上 `--listen`，同一网络中的其他设备才能连接。在 ComfyUI 目录中运行：
 
-## 安装步骤
-
-### 1. 安装 ComfyUI
-
-1. 克隆 ComfyUI 仓库：
 ```bash
-git clone https://github.com/comfyanonymous/ComfyUI.git
-cd ComfyUI
+python main.py --listen 0.0.0.0 --port 8188
 ```
 
-2. 创建并激活虚拟环境（推荐）：
-```bash
-python -m venv venv
-# Windows
-.\venv\Scripts\activate
-# macOS/Linux
-source venv/bin/activate
-```
+如果使用 Comfy Desktop，请打开所用 Build 的页面，在 **Startup arguments** 中加入 `--listen 0.0.0.0`，然后重新启动。
 
-3. 安装依赖：
-```bash
-pip install torch torchvision torchaudio
-pip install -r requirements.txt
-```
+想在运行时看着画面成形，再加上 `--preview-method auto`。
 
-### 2. 下载模型
+## 2. 查看电脑的地址
 
-1. 创建模型目录：
-```bash
-mkdir models/checkpoints
-```
+| 系统 | 命令 |
+| :-- | :-- |
+| Windows | `ipconfig` |
+| macOS | `ipconfig getifaddr en0` |
+| Linux | `hostname -I` |
 
-2. 下载基础模型（如 SD 1.5）并放置在 `models/checkpoints` 目录中
+地址通常以 `192.168.` 或 `10.` 开头。
 
-### 3. 启动服务器
+## 3. 添加服务器
 
-1. 运行 ComfyUI：
-```bash
-python main.py
-```
+在 Comfy Portal 中，轻点左上角的服务器名称，再轻点 **Add Server**。首次使用时，**Add Server** 就在屏幕中间。
 
-2. 服务器将在 `http://127.0.0.1:8188` 启动
+- **ComfyUI Address：** 填写地址和端口，例如 `192.168.1.20:8188`。`http://` 可以省略。
+- **Name：** 名称，可不填。
+- **Server Token：** 留空。
 
-### 4. 配置 Comfy Portal
+![Add Server 页面](../../assets/images/add-server.webp){.shot}
 
-1. 打开 Comfy Portal iOS 应用
-2. 点击"添加服务器"
-3. 选择"本地服务器"
-4. 输入您计算机的本地 IP 地址和端口（默认 8188）
-5. 点击"连接"测试连接
+轻点 **Add**。iOS 询问时，请允许 Comfy Portal 查找本地网络中的设备。
 
-## 注意事项
+## 如果无法连接
 
-- 确保您的 iOS 设备和运行 ComfyUI 的计算机在同一个本地网络中
-- 如果遇到连接问题，检查防火墙设置
-- 建议使用固定的本地 IP 地址
+- 在 iPhone 的 Safari 浏览器中打开同一个地址。如果也打不开，问题出在电脑或网络上。
+- 确认两台设备连接的是同一个 Wi-Fi。访客网络通常不允许设备互相访问。
+- 在电脑的防火墙中放行 8188 端口。
+- 前往 iOS 的“设置”，确认已为 Comfy Portal 打开“本地网络”。
 
-## 故障排除
-
-### 常见问题
-
-1. **无法连接到服务器**
-   - 确认计算机和手机在同一网络
-   - 检查防火墙设置
-   - 验证服务器 IP 地址和端口
-
-2. **模型加载失败**
-   - 确认模型文件放置在正确目录
-   - 检查模型文件完整性
-
-3. **性能问题**
-   - 检查 GPU 驱动是否最新
-   - 监控系统资源使用情况
-
-### 获取帮助
-
-如果您遇到其他问题：
-
-- 查看 [ComfyUI GitHub Issues](https://github.com/comfyanonymous/ComfyUI/issues)
-- 在我们的 [GitHub 仓库](https://github.com/ShunL12324/comfy-portal/issues) 提交问题
-- 发送邮件至 liushun0574@gmail.com
-
-[返回文档首页](/zh/) 
+过一段时间，路由器可能会为电脑分配新的地址。遇到这种情况，可以在路由器设置中为电脑保留固定地址。

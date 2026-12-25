@@ -1,37 +1,40 @@
 ---
-title: Export Workflow JSON
+title: Add Workflows
 ---
 
-# Getting Workflow JSON in API Format
+# Add Workflows
 
-To import workflows into Comfy Portal, you'll need to export them from ComfyUI in API format. Here's how to do it:
+There are three ways to bring a workflow into Comfy Portal. Each starts at the button with the plus sign at the top right of the Workflows page.
 
-## Step 1: Enable Developer Mode
+![The Add Workflow menu](../assets/images/add-workflow.webp){.shot}
 
-1. Open ComfyUI in your browser
-2. Click the settings button in the bottom left corner
-3. Under "Comfy" section, find "Dev mode" and enable it
+## Sync from your server
 
-![Enable Dev Mode](../assets/images/dev-mode.png)
+This is the easiest way when you have many workflows. It needs the [Comfy Portal Endpoint](https://github.com/ShunL12324/comfy-portal-endpoint) extension on the server.
 
-## Step 2: Export the Workflow
+1. In ComfyUI Manager, search for `comfy-portal-endpoint` and install it. Or clone it:
 
-1. Open the workflow you want to export
-2. Click the menu button in the top left corner
-3. Go to "Workflow" > "Export(API)"
-4. The JSON file will be automatically downloaded
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/ShunL12324/comfy-portal-endpoint
+```
 
-![Export Workflow API](../assets/images/export-workflow-api.png)
+2. Restart ComfyUI. The first start takes longer, because the extension installs a small browser that converts the workflows.
+3. In Comfy Portal, choose **Sync from Server**.
 
-## Step 3: Import to Comfy Portal
+The app shows every workflow that is saved in ComfyUI.
 
-You have two options to import the workflow:
+## Import a file
 
-1. **Import File**: Import the downloaded JSON file directly into the app
-2. **Import from Clipboard**: Copy all the content from the JSON file to your phone's clipboard, then use the "Import from Clipboard" option in the app
+1. Open the workflow in ComfyUI and check that it runs.
+2. Choose **File**, then **Export Workflow (API)**. In some versions, the menu is called **Workflow** and the item **Export (API)**. If you can't find it, turn on **Dev Mode** in the settings of ComfyUI.
+3. Bring the file to your iPhone or iPad, for example with AirDrop or iCloud Drive.
+4. In Comfy Portal, choose **Choose JSON File**. If you copied the text of the file instead, choose **Paste JSON**.
 
-## Tips
+::: tip
+The app needs the API format. A file from the plain **Export** item doesn't work.
+:::
 
-- Make sure the workflow is working correctly in ComfyUI before exporting
-- The API format JSON contains all necessary node configurations and connections
-- This format is different from the regular workflow export format, make sure to use the "Export(API)" option
+## Start from a template
+
+Choose **Starter Templates** for a simple workflow, such as text to image. Your server needs the model that the template uses. You can choose another model on the workflow page.

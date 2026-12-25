@@ -52,3 +52,8 @@
 }
 .VPNavBarTitle .title { font-weight: 600; letter-spacing: -0.01em; }
 .VPNavBarTitle .logo { height: 26px; }
+
+/* A screen of the app in a guide. */
+.vp-doc img.shot { width: 280px; margin: 24px 0; border-radius: 24px; border: 1px solid var(--cp-line); }
+.vp-doc h1:lang(zh), .vp-doc h2:lang(zh), .vp-doc h3:lang(zh) { letter-spacing: 0; }
+.vp-doc .custom-block.tip { background: var(--vp-c-bg-alt); border-color: var(--cp-line); }

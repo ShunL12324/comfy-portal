@@ -1,40 +1,18 @@
 ---
-title: Server Setup Guides
+title: Set Up a Server
 ---
 
-Welcome to the Comfy Portal server setup guides. Here you'll find detailed instructions for setting up and running your ComfyUI server in different environments.
+# Set Up a Server
 
-## Available Guides
+Comfy Portal runs your workflows on a ComfyUI server of your own. Choose the guide for the place where ComfyUI runs.
 
-### Local Server
+| Where ComfyUI runs | Guide |
+| :-- | :-- |
+| On a computer on your Wi-Fi | [Local Server](local-server) |
+| At home, while you are away | [Remote Server: with Tailscale](remote-server#with-tailscale) |
+| On a host of your own on the internet | [Remote Server: with HTTPS and a token](remote-server#with-https-and-a-token) |
+| On a rented GPU at RunPod | [RunPod](remote-server-runpod) |
 
-- [Local Server Setup Guide](local-server) - Learn how to set up and run ComfyUI on your local machine.
+Then [add your workflows](workflow-json).
 
-### Remote Servers
-
-- [Remote Server Setup Guide](remote-server) - General guide for setting up ComfyUI on a remote server.
-- [RunPod Server Setup Guide](remote-server-runpod) - Specific instructions for setting up ComfyUI on RunPod.
-
-### Workflow Management
-
-- [Getting Workflow JSON](workflow-json) - Learn how to export workflows from ComfyUI in API format for importing into Comfy Portal.
-
-## Getting Started
-
-Choose the guide that best fits your needs:
-
-1. If you want to run ComfyUI on your own computer, follow the [Local Server Setup Guide](local-server).
-2. If you want to run ComfyUI on a remote server:
-   - For general remote server setup, use the [Remote Server Setup Guide](remote-server)
-   - For RunPod specific setup, use the [RunPod Server Setup Guide](remote-server-runpod)
-3. To import workflows, check the [Getting Workflow JSON](workflow-json) guide.
-
-## Need Help?
-
-If you encounter any issues or need assistance:
-
-- Check our [FAQ](faq) section
-- Join our community discussions
-- Contact support at liushun0574@gmail.com
-
-Remember to check back regularly as these guides are updated with new information and improvements.
+These guides are for Comfy Portal 2.0 on iPhone and iPad. On Android or an earlier iOS, see [Version 1.1.0](faq#version-1-1-0).

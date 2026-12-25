@@ -1,191 +1,77 @@
 ---
-title: 远程服务器设置
+title: 远程服务器
 lang: zh
 ---
 
-# 远程服务器设置指南
+# 远程服务器
 
-本指南将帮助您在远程服务器上设置 ComfyUI，使其可以通过互联网访问。这对于想要随时随地使用 Comfy Portal 的用户来说是理想的选择。
+无论身在何处，都能连上你的 ComfyUI。ComfyUI 本身没有密码，请勿在没有保护的情况下，将它的端口开放到互联网。任何人找到它，都能使用你的机器。
 
-## 前提条件
+| 你的服务器 | 推荐方式 |
+| :-- | :-- |
+| 家中或工作室的电脑 | [Tailscale](#使用-tailscale) |
+| 拥有域名的主机 | [HTTPS 和令牌](#使用-https-和令牌) |
 
-- 一台运行 Linux 的远程服务器（推荐 Ubuntu 20.04 或更高版本）
-- SSH 访问权限
-- NVIDIA GPU（推荐）
-- 至少 16GB RAM
-- 足够的存储空间（建议 50GB+）
-- 基本的 Linux 命令行知识
+## 使用 Tailscale
 
-## 安装步骤
+Tailscale 将你的设备放进同一个私有网络，无需向互联网开放任何端口。
 
-### 1. 服务器准备
+1. 在电脑和 iPhone 或 iPad 上安装 [Tailscale](https://tailscale.com/download)，并登录同一个账户。
+2. 在电脑上启动 ComfyUI：
 
-1. 更新系统：
 ```bash
-sudo apt update && sudo apt upgrade -y
+python main.py --listen 0.0.0.0 --port 8188
 ```
 
-2. 安装必要的依赖：
+3. 查看电脑的 Tailscale 地址：
+
 ```bash
-sudo apt install -y python3-pip python3-venv git nginx
+tailscale ip -4
 ```
 
-### 2. 安装 NVIDIA 驱动和 CUDA（如果使用 GPU）
+4. 在 Comfy Portal 中，轻点左上角的服务器名称，再轻点 **Add Server**。填写地址和端口，例如 `100.101.102.103:8188`。
 
-1. 添加 NVIDIA 仓库：
+使用 App 时，请保持 Tailscale 开启。
+
+## 使用 HTTPS 和令牌
+
+在 ComfyUI 前面放一个网页服务器，由它提供 HTTPS 并检查令牌。这里以 [Caddy](https://caddyserver.com/docs/install) 为例，它会自动获取证书。你需要一个指向主机的域名，并开放 80 和 443 端口。
+
+1. 启动 ComfyUI，不加 `--listen`，这样只有主机自己能访问它：
+
 ```bash
-sudo add-apt-repository ppa:graphics-drivers/ppa
-sudo apt update
+python main.py --port 8188
 ```
 
-2. 安装 NVIDIA 驱动和 CUDA：
+2. 生成一个令牌：
+
 ```bash
-sudo apt install -y nvidia-driver-535 nvidia-cuda-toolkit
+openssl rand -hex 24
 ```
 
-3. 重启服务器：
-```bash
-sudo reboot
-```
+3. 将以下内容写入 Caddyfile，换成你的域名和令牌，然后重新载入 Caddy：
 
-### 3. 安装 ComfyUI
-
-1. 克隆仓库：
-```bash
-git clone https://github.com/comfyanonymous/ComfyUI.git
-cd ComfyUI
-```
-
-2. 创建虚拟环境：
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-3. 安装依赖：
-```bash
-pip install torch torchvision torchaudio
-pip install -r requirements.txt
-```
-
-### 4. 配置 Nginx 反向代理
-
-1. 创建 Nginx 配置文件：
-```bash
-sudo nano /etc/nginx/sites-available/comfyui
-```
-
-2. 添加以下配置：
-```nginx
-server {
-    listen 80;
-    server_name your_domain.com;
-
-    location / {
-        proxy_pass http://127.0.0.1:8188;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
+```text
+comfy.example.com {
+	@app header Authorization "Bearer YOUR_TOKEN"
+	handle @app {
+		reverse_proxy 127.0.0.1:8188
+	}
+	handle {
+		respond 401
+	}
 }
 ```
 
-3. 启用配置：
-```bash
-sudo ln -s /etc/nginx/sites-available/comfyui /etc/nginx/sites-enabled/
-sudo nginx -t
-sudo systemctl restart nginx
-```
+4. 在 Comfy Portal 中，轻点左上角的服务器名称，再轻点 **Add Server**。填写域名，例如 `comfy.example.com`，再轻点 **Server Token** 旁的 **Add**，填入令牌。
 
-### 5. 设置 SSL（推荐）
+App 每次请求都会带上令牌，并将它存于钥匙串。浏览器不会带上令牌，因此这个地址只回应 App。需要在浏览器中打开 ComfyUI 时，可以使用隧道，例如 `ssh -L 8188:127.0.0.1:8188 you@comfy.example.com`。
 
-1. 安装 Certbot：
-```bash
-sudo apt install -y certbot python3-certbot-nginx
-```
+如果使用其他网页服务器，请允许 WebSocket 连接和大文件上传。
 
-2. 获取 SSL 证书：
-```bash
-sudo certbot --nginx -d your_domain.com
-```
+## 如果无法连接
 
-### 6. 运行 ComfyUI
-
-1. 创建系统服务：
-```bash
-sudo nano /etc/systemd/system/comfyui.service
-```
-
-2. 添加以下内容：
-```ini
-[Unit]
-Description=ComfyUI Server
-After=network.target
-
-[Service]
-Type=simple
-User=your_username
-WorkingDirectory=/path/to/ComfyUI
-Environment="PATH=/path/to/ComfyUI/venv/bin"
-ExecStart=/path/to/ComfyUI/venv/bin/python main.py --listen 0.0.0.0
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-3. 启动服务：
-```bash
-sudo systemctl enable comfyui
-sudo systemctl start comfyui
-```
-
-### 7. 配置 Comfy Portal
-
-1. 打开 Comfy Portal iOS 应用
-2. 点击"添加服务器"
-3. 选择"远程服务器"
-4. 输入您的域名和端口（如果使用 SSL，选择 HTTPS）
-5. 点击"连接"测试连接
-
-## 安全建议
-
-- 始终使用 HTTPS
-- 设置强密码
-- 配置防火墙
-- 定期更新系统和软件
-- 考虑使用 VPN 或 IP 白名单
-
-## 故障排除
-
-### 常见问题
-
-1. **连接超时**
-   - 检查防火墙设置
-   - 验证 Nginx 配置
-   - 确认 ComfyUI 服务正在运行
-
-2. **SSL 证书问题**
-   - 确保证书未过期
-   - 检查 SSL 配置
-   - 验证域名 DNS 设置
-
-3. **性能问题**
-   - 监控服务器资源使用情况
-   - 检查网络带宽
-   - 优化 Nginx 配置
-
-### 获取帮助
-
-如果您遇到问题：
-
-- 查看服务器日志：`sudo journalctl -u comfyui`
-- 检查 Nginx 日志：`sudo tail -f /var/log/nginx/error.log`
-- 在我们的 [GitHub 仓库](https://github.com/ShunL12324/comfy-portal/issues) 提交问题
-- 发送邮件至 liushun0574@gmail.com
-
-[返回文档首页](/zh/) 
+- **Token rejected：** 服务器不接受这个令牌。请编辑服务器，重新填写。
+- **Address not found：** 检查域名是否正确，以及 Tailscale 是否开启。
+- **Connection refused：** 确认 ComfyUI 正在这个端口上运行。
+- **SSL/TLS error：** 检查证书。

@@ -8,7 +8,7 @@
   <p>
     <a href="https://shunl12324.github.io/comfy-portal/zh/#film">观看影片</a> ·
     <a href="https://shunl12324.github.io/comfy-portal/zh/">官网</a> ·
-    <a href="https://shunl12324.github.io/comfy-portal/zh/guide/local-server">指南</a> ·
+    <a href="https://shunl12324.github.io/comfy-portal/zh/guide/">指南</a> ·
     <a href="README.md">English</a>
   </p>
 </div>

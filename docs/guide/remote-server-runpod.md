@@ -1,62 +1,44 @@
 ---
-title: RunPod Server Setup Guide
+title: RunPod
 ---
 
-## 1. Configure RunPod Template
+# RunPod
 
-When deploying your pod, make these important configurations:
+Run ComfyUI on a rented GPU at [RunPod](https://www.runpod.io) and connect to it over HTTPS. RunPod charges you while the Pod runs.
 
-- Click "Edit Template" during deployment
-- Find "Expose HTTP Ports" section
-- Add port 8188 (ComfyUI's default port)
+## 1. Deploy ComfyUI
 
-For detailed port configuration instructions, see:
-[RunPod Port Configuration Guide →](https://docs.runpod.io/pods/configuration/expose-ports)
+In the RunPod console, choose the official ComfyUI template and a GPU.
 
-## 2. Start ComfyUI
+Before you deploy, open **Edit Template**, then **Environment Variables**, and set `COMFYUI_PASSWORD` to a password of at least 12 characters. ComfyUI doesn't start without it.
 
-You can either start ComfyUI manually or use our automated setup script.
+With another template, make sure that port `8188` is listed under **Expose HTTP Ports**, and that ComfyUI starts with `--listen 0.0.0.0 --port 8188`. Such a template may have no password. Then anyone who knows the address of the Pod can use it.
 
-### Option A: Automated Setup (Recommended)
+## 2. Copy the address
 
-Run this command in your pod's terminal to automatically set up and start ComfyUI(Please note run this command in your volume directory, usually mount to /workspace):
+Wait until the log of the Pod says that ComfyUI is ready. The first start can take up to 30 minutes.
 
-```bash
-bash <(curl -s https://raw.githubusercontent.com/ShunL12324/comfy-portal/main/repo-assets/server-setup-RunPod.sh)
+Open the Pod, choose **Connect**, and open the HTTP service on port 8188. The address in the browser looks like this:
+
+```text
+https://abc123xyz-8188.proxy.runpod.net
 ```
 
-### Option B: Manual Setup
+## 3. Add the server
 
-After your pod is running, start ComfyUI with network access enabled:
+In Comfy Portal, tap the server name at the top left, then **Add Server**.
 
-```bash
-python main.py --listen 0.0.0.0 --port 8188
-```
+- **ComfyUI Address:** the address of the Pod. It needs no port, because `8188` is already part of the name.
+- **Name:** optional.
+- **Server Token:** tap **Add** next to it and enter your `COMFYUI_PASSWORD`. Leave it empty if your template has no password.
 
-You can verify the HTTP service status and get your connection URL:
+A new Pod has a new address. Edit the server in the app when you deploy again.
 
-- Go to your pod's management page
-- Click "Connect" button
-- Under "HTTP Services", you should see port :8188 marked as "Ready"
+## If it doesn't connect
 
-![RunPod HTTP Services interface showing the connection URL](../assets/images/runpod-url.png)
+- **Token rejected:** the password is wrong or missing.
+- **Server error:** ComfyUI may still be starting. Wait two or three minutes and try again.
 
-## 3. Connect to the Server
+Stop the Pod when you are done. RunPod still charges for storage while it is stopped.
 
-Once ComfyUI is running, tap the "+" button to add the server:
-
-- Name: Give your pod a memorable name (e.g., "RunPod Server")
-- Host: Your pod's proxy URL (do not include https:// prefix)
-- Port: 443 (RunPod proxy uses HTTPS port)
-
-::: info Port Configuration
-Although ComfyUI runs on port 8188, we use port 443 because RunPod proxies the connection through HTTPS.
-:::
-
-**Example Configuration:**
-
-| Field | Value |
-| :--- | :--- |
-| **Name** | RunPod ComfyUI |
-| **Host** | `****abc-8188.proxy.runpod.net` |
-| **Port** | `443` |
+More at RunPod: [ComfyUI on a Pod](https://docs.runpod.io/tutorials/pods/comfyui) and [Expose ports](https://docs.runpod.io/pods/configuration/expose-ports).

@@ -1,33 +1,41 @@
-# 获取工作流的 API 格式 JSON
+---
+title: 添加工作流
+lang: zh
+---
 
-要将工作流导入到 Comfy Portal，你需要从 ComfyUI 导出 API 格式的工作流。以下是具体步骤：
+# 添加工作流
 
-## 步骤 1：启用开发者模式
+将工作流带到 Comfy Portal，有三种方式。每一种都从 Workflows 页面右上角带加号的按钮开始。
 
-1. 在浏览器中打开 ComfyUI
-2. 点击左下角的设置按钮
-3. 在 "Comfy" 部分找到 "Dev mode" 并启用
+![添加工作流的菜单](../../assets/images/add-workflow.webp){.shot}
 
-![启用开发者模式](../../assets/images/dev-mode.png)
+## 从服务器同步
 
-## 步骤 2：导出工作流
+工作流较多时，这是最省事的方式。服务器上需安装 [Comfy Portal Endpoint](https://github.com/ShunL12324/comfy-portal-endpoint) 扩展。
 
-1. 打开你想要导出的工作流
-2. 点击左上角的菜单按钮
-3. 选择 "Workflow" > "Export(API)"
-4. JSON 文件将自动下载
+1. 在 ComfyUI Manager 中搜索 `comfy-portal-endpoint` 并安装，或者克隆：
 
-![导出工作流 API](../../assets/images/export-workflow-api.png)
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/ShunL12324/comfy-portal-endpoint
+```
 
-## 步骤 3：导入到 Comfy Portal
+2. 重新启动 ComfyUI。首次启动会久一些，因为扩展要安装一个用来转换工作流的小型浏览器。
+3. 在 Comfy Portal 中，选择 **Sync from Server**。
 
-你有两种导入方式：
+ComfyUI 中保存的工作流，都会出现在 App 里。
 
-1. **导入文件**：直接将下载的 JSON 文件导入到应用中
-2. **从剪贴板导入**：将 JSON 文件的所有内容复制到手机剪贴板，然后使用应用中的"从剪贴板导入"选项
+## 导入文件
 
-## 提示
+1. 在 ComfyUI 中打开工作流，确认它能运行。
+2. 选择 **File**，再选择 **Export Workflow (API)**。在部分版本中，菜单叫 **Workflow**，选项叫 **Export (API)**。如果找不到，请在 ComfyUI 的设置中打开 **Dev Mode**。
+3. 将文件传到 iPhone 或 iPad，例如使用隔空投送或 iCloud 云盘。
+4. 在 Comfy Portal 中，选择 **Choose JSON File**。如果拷贝的是文件中的文本，请选择 **Paste JSON**。
 
-- 在导出之前，请确保工作流在 ComfyUI 中运行正常
-- API 格式的 JSON 包含所有必要的节点配置和连接信息
-- 这种格式与普通的工作流导出格式不同，请确保使用 "Export(API)" 选项
+::: tip 提示
+App 需要 API 格式。用普通的 **Export** 导出的文件无法使用。
+:::
+
+## 从模板开始
+
+选择 **Starter Templates**，挑一个简单的工作流，例如文生图。模板用到的模型，服务器上需要有。你也可以在工作流页面换成其他模型。

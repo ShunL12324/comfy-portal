@@ -70,7 +70,7 @@ export const copy = {
     lead: 'Comfy Portal 让 iPhone 与 iPad 连上你自己的 ComfyUI 服务器。打开工作流，调好要紧的，然后生成。',
     appStore: '在 App Store 下载',
     setUp: '设置服务器',
-    guide: '/zh/guide/local-server',
+    guide: '/zh/guide/',
     need: '需搭配自有 ComfyUI 服务器使用，需要 iOS 26.1 或 iPadOS 26.1 及更高版本。',
     watch: '观看影片',
     page: {

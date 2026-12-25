@@ -1,50 +1,76 @@
 ---
-title: Remote Server Setup Guide
+title: Remote Server
 ---
 
-Follow these steps to connect to your remote ComfyUI server. The setup
-is similar to local server, but requires additional security measures.
+# Remote Server
 
-Please follow the official ComfyUI installation guide to set up the
-required environment and dependencies on your remote server:
+Reach ComfyUI from anywhere. ComfyUI has no password of its own, so never open its port to the internet without protection. Anyone who finds it could use your machine.
 
-[ComfyUI Installation Guide →](https://github.com/comfyanonymous/ComfyUI#installing)
+| Your server | Use |
+| :-- | :-- |
+| A computer at home or in the studio | [Tailscale](#with-tailscale) |
+| A host with its own domain name | [HTTPS and a token](#with-https-and-a-token) |
 
-## 1. Network Requirements
+## With Tailscale
 
-Ensure your remote server meets these requirements:
+Tailscale puts your devices in a private network. Nothing is open to the internet.
 
-- A public IP address or domain name
-- Port 8188 (or your chosen port) is open and accessible
-- Firewall configured to allow incoming connections
+1. Install [Tailscale](https://tailscale.com/download) on the computer and on your iPhone or iPad. Sign in with the same account on both.
+2. Start ComfyUI on the computer:
 
-## 2. HTTPS Setup (Required)
+```bash
+python main.py --listen 0.0.0.0 --port 8188
+```
 
-::: warning HTTPS Required
-Due to Apple's security restrictions, **HTTPS is required** for all remote connections. You must configure SSL/TLS on your server.
-:::
+3. Show the Tailscale address of the computer:
 
-- Follow ComfyUI's built-in SSL/TLS setup guide:
-  [ComfyUI TLS/SSL Setup Guide →](https://github.com/comfyanonymous/ComfyUI?tab=readme-ov-file#how-to-use-tlsssl)
+```bash
+tailscale ip -4
+```
 
-Alternatively, you can use Nginx or similar web servers as a reverse proxy to handle HTTPS.
+4. In Comfy Portal, tap the server name at the top left, then **Add Server**. Enter the address and the port, for example `100.101.102.103:8188`.
 
-## 3. Connect to the Server
+Keep Tailscale on while you use the app.
 
-Once the server is running with HTTPS, tap the "+" button to add it with these details:
+## With HTTPS and a token
 
-- Name: Give your server a memorable name (e.g., "Cloud Server")
-- Host: Your server's public IP or domain name (do not include https:// prefix)
-- Port: 8188 (or your configured port)
+A web server in front of ComfyUI adds HTTPS and checks a token. This example uses [Caddy](https://caddyserver.com/docs/install), which gets the certificate by itself. You need a domain name that points to the host, with ports 80 and 443 open.
 
-**Example Configuration:**
+1. Start ComfyUI without `--listen`, so that only the host itself can reach it:
 
-| Field | Value |
-| :--- | :--- |
-| **Name** | Cloud ComfyUI |
-| **Host** | `comfyui.example.com` |
-| **Port** | `8188` |
+```bash
+python main.py --port 8188
+```
 
-For troubleshooting and additional setup options, visit:
+2. Make a token:
 
-[ComfyUI GitHub Repository →](https://github.com/comfyanonymous/ComfyUI)
+```bash
+openssl rand -hex 24
+```
+
+3. Put this in the Caddyfile, with your domain name and your token, and reload Caddy:
+
+```text
+comfy.example.com {
+	@app header Authorization "Bearer YOUR_TOKEN"
+	handle @app {
+		reverse_proxy 127.0.0.1:8188
+	}
+	handle {
+		respond 401
+	}
+}
+```
+
+4. In Comfy Portal, tap the server name at the top left, then **Add Server**. Enter the domain name, for example `comfy.example.com`, then tap **Add** next to **Server Token** and enter the token.
+
+The app sends the token with every request and keeps it in Keychain. A browser doesn't send it, so this address answers only to the app. To open ComfyUI in a browser, use a tunnel such as `ssh -L 8188:127.0.0.1:8188 you@comfy.example.com`.
+
+If you use another web server, let it pass WebSocket connections and large uploads.
+
+## If it doesn't connect
+
+- **Token rejected:** the server doesn't accept the token. Edit the server and enter it again.
+- **Address not found:** check the domain name, and whether Tailscale is on.
+- **Connection refused:** check that ComfyUI is running on this port.
+- **SSL/TLS error:** check the certificate.
