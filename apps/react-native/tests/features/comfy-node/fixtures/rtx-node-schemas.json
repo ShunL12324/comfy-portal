@@ -1,0 +1,5126 @@
+{
+  "AIOPromptEnhancer": {
+    "display_name": "AIO Prompt Enhancer",
+    "python_module": "custom_nodes.comfyui-aio-prompt-enhancer",
+    "category": "conditioning/prompt",
+    "output_node": false,
+    "output": ["STRING", "STRING"],
+    "output_name": ["prompt", "thinking"],
+    "input": {
+      "required": {
+        "prompt": [
+          "STRING",
+          {
+            "tooltip": "Connect a text node; bypass the node to pass it through.",
+            "forceInput": true,
+            "multiline": false
+          }
+        ],
+        "api_format": [
+          "COMBO",
+          {
+            "tooltip": "openai_compatible covers OpenRouter, nano-gpt, DeepSeek, Qwen, GLM, Ollama, vLLM, ... comfy_local runs a ComfyUI text-generation model.",
+            "default": "openai_compatible",
+            "multiselect": false,
+            "options": ["openai_compatible", "openai_responses", "anthropic", "gemini", "comfy_local"]
+          }
+        ],
+        "base_url": [
+          "STRING",
+          {
+            "tooltip": "Empty = the format's official endpoint.",
+            "default": "",
+            "multiline": false
+          }
+        ],
+        "api_key": [
+          "STRING",
+          {
+            "tooltip": "Saved in the workflow and in image metadata. Use env:NAME to read an environment variable instead; empty = the usual variable for the host.",
+            "default": "",
+            "multiline": false
+          }
+        ],
+        "model": [
+          "STRING",
+          {
+            "tooltip": "Pick from the list (filled from base_url + api_key) or type an id.",
+            "default": "",
+            "multiline": false
+          }
+        ],
+        "preset": [
+          "COMBO",
+          {
+            "tooltip": "System prompt (presets/*.md, or user/aio_prompt_enhancer/presets). View/edit with 📄.",
+            "multiselect": false,
+            "options": [
+              "H3 first-last frame video",
+              "H3 reference video",
+              "Qwen Image 2.1 edit",
+              "Qwen Image 2.1 t2i",
+              "none (no system prompt)",
+              "custom (system_prompt input)"
+            ]
+          }
+        ],
+        "effort": [
+          "COMBO",
+          {
+            "tooltip": "Reasoning effort, mapped to each API's own parameter. auto = provider default.",
+            "default": "auto",
+            "multiselect": false,
+            "options": ["auto", "none", "minimal", "low", "medium", "high", "xhigh", "max"]
+          }
+        ],
+        "temperature": [
+          "FLOAT",
+          {
+            "tooltip": "Omitted automatically for models that reject it.",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 2.0,
+            "step": 0.05
+          }
+        ],
+        "images": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "tooltip": "Optional reference images; batches are split into separate images.",
+            "template": {
+              "input": {
+                "required": {
+                  "image": ["IMAGE", {}]
+                }
+              },
+              "names": [
+                "image_1",
+                "image_2",
+                "image_3",
+                "image_4",
+                "image_5",
+                "image_6",
+                "image_7",
+                "image_8",
+                "image_9",
+                "image_10",
+                "image_11",
+                "image_12",
+                "image_13",
+                "image_14",
+                "image_15",
+                "image_16"
+              ],
+              "min": 0
+            }
+          }
+        ],
+        "image_max_side": [
+          "INT",
+          {
+            "tooltip": "Downscale images before upload; 0 = original size.",
+            "advanced": true,
+            "default": 1024,
+            "min": 0,
+            "max": 8192
+          }
+        ],
+        "timeout": [
+          "INT",
+          {
+            "tooltip": "Seconds.",
+            "advanced": true,
+            "default": 300,
+            "min": 10,
+            "max": 3600
+          }
+        ]
+      },
+      "optional": {
+        "system_prompt": [
+          "STRING",
+          {
+            "tooltip": "Used when preset is 'custom'.",
+            "forceInput": true,
+            "multiline": false
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "prompt",
+        "api_format",
+        "base_url",
+        "api_key",
+        "model",
+        "preset",
+        "effort",
+        "temperature",
+        "images",
+        "image_max_side",
+        "timeout"
+      ],
+      "optional": ["system_prompt"]
+    }
+  },
+  "Any Switch (rgthree)": {
+    "display_name": "Any Switch (rgthree)",
+    "python_module": "custom_nodes.rgthree-comfy",
+    "category": "rgthree",
+    "output_node": false,
+    "output": ["*"],
+    "output_name": ["*"],
+    "input": {
+      "required": {},
+      "optional": {}
+    },
+    "input_order": {
+      "required": [],
+      "optional": []
+    }
+  },
+  "BasicGuider": {
+    "display_name": "Basic Guider",
+    "python_module": "comfy_extras.nodes_custom_sampler",
+    "category": "model/sampling/guiders",
+    "output_node": false,
+    "output": ["GUIDER"],
+    "output_name": ["GUIDER"],
+    "input": {
+      "required": {
+        "model": ["MODEL", {}],
+        "conditioning": ["CONDITIONING", {}]
+      }
+    },
+    "input_order": {
+      "required": ["model", "conditioning"]
+    }
+  },
+  "BasicScheduler": {
+    "display_name": null,
+    "python_module": "comfy_extras.nodes_custom_sampler",
+    "category": "model/sampling/schedulers",
+    "output_node": false,
+    "output": ["SIGMAS"],
+    "output_name": ["SIGMAS"],
+    "input": {
+      "required": {
+        "model": ["MODEL", {}],
+        "scheduler": [
+          "COMBO",
+          {
+            "multiselect": false,
+            "options": [
+              "simple",
+              "sgm_uniform",
+              "karras",
+              "exponential",
+              "ddim_uniform",
+              "beta",
+              "normal",
+              "linear_quadratic",
+              "kl_optimal"
+            ]
+          }
+        ],
+        "steps": [
+          "INT",
+          {
+            "default": 20,
+            "min": 1,
+            "max": 10000
+          }
+        ],
+        "denoise": [
+          "FLOAT",
+          {
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["model", "scheduler", "steps", "denoise"]
+    }
+  },
+  "BlockSparseAttention": {
+    "display_name": "Model Sparse Attention",
+    "python_module": "comfy_extras.nodes_sparse_attention",
+    "category": "model/patch",
+    "output_node": false,
+    "output": ["MODEL"],
+    "output_name": ["model"],
+    "input": {
+      "required": {
+        "model": [
+          "MODEL",
+          {
+            "tooltip": "The model to patch."
+          }
+        ],
+        "selection": [
+          "COMFY_DYNAMICCOMBO_V3",
+          {
+            "display_name": "method",
+            "tooltip": "Method used to choose key blocks for full token-level attention. sol-attn: Sparsifying Online Attention uses a training-free adaptive threshold for each attention head and query block. sla: Sparse-Linear Attention keeps a fixed percentage of the highest-scoring key blocks; use only with model weights trained for this pattern. vsa: Video Sparse Attention (FastVideo) uses 3D video-cube tiling and a learned coarse attention branch; requires FastH3 model weights.",
+            "options": [
+              {
+                "key": "sol-attn",
+                "inputs": {
+                  "required": {
+                    "tau": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Threshold in score-distribution sigmas. Higher is sparser: 1.0 keeps ~16% of key blocks exact, 1.5 ~7%, 2.0 ~2.7%.",
+                        "default": 1.3,
+                        "min": 0.0,
+                        "max": 4.0,
+                        "step": 0.05
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "sla",
+                "inputs": {
+                  "required": {
+                    "keep_percent": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Percent of key blocks each query block keeps exactly (sinks and the diagonal ride on top). The selection SLA-style LoRAs are distilled against; without such a LoRA higher is closer to dense.",
+                        "default": 10.0,
+                        "min": 0.5,
+                        "max": 95.0,
+                        "step": 0.5
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "vsa",
+                "inputs": {
+                  "required": {
+                    "keep_percent": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Percent of video cubes each query cube keeps; FastH3-VSA checkpoints are trained at 10. Uses the model's to_gate_compress layers for the coarse branch when present.",
+                        "default": 10.0,
+                        "min": 0.5,
+                        "max": 95.0,
+                        "step": 0.5
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "start_percent": [
+          "FLOAT",
+          {
+            "tooltip": "Percentage point when sparse attention begins. Before this point, attention stays dense.",
+            "default": 0.2,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "end_percent": [
+          "FLOAT",
+          {
+            "tooltip": "Percentage point when sparse attention ends. After this point, attention returns to dense.",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "dense_blocks": [
+          "STRING",
+          {
+            "tooltip": "Transformer blocks that always run dense, e.g. '0, 1, 47-49'.",
+            "advanced": true,
+            "default": "",
+            "multiline": false
+          }
+        ],
+        "min_tokens": [
+          "INT",
+          {
+            "tooltip": "Sequences shorter than this stay dense.",
+            "advanced": true,
+            "default": 12288,
+            "min": 0,
+            "max": 1048576,
+            "step": 512
+          }
+        ],
+        "extra_tokens": [
+          "INT",
+          {
+            "tooltip": "Extra top-scoring tokens each query block attends beyond its selected blocks. Closer to dense for more attention time; 256 recommended, 0 disables. Ignored for VSA.",
+            "advanced": true,
+            "default": 256,
+            "min": 0,
+            "max": 256,
+            "step": 64
+          }
+        ],
+        "sink_conditioning": [
+          "COMBO",
+          {
+            "tooltip": "MiniMax-H3 only. exact_kv: every query attends the packed text/audio/reference rows exactly (~3% cost). exact_kv_and_rows: additionally runs the target-audio query rows dense (keeps generated audio intact).",
+            "advanced": true,
+            "default": "exact_kv_and_rows",
+            "multiselect": false,
+            "options": ["exact_kv", "exact_kv_and_rows", "off"]
+          }
+        ],
+        "verbose": [
+          "BOOLEAN",
+          {
+            "tooltip": "Logs whether each attention shape used sparse attention or why it stayed dense.",
+            "advanced": true,
+            "default": false
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "model",
+        "selection",
+        "start_percent",
+        "end_percent",
+        "dense_blocks",
+        "min_tokens",
+        "extra_tokens",
+        "sink_conditioning",
+        "verbose"
+      ]
+    }
+  },
+  "CLIPLoader": {
+    "display_name": "Load CLIP",
+    "python_module": "nodes",
+    "category": "model/loaders",
+    "output_node": false,
+    "output": ["CLIP"],
+    "output_name": ["CLIP"],
+    "input": {
+      "required": {
+        "clip_name": [["example_1.safetensors"]],
+        "type": [
+          [
+            "stable_diffusion",
+            "stable_cascade",
+            "sd3",
+            "stable_audio",
+            "mochi",
+            "ltxv",
+            "pixart",
+            "cosmos",
+            "lumina2",
+            "wan",
+            "hidream",
+            "chroma",
+            "ace",
+            "omnigen2",
+            "qwen_image",
+            "hunyuan_image",
+            "flux2",
+            "ovis",
+            "longcat_image",
+            "cogvideox",
+            "lens",
+            "pixeldit",
+            "ideogram4",
+            "boogu",
+            "krea2",
+            "joyimage",
+            "mage",
+            "minimax",
+            "yue2",
+            "flux3",
+            "moss_image",
+            "fibo2"
+          ]
+        ]
+      },
+      "optional": {
+        "device": [
+          ["default", "cpu"],
+          {
+            "advanced": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["clip_name", "type"],
+      "optional": ["device"]
+    }
+  },
+  "CLIPTextEncode": {
+    "display_name": "CLIP Text Encode (Prompt)",
+    "python_module": "nodes",
+    "category": "model/conditioning",
+    "output_node": false,
+    "output": ["CONDITIONING"],
+    "output_name": ["CONDITIONING"],
+    "input": {
+      "required": {
+        "text": [
+          "STRING",
+          {
+            "multiline": true,
+            "dynamicPrompts": true,
+            "tooltip": "The text to be encoded."
+          }
+        ],
+        "clip": [
+          "CLIP",
+          {
+            "tooltip": "The CLIP model used for encoding the text."
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["text", "clip"]
+    }
+  },
+  "CheckpointLoaderSimple": {
+    "display_name": "Load Checkpoint",
+    "python_module": "nodes",
+    "category": "model/loaders",
+    "output_node": false,
+    "output": ["MODEL", "CLIP", "VAE"],
+    "output_name": ["MODEL", "CLIP", "VAE"],
+    "input": {
+      "required": {
+        "ckpt_name": [
+          ["example_1.safetensors"],
+          {
+            "tooltip": "The name of the checkpoint (model) to load."
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["ckpt_name"]
+    }
+  },
+  "ComfyMathExpression": {
+    "display_name": "Math Expression",
+    "python_module": "comfy_extras.nodes_math",
+    "category": "utilities",
+    "output_node": false,
+    "output": ["FLOAT", "INT", "BOOLEAN"],
+    "output_name": ["FLOAT", "INT", "BOOL"],
+    "input": {
+      "required": {
+        "expression": [
+          "STRING",
+          {
+            "default": "a + b",
+            "multiline": true
+          }
+        ],
+        "values": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "value": ["FLOAT,INT,BOOLEAN", {}]
+                }
+              },
+              "names": [
+                "a",
+                "b",
+                "c",
+                "d",
+                "e",
+                "f",
+                "g",
+                "h",
+                "i",
+                "j",
+                "k",
+                "l",
+                "m",
+                "n",
+                "o",
+                "p",
+                "q",
+                "r",
+                "s",
+                "t",
+                "u",
+                "v",
+                "w",
+                "x",
+                "y",
+                "z"
+              ],
+              "min": 1
+            }
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["expression", "values"]
+    }
+  },
+  "ComfySwitchNode": {
+    "display_name": "If/Else Switch",
+    "python_module": "comfy_extras.nodes_logic",
+    "category": "utilities/logic",
+    "output_node": false,
+    "output": ["COMFY_MATCHTYPE_V3"],
+    "output_name": ["output"],
+    "input": {
+      "required": {
+        "switch": ["BOOLEAN", {}]
+      },
+      "optional": {
+        "on_false": [
+          "COMFY_MATCHTYPE_V3",
+          {
+            "lazy": true,
+            "template": {
+              "template_id": "switch",
+              "allowed_types": "*"
+            }
+          }
+        ],
+        "on_true": [
+          "COMFY_MATCHTYPE_V3",
+          {
+            "lazy": true,
+            "template": {
+              "template_id": "switch",
+              "allowed_types": "*"
+            }
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["switch"],
+      "optional": ["on_false", "on_true"]
+    }
+  },
+  "CustomCombo": {
+    "display_name": "Custom Combo",
+    "python_module": "comfy_extras.nodes_logic",
+    "category": "utilities",
+    "output_node": false,
+    "output": ["STRING", "INT"],
+    "output_name": ["STRING", "INDEX"],
+    "input": {
+      "required": {
+        "choice": [
+          "COMBO",
+          {
+            "multiselect": false,
+            "options": []
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["choice"]
+    }
+  },
+  "EmptyImage": {
+    "display_name": "Empty Image",
+    "python_module": "nodes",
+    "category": "image",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "width": [
+          "INT",
+          {
+            "default": 512,
+            "min": 1,
+            "max": 16384,
+            "step": 1
+          }
+        ],
+        "height": [
+          "INT",
+          {
+            "default": 512,
+            "min": 1,
+            "max": 16384,
+            "step": 1
+          }
+        ],
+        "batch_size": [
+          "INT",
+          {
+            "default": 1,
+            "min": 1,
+            "max": 4096
+          }
+        ],
+        "color": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 16777215,
+            "step": 1,
+            "display": "color"
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["width", "height", "batch_size", "color"]
+    }
+  },
+  "EmptyLatentImage": {
+    "display_name": "Empty Latent Image",
+    "python_module": "nodes",
+    "category": "model/latent",
+    "output_node": false,
+    "output": ["LATENT"],
+    "output_name": ["LATENT"],
+    "input": {
+      "required": {
+        "width": [
+          "INT",
+          {
+            "default": 1024,
+            "min": 16,
+            "max": 16384,
+            "step": 8,
+            "tooltip": "The width of the latent images in pixels."
+          }
+        ],
+        "height": [
+          "INT",
+          {
+            "default": 1024,
+            "min": 16,
+            "max": 16384,
+            "step": 8,
+            "tooltip": "The height of the latent images in pixels."
+          }
+        ],
+        "batch_size": [
+          "INT",
+          {
+            "default": 1,
+            "min": 1,
+            "max": 4096,
+            "tooltip": "The number of latent images in the batch."
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["width", "height", "batch_size"]
+    }
+  },
+  "ExclusionMaskStrength": {
+    "display_name": "ExclusionMaskStrength",
+    "python_module": "custom_nodes.comfyui-minimax-swap-tools",
+    "category": "mask/exclusion",
+    "output_node": false,
+    "output": ["MASK"],
+    "output_name": ["MASK"],
+    "input": {
+      "required": {
+        "mask": ["MASK"],
+        "strength": [
+          "FLOAT",
+          {
+            "default": 0.85,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.05
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["mask", "strength"]
+    }
+  },
+  "ExclusionMaskSwitch": {
+    "display_name": "ExclusionMaskSwitch",
+    "python_module": "custom_nodes.comfyui-minimax-swap-tools",
+    "category": "mask/exclusion",
+    "output_node": false,
+    "output": ["MASK"],
+    "output_name": ["MASK"],
+    "input": {
+      "required": {
+        "prompt": [
+          "STRING",
+          {
+            "multiline": true
+          }
+        ],
+        "original": [
+          "MASK",
+          {
+            "lazy": true
+          }
+        ],
+        "excluded": [
+          "MASK",
+          {
+            "lazy": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["prompt", "original", "excluded"]
+    }
+  },
+  "FloatConstant": {
+    "display_name": "Float Constant",
+    "python_module": "custom_nodes.ComfyUI-KJNodes",
+    "category": "KJNodes/constants",
+    "output_node": false,
+    "output": ["FLOAT"],
+    "output_name": ["value"],
+    "input": {
+      "required": {
+        "value": [
+          "FLOAT",
+          {
+            "default": 0.0,
+            "min": -18446744073709551615,
+            "max": 18446744073709551615,
+            "step": 1e-5
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["value"]
+    }
+  },
+  "GetImageSize": {
+    "display_name": "Get Image Size",
+    "python_module": "comfy_extras.nodes_images",
+    "category": "image",
+    "output_node": false,
+    "output": ["INT", "INT", "INT"],
+    "output_name": ["width", "height", "batch_size"],
+    "input": {
+      "required": {
+        "image": ["IMAGE", {}]
+      },
+      "hidden": {
+        "unique_id": ["UNIQUE_ID"]
+      }
+    },
+    "input_order": {
+      "required": ["image"],
+      "hidden": ["unique_id"]
+    }
+  },
+  "H3PowerLoraStack": {
+    "display_name": "MiniMax H3 Power LoRA Stack",
+    "python_module": "custom_nodes.ComfyUI-H3-PowerLoraStack",
+    "category": "MiniMax-H3/lora",
+    "output_node": false,
+    "output": ["MODEL", "STRING"],
+    "output_name": ["MODEL", "report"],
+    "input": {
+      "required": {},
+      "optional": {
+        "model": ["MODEL"],
+        "quantized_layers": [
+          ["auto", "branch", "merge"],
+          {
+            "default": "auto",
+            "tooltip": "auto: runtime branch for quantized layers, merge for the rest. branch: never modify a weight. merge: stock behaviour (destroys LoRAs on w4a8/int4)."
+          }
+        ],
+        "adaln_port": [
+          ["auto", "strip", "off"],
+          {
+            "default": "auto",
+            "tooltip": "auto: rebase adaLN pairs on this stack and any already on MODEL between dense (2688) and curve (8), including curve-to-curve when the LoRA ships a table. strip: drop mismatched pairs. off: leave them."
+          }
+        ],
+        "adaln_modality": [
+          "H3_MODALITY",
+          {
+            "tooltip": "Optional. Wire a MiniMax H3 adaLN Modality node here to scale every stacked LoRA's adaLN modulation per modality."
+          }
+        ],
+        "schedule": [
+          "H3_SCHEDULE",
+          {
+            "tooltip": "Optional. Wire an H3 LoRA Schedule chain here to vary selected row strengths over the denoising trajectory."
+          }
+        ]
+      },
+      "hidden": {}
+    },
+    "input_order": {
+      "required": [],
+      "optional": ["model", "quantized_layers", "adaln_port", "adaln_modality", "schedule"],
+      "hidden": []
+    }
+  },
+  "HaltExecution": {
+    "display_name": "🛑 Halt Execution",
+    "python_module": "custom_nodes.ControlFlowUtils",
+    "category": "🐺 VykosX-ControlFlowUtils",
+    "output_node": false,
+    "output": ["*"],
+    "output_name": ["*"],
+    "input": {
+      "required": {
+        "disable": [
+          "BOOLEAN",
+          {
+            "default": false,
+            "defaultInput": false,
+            "tooltip": "Will prevent execution from being halted if set to True"
+          }
+        ],
+        "method": [
+          "BOOLEAN",
+          {
+            "default": false,
+            "label_off": "Cancel Prompt",
+            "label_on": "Block Execution",
+            "tooltip": "Method for how to halt the prompt. Cancel Prompt will interrupt the prompt altogether whereas Block Execution will prevent any nodes that follow this one from running."
+          }
+        ],
+        "clear_queue": [
+          "BOOLEAN",
+          {
+            "default": false,
+            "defaultInput": false,
+            "tooltip": "Clear any remaining items in the queue and disable Auto-Queue mode"
+          }
+        ],
+        "alert_on_trigger": [
+          "BOOLEAN",
+          {
+            "default": false,
+            "defaultInput": false,
+            "tooltip": "Raise an alert message when this node interrupts execution"
+          }
+        ],
+        "input": [
+          "*",
+          {
+            "tooltip": "Any data you wish to forward through this node"
+          }
+        ]
+      },
+      "optional": {
+        "run_after": [
+          "*",
+          {
+            "tooltip": "Optional input used only to ensure this node will run after any node you connect to this Input"
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["disable", "method", "clear_queue", "alert_on_trigger", "input"],
+      "optional": ["run_after"]
+    }
+  },
+  "ImageBlend": {
+    "display_name": "Blend Images",
+    "python_module": "comfy_extras.nodes_post_processing",
+    "category": "image/filters",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "image1": ["IMAGE", {}],
+        "image2": ["IMAGE", {}],
+        "blend_factor": [
+          "FLOAT",
+          {
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "blend_mode": [
+          "COMBO",
+          {
+            "multiselect": false,
+            "options": ["normal", "multiply", "screen", "overlay", "soft_light", "difference"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["image1", "image2", "blend_factor", "blend_mode"]
+    }
+  },
+  "ImageCompare": {
+    "display_name": "Compare Images",
+    "python_module": "comfy_extras.nodes_image_compare",
+    "category": "image",
+    "output_node": true,
+    "output": [],
+    "output_name": [],
+    "input": {
+      "required": {
+        "compare_view": [
+          "IMAGECOMPARE",
+          {
+            "socketless": true
+          }
+        ]
+      },
+      "optional": {
+        "image_a": ["IMAGE", {}],
+        "image_b": ["IMAGE", {}]
+      },
+      "hidden": {
+        "prompt": ["PROMPT"],
+        "extra_pnginfo": ["EXTRA_PNGINFO"]
+      }
+    },
+    "input_order": {
+      "required": ["compare_view"],
+      "optional": ["image_a", "image_b"],
+      "hidden": ["prompt", "extra_pnginfo"]
+    }
+  },
+  "ImageCompositeMasked": {
+    "display_name": "Image Composite Masked",
+    "python_module": "comfy_extras.nodes_mask",
+    "category": "image/compositing",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "destination": ["IMAGE", {}],
+        "source": ["IMAGE", {}],
+        "x": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 16384,
+            "step": 1
+          }
+        ],
+        "y": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 16384,
+            "step": 1
+          }
+        ],
+        "resize_source": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ]
+      },
+      "optional": {
+        "mask": ["MASK", {}]
+      }
+    },
+    "input_order": {
+      "required": ["destination", "source", "x", "y", "resize_source"],
+      "optional": ["mask"]
+    }
+  },
+  "ImageFromBatch": {
+    "display_name": "Get Image from Batch",
+    "python_module": "comfy_extras.nodes_images",
+    "category": "image/batch",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "image": ["IMAGE", {}],
+        "batch_index": [
+          "INT",
+          {
+            "default": 0,
+            "min": -16384,
+            "max": 16384
+          }
+        ],
+        "length": [
+          "INT",
+          {
+            "default": 1,
+            "min": 1,
+            "max": 4096
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["image", "batch_index", "length"]
+    }
+  },
+  "ImageScale": {
+    "display_name": "Upscale Image",
+    "python_module": "nodes",
+    "category": "image/upscaling",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "image": ["IMAGE"],
+        "upscale_method": [["nearest-exact", "bilinear", "area", "bicubic", "lanczos"]],
+        "width": [
+          "INT",
+          {
+            "default": 512,
+            "min": 0,
+            "max": 16384,
+            "step": 1
+          }
+        ],
+        "height": [
+          "INT",
+          {
+            "default": 512,
+            "min": 0,
+            "max": 16384,
+            "step": 1
+          }
+        ],
+        "crop": [["disabled", "center"]]
+      }
+    },
+    "input_order": {
+      "required": ["image", "upscale_method", "width", "height", "crop"]
+    }
+  },
+  "ImageScaleToTotalPixels": {
+    "display_name": "Scale Image to Total Pixels",
+    "python_module": "comfy_extras.nodes_post_processing",
+    "category": "image/upscaling",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "image": ["IMAGE", {}],
+        "upscale_method": [
+          "COMBO",
+          {
+            "multiselect": false,
+            "options": ["nearest-exact", "bilinear", "area", "bicubic", "lanczos"]
+          }
+        ],
+        "megapixels": [
+          "FLOAT",
+          {
+            "default": 1.0,
+            "min": 0.01,
+            "max": 16.0,
+            "step": 0.01
+          }
+        ],
+        "resolution_steps": [
+          "INT",
+          {
+            "advanced": true,
+            "default": 1,
+            "min": 1,
+            "max": 256
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["image", "upscale_method", "megapixels", "resolution_steps"]
+    }
+  },
+  "ImageToMask": {
+    "display_name": "Convert Image to Mask",
+    "python_module": "comfy_extras.nodes_mask",
+    "category": "image/mask",
+    "output_node": false,
+    "output": ["MASK"],
+    "output_name": ["MASK"],
+    "input": {
+      "required": {
+        "image": ["IMAGE", {}],
+        "channel": [
+          "COMBO",
+          {
+            "multiselect": false,
+            "options": ["red", "green", "blue", "alpha"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["image", "channel"]
+    }
+  },
+  "KSampler": {
+    "display_name": "KSampler",
+    "python_module": "nodes",
+    "category": "model/sampling",
+    "output_node": false,
+    "output": ["LATENT"],
+    "output_name": ["LATENT"],
+    "input": {
+      "required": {
+        "model": [
+          "MODEL",
+          {
+            "tooltip": "The model used for denoising the input latent."
+          }
+        ],
+        "seed": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 18446744073709551615,
+            "control_after_generate": true,
+            "tooltip": "The random seed used for creating the noise."
+          }
+        ],
+        "steps": [
+          "INT",
+          {
+            "default": 20,
+            "min": 1,
+            "max": 10000,
+            "tooltip": "The number of steps used in the denoising process."
+          }
+        ],
+        "cfg": [
+          "FLOAT",
+          {
+            "default": 8.0,
+            "min": 0.0,
+            "max": 100.0,
+            "step": 0.1,
+            "round": 0.01,
+            "tooltip": "The Classifier-Free Guidance scale balances creativity and adherence to the prompt. Higher values result in images more closely matching the prompt however too high values will negatively impact quality."
+          }
+        ],
+        "sampler_name": [
+          [
+            "euler",
+            "euler_cfg_pp",
+            "euler_ancestral",
+            "euler_ancestral_cfg_pp",
+            "heun",
+            "heunpp2",
+            "exp_heun_2_x0",
+            "exp_heun_2_x0_sde",
+            "dpm_2",
+            "dpm_2_ancestral",
+            "lms",
+            "dpm_fast",
+            "dpm_adaptive",
+            "dpmpp_2s_ancestral",
+            "dpmpp_2s_ancestral_cfg_pp",
+            "dpmpp_sde",
+            "dpmpp_sde_gpu",
+            "dpmpp_2m",
+            "dpmpp_2m_cfg_pp",
+            "dpmpp_2m_sde",
+            "dpmpp_2m_sde_gpu",
+            "dpmpp_2m_sde_heun",
+            "dpmpp_2m_sde_heun_gpu",
+            "dpmpp_3m_sde",
+            "dpmpp_3m_sde_gpu",
+            "ddpm",
+            "lcm",
+            "ipndm",
+            "ipndm_v",
+            "deis",
+            "cfgpp_ud10_ab",
+            "res_multistep",
+            "res_multistep_cfg_pp",
+            "res_multistep_ancestral",
+            "res_multistep_ancestral_cfg_pp",
+            "gradient_estimation",
+            "gradient_estimation_cfg_pp",
+            "er_sde",
+            "seeds_2",
+            "seeds_3",
+            "sa_solver",
+            "sa_solver_pece",
+            "ddim",
+            "uni_pc",
+            "uni_pc_bh2"
+          ],
+          {
+            "tooltip": "The algorithm used when sampling, this can affect the quality, speed, and style of the generated output."
+          }
+        ],
+        "scheduler": [
+          [
+            "simple",
+            "sgm_uniform",
+            "karras",
+            "exponential",
+            "ddim_uniform",
+            "beta",
+            "normal",
+            "linear_quadratic",
+            "kl_optimal"
+          ],
+          {
+            "tooltip": "The scheduler controls how noise is gradually removed to form the image."
+          }
+        ],
+        "positive": [
+          "CONDITIONING",
+          {
+            "tooltip": "The conditioning describing the attributes you want to include in the image."
+          }
+        ],
+        "negative": [
+          "CONDITIONING",
+          {
+            "tooltip": "The conditioning describing the attributes you want to exclude from the image."
+          }
+        ],
+        "latent_image": [
+          "LATENT",
+          {
+            "tooltip": "The latent image to denoise."
+          }
+        ],
+        "denoise": [
+          "FLOAT",
+          {
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01,
+            "tooltip": "The amount of denoising applied, lower values will maintain the structure of the initial image allowing for image to image sampling."
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "model",
+        "seed",
+        "steps",
+        "cfg",
+        "sampler_name",
+        "scheduler",
+        "positive",
+        "negative",
+        "latent_image",
+        "denoise"
+      ]
+    }
+  },
+  "KSamplerSelect": {
+    "display_name": null,
+    "python_module": "comfy_extras.nodes_custom_sampler",
+    "category": "model/sampling/samplers",
+    "output_node": false,
+    "output": ["SAMPLER"],
+    "output_name": ["SAMPLER"],
+    "input": {
+      "required": {
+        "sampler_name": [
+          "COMBO",
+          {
+            "multiselect": false,
+            "options": [
+              "euler",
+              "euler_cfg_pp",
+              "euler_ancestral",
+              "euler_ancestral_cfg_pp",
+              "heun",
+              "heunpp2",
+              "exp_heun_2_x0",
+              "exp_heun_2_x0_sde",
+              "dpm_2",
+              "dpm_2_ancestral",
+              "lms",
+              "dpm_fast",
+              "dpm_adaptive",
+              "dpmpp_2s_ancestral",
+              "dpmpp_2s_ancestral_cfg_pp",
+              "dpmpp_sde",
+              "dpmpp_sde_gpu",
+              "dpmpp_2m",
+              "dpmpp_2m_cfg_pp",
+              "dpmpp_2m_sde",
+              "dpmpp_2m_sde_gpu",
+              "dpmpp_2m_sde_heun",
+              "dpmpp_2m_sde_heun_gpu",
+              "dpmpp_3m_sde",
+              "dpmpp_3m_sde_gpu",
+              "ddpm",
+              "lcm",
+              "ipndm",
+              "ipndm_v",
+              "deis",
+              "cfgpp_ud10_ab",
+              "res_multistep",
+              "res_multistep_cfg_pp",
+              "res_multistep_ancestral",
+              "res_multistep_ancestral_cfg_pp",
+              "gradient_estimation",
+              "gradient_estimation_cfg_pp",
+              "er_sde",
+              "seeds_2",
+              "seeds_3",
+              "sa_solver",
+              "sa_solver_pece",
+              "ddim",
+              "uni_pc",
+              "uni_pc_bh2"
+            ]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["sampler_name"]
+    }
+  },
+  "LTXVConcatAVLatent": {
+    "display_name": "Concat AV Latent",
+    "python_module": "comfy_extras.nodes_lt",
+    "category": "model/latent/ltxv",
+    "output_node": false,
+    "output": ["LATENT"],
+    "output_name": ["latent"],
+    "input": {
+      "required": {
+        "video_latent": ["LATENT", {}],
+        "audio_latent": ["LATENT", {}]
+      }
+    },
+    "input_order": {
+      "required": ["video_latent", "audio_latent"]
+    }
+  },
+  "LTXVSeparateAVLatent": {
+    "display_name": "Separate AV Latent",
+    "python_module": "comfy_extras.nodes_lt",
+    "category": "model/latent/ltxv",
+    "output_node": false,
+    "output": ["LATENT", "LATENT"],
+    "output_name": ["video_latent", "audio_latent"],
+    "input": {
+      "required": {
+        "av_latent": ["LATENT", {}]
+      }
+    },
+    "input_order": {
+      "required": ["av_latent"]
+    }
+  },
+  "LoadImage": {
+    "display_name": "Load Image",
+    "python_module": "nodes",
+    "category": "image",
+    "output_node": false,
+    "output": ["IMAGE", "MASK"],
+    "output_name": ["IMAGE", "MASK"],
+    "input": {
+      "required": {
+        "image": [
+          ["example_1.png"],
+          {
+            "image_upload": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["image"]
+    }
+  },
+  "LokkenVideoPostProcessing": {
+    "display_name": "Video Post Processing — Lokken",
+    "python_module": "custom_nodes.ComfyUI-Lokken-VideoTools",
+    "category": "Lokken/Video",
+    "output_node": false,
+    "output": ["VIDEO", "FLOAT", "STRING"],
+    "output_name": ["VIDEO", "FPS", "stats"],
+    "input": {
+      "required": {
+        "upscale": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "upscale_method": [
+          ["lanczos"],
+          {
+            "default": "lanczos"
+          }
+        ],
+        "upscale_by": [
+          "FLOAT",
+          {
+            "default": 2.0,
+            "min": 0.01,
+            "max": 8.0,
+            "step": 0.01
+          }
+        ],
+        "interpolate": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "original_fps": [
+          "FLOAT",
+          {
+            "default": 24.0,
+            "min": 0.1,
+            "max": 240.0,
+            "step": 0.1
+          }
+        ],
+        "interpolate_by": [
+          "INT",
+          {
+            "default": 2,
+            "min": 2,
+            "max": 10,
+            "step": 1
+          }
+        ],
+        "dual_pass_rife": [
+          "BOOLEAN",
+          {
+            "default": false,
+            "tooltip": "Runs RIFE in both directions and combines the results. May improve interpolation quality, but takes longer and uses more VRAM."
+          }
+        ],
+        "grain": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ],
+        "grain_intensity": [
+          "FLOAT",
+          {
+            "default": 0.025,
+            "min": 0.001,
+            "max": 1.0,
+            "step": 0.001
+          }
+        ],
+        "saturation_mix": [
+          "FLOAT",
+          {
+            "default": 0.25,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "compress": [
+          "BOOLEAN",
+          {
+            "default": true,
+            "tooltip": "Compresses the finished video to reduce file size. Disable for lossless encoding."
+          }
+        ],
+        "crf": [
+          "INT",
+          {
+            "default": 18,
+            "min": 0,
+            "max": 51,
+            "step": 1,
+            "tooltip": "Lower values preserve more detail and produce larger files."
+          }
+        ],
+        "batching_mode": [
+          ["full sequence", "normal (64)", "low vram (16)", "custom"],
+          {
+            "default": "normal (64)",
+            "tooltip": "Frames processed at a time. Smaller batches use less memory but may be slower."
+          }
+        ],
+        "custom_batch_size": [
+          "INT",
+          {
+            "default": 16,
+            "min": 1,
+            "max": 2147483647,
+            "step": 1,
+            "tooltip": "Used only when batching_mode is custom."
+          }
+        ],
+        "encoder_preset": [
+          ["ultrafast", "superfast", "veryfast", "faster", "fast", "medium", "slow", "slower", "veryslow"],
+          {
+            "default": "medium",
+            "tooltip": "H.264 encoding speed versus compression efficiency. Slower presets take longer but generally produce smaller files at the same CRF."
+          }
+        ],
+        "h264_profile": [
+          ["auto", "baseline", "main", "high"],
+          {
+            "default": "auto",
+            "tooltip": "H.264 profile constraints. Auto preserves the encoder's current behavior. The actual profile may be lower if the preset disables higher-profile features. Forced profiles require compression enabled and CRF above 0."
+          }
+        ]
+      },
+      "optional": {
+        "video": [
+          "VIDEO",
+          {
+            "tooltip": "Optional video source. When connected, its frames and frame rate are used instead of images."
+          }
+        ],
+        "images": [
+          "IMAGE",
+          {
+            "tooltip": "Image batch used when no video is connected."
+          }
+        ],
+        "audio_pass": [
+          "AUDIO",
+          {
+            "tooltip": "Optional audio input, passed through unchanged."
+          }
+        ]
+      },
+      "hidden": {
+        "unique_id": "UNIQUE_ID"
+      }
+    },
+    "input_order": {
+      "required": [
+        "upscale",
+        "upscale_method",
+        "upscale_by",
+        "interpolate",
+        "original_fps",
+        "interpolate_by",
+        "dual_pass_rife",
+        "grain",
+        "grain_intensity",
+        "saturation_mix",
+        "compress",
+        "crf",
+        "batching_mode",
+        "custom_batch_size",
+        "encoder_preset",
+        "h264_profile"
+      ],
+      "optional": ["video", "images", "audio_pass"],
+      "hidden": ["unique_id"]
+    }
+  },
+  "LoraLoaderModelOnly": {
+    "display_name": "Load LoRA",
+    "python_module": "nodes",
+    "category": "model/loaders",
+    "output_node": false,
+    "output": ["MODEL"],
+    "output_name": ["MODEL"],
+    "input": {
+      "required": {
+        "model": ["MODEL"],
+        "lora_name": [["example_1.safetensors"]],
+        "strength_model": [
+          "FLOAT",
+          {
+            "default": 1.0,
+            "min": -100.0,
+            "max": 100.0,
+            "step": 0.01
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["model", "lora_name", "strength_model"]
+    }
+  },
+  "MVEx_SubjectCropParallel": {
+    "display_name": "Subject Crop Parallel (Experimental)",
+    "python_module": "custom_nodes.comfyui-minimax-swap-tools",
+    "category": "MaskVidExperiments",
+    "output_node": false,
+    "output": ["IMAGE", "MASK", "BOUNDING_BOX", "STRING"],
+    "output_name": ["cropped_images", "cropped_masks", "bboxes", "debug"],
+    "input": {
+      "required": {
+        "original_images": [
+          "IMAGE",
+          {
+            "tooltip": "Video frames as a batch."
+          }
+        ],
+        "masks": [
+          "MASK",
+          {
+            "tooltip": "Subject masks, one per frame. Clean them first (Mask Cleanup) if the segmentation is noisy."
+          }
+        ],
+        "mode": [
+          "COMFY_DYNAMICCOMBO_V3",
+          {
+            "tooltip": "In order of increasing complexity. combined: one static crop with padding around the subject's whole travel. tracked: a constant-size crop that stays still until the subject would leave it, then moves as little as possible. zoomed: the crop also follows the subject's size, planned over the whole clip, every crop resampled to a fixed output resolution.",
+            "options": [
+              {
+                "key": "combined",
+                "inputs": {
+                  "required": {
+                    "crop_scale": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Crop size as a multiple of the subject's combined extent across all frames: 1.5 leaves a third of the crop as margin around the whole travel. 1.0 hugs the travel exactly. At 0 cropping is skipped and the whole frame passes through, resized to the divisible_by grid when needed.",
+                        "default": 1.5,
+                        "min": 0.0,
+                        "max": 4.0,
+                        "step": 0.05
+                      }
+                    ],
+                    "aspect_ratio": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Crop shape as width divided by height (e.g. 1.78), reached by growing the smaller dimension. 0 sizes width and height from the mask's whole travel.",
+                        "default": 0.0,
+                        "min": 0.0,
+                        "max": 10.0,
+                        "step": 0.01
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "tracked",
+                "inputs": {
+                  "required": {
+                    "crop_scale": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Crop size as a multiple of the subject's size: 1.5 keeps the subject at two thirds of the crop with the rest as padding, at any resolution. 1.0 crops tight, leaving no padding for the padding setting to keep; 4.0 surrounds the subject with three times its own size. At 0 cropping is skipped and the whole frame passes through, resized to the divisible_by grid when needed.",
+                        "default": 1.5,
+                        "min": 0.0,
+                        "max": 4.0,
+                        "step": 0.05
+                      }
+                    ],
+                    "padding": [
+                      "COMBO",
+                      {
+                        "tooltip": "How firmly the crop_scale padding is kept. guaranteed: never less than promised on any frame, whatever it costs in size or movement; only the image edge can break it, and mask noise counts as subject, so clean the masks first. firm: at least 70% is always kept, the rest yields briefly during fast motion. flexible: padding yields first whenever keeping it would cost stillness or tightness.",
+                        "default": "firm",
+                        "multiselect": false,
+                        "options": ["guaranteed", "firm", "flexible"]
+                      }
+                    ],
+                    "prefer": [
+                      "COMBO",
+                      {
+                        "tooltip": "What pays for keeping the padding when the subject moves. stillness: the crop runs larger so it can move less. tightness: the crop stays as small as the padding allows and moves as much as needed instead.",
+                        "default": "stillness",
+                        "multiselect": false,
+                        "options": ["stillness", "tightness"]
+                      }
+                    ],
+                    "aspect_ratio": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Crop shape as width divided by height (e.g. 1.78). 0 lets the planner choose the shape that best balances padding, stillness, and size for this clip.",
+                        "default": 0.0,
+                        "min": 0.0,
+                        "max": 10.0,
+                        "step": 0.01
+                      }
+                    ],
+                    "seamless_loop": [
+                      "BOOLEAN",
+                      {
+                        "tooltip": "Plan the crop path so the last frame wraps seamlessly into the first. Only for clips that genuinely repeat.",
+                        "default": false
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "zoomed",
+                "inputs": {
+                  "required": {
+                    "crop_scale": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Crop size as a multiple of the subject's size: 1.5 keeps the subject at two thirds of the crop with the rest as padding, so the subject holds a constant share of the output at any resolution. 1.0 crops tight, leaving no padding for the padding setting to keep; 4.0 surrounds the subject with three times its own size. At 0 cropping is skipped and the whole frame passes through, resized to the divisible_by grid when needed.",
+                        "default": 1.5,
+                        "min": 0.0,
+                        "max": 4.0,
+                        "step": 0.05
+                      }
+                    ],
+                    "padding": [
+                      "COMBO",
+                      {
+                        "tooltip": "How firmly the crop_scale padding is kept. guaranteed: never less than promised on any frame, whatever it costs in size, movement, or rescaling; only the image edge can break it, and mask noise counts as subject, so clean the masks first. firm: at least 70% is always kept, the rest yields briefly during fast motion. flexible: padding yields first whenever keeping it would cost stillness or tightness.",
+                        "default": "firm",
+                        "multiselect": false,
+                        "options": ["guaranteed", "firm", "flexible"]
+                      }
+                    ],
+                    "prefer": [
+                      "COMBO",
+                      {
+                        "tooltip": "What pays for keeping the padding when the subject moves. stillness: the crop moves and rescales as little as possible, running larger instead. tightness: the crop and the output resolution stay as small as the padding allows, moving and rescaling as much as needed instead.",
+                        "default": "stillness",
+                        "multiselect": false,
+                        "options": ["stillness", "tightness"]
+                      }
+                    ],
+                    "pad_surplus_tol": [
+                      "INT",
+                      {
+                        "tooltip": "Extra padding (a crop bigger than needed) lasting shorter than this many frames is kept rather than trimmed, riding out occlusions and dips at a steady size. At 1 the crop follows every size change tightly; very high holds one constant size for the whole clip.",
+                        "default": 16,
+                        "min": 1
+                      }
+                    ],
+                    "zoom_step": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Whether crop size changes smoothly or snaps to discrete zoom levels this ratio apart. At 1.0 size changes continuously; at 2.0 every zoom level doubles the previous one.",
+                        "default": 1.0,
+                        "min": 1.0,
+                        "max": 4.0,
+                        "step": 0.05
+                      }
+                    ],
+                    "aspect_ratio": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Shape of every crop and of the output resolution, as width divided by height (e.g. 1.78). 0 lets the planner choose the shape that best balances padding, stillness, and rescaling for this clip. Output size is automatic: the largest crop stays at 1:1 pixel scale.",
+                        "default": 0.0,
+                        "min": 0.0,
+                        "max": 10.0,
+                        "step": 0.01
+                      }
+                    ],
+                    "seamless_loop": [
+                      "BOOLEAN",
+                      {
+                        "tooltip": "Plan crop position and size so the last frame wraps seamlessly into the first. Only for clips that genuinely repeat.",
+                        "default": false
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "divisible_by": [
+          "INT",
+          {
+            "tooltip": "Crop width and height are rounded up to a multiple of this. Match the model's resolution requirement.",
+            "default": 16,
+            "min": 1
+          }
+        ],
+        "upscale_megapixels": [
+          "FLOAT",
+          {
+            "tooltip": "Upscale the cropped images/masks to this many megapixels, on the divisible_by grid. Set to 0.0 to disable. (Use a negative value to allow scaling down as well as up.)",
+            "default": 0.0,
+            "min": -16.0,
+            "max": 16.0,
+            "step": 0.05
+          }
+        ],
+        "resize_method": [
+          "COMBO",
+          {
+            "tooltip": "Resampling filter used when a crop is resized (masks are unaffected). auto uses bicubic to enlarge and lanczos to shrink.",
+            "default": "auto",
+            "multiselect": false,
+            "options": ["auto", "nearest-exact", "bilinear", "area", "bicubic", "lanczos"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["original_images", "masks", "mode", "divisible_by", "upscale_megapixels", "resize_method"]
+    }
+  },
+  "MVEx_SubjectUncrop": {
+    "display_name": "MVEx Subject Uncrop",
+    "python_module": "custom_nodes.MaskVidExperiments",
+    "category": "MaskVidExperiments",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["images"],
+    "input": {
+      "required": {
+        "cropped_images": [
+          "IMAGE",
+          {
+            "tooltip": "Processed cropped frames."
+          }
+        ],
+        "original_images": [
+          "IMAGE",
+          {
+            "tooltip": "Original frames to paste into."
+          }
+        ],
+        "feather": [
+          "INT",
+          {
+            "tooltip": "Blend width in pixels, feathered inward from the crop border. Sides touching the image edge are not feathered.",
+            "default": 16,
+            "min": 0
+          }
+        ],
+        "resize_method": [
+          "COMBO",
+          {
+            "tooltip": "Resampling filter used when a crop is resized (masks are unaffected). auto uses bicubic to enlarge and lanczos to shrink.",
+            "default": "auto",
+            "multiselect": false,
+            "options": ["auto", "nearest-exact", "bilinear", "area", "bicubic", "lanczos"]
+          }
+        ]
+      },
+      "optional": {
+        "bboxes": [
+          "BOUNDING_BOX",
+          {
+            "tooltip": "Boxes from Subject Crop, one per frame. A single box or single frame is applied to every frame; extra boxes within a frame are ignored. When inputs disagree on frame count, extra frames are dropped. When not connected, the crops are treated as covering the whole frame.",
+            "default": {
+              "x": 0,
+              "y": 0,
+              "width": 512,
+              "height": 512
+            },
+            "socketless": true,
+            "forceInput": true
+          }
+        ],
+        "cropped_masks": [
+          "MASK",
+          {
+            "tooltip": "Confines the paste to the mask, one per crop at any resolution. A single mask is applied to every frame. Used exactly as given; pre-blur the mask for a soft edge."
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["cropped_images", "original_images", "feather", "resize_method"],
+      "optional": ["bboxes", "cropped_masks"]
+    }
+  },
+  "ManualSigmas": {
+    "display_name": null,
+    "python_module": "comfy_extras.nodes_custom_sampler",
+    "category": "model/sampling/sigmas",
+    "output_node": false,
+    "output": ["SIGMAS"],
+    "output_name": ["SIGMAS"],
+    "input": {
+      "required": {
+        "sigmas": [
+          "STRING",
+          {
+            "default": "1, 0.5",
+            "multiline": false
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["sigmas"]
+    }
+  },
+  "MaskComposite": {
+    "display_name": "Combine Masks",
+    "python_module": "comfy_extras.nodes_mask",
+    "category": "image/mask",
+    "output_node": false,
+    "output": ["MASK"],
+    "output_name": ["MASK"],
+    "input": {
+      "required": {
+        "destination": ["MASK", {}],
+        "source": ["MASK", {}],
+        "x": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 16384,
+            "step": 1
+          }
+        ],
+        "y": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 16384,
+            "step": 1
+          }
+        ],
+        "operation": [
+          "COMBO",
+          {
+            "multiselect": false,
+            "options": ["multiply", "add", "subtract", "and", "or", "xor"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["destination", "source", "x", "y", "operation"]
+    }
+  },
+  "MaskToImage": {
+    "display_name": "Convert Mask to Image",
+    "python_module": "comfy_extras.nodes_mask",
+    "category": "image/mask",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "mask": ["MASK", {}]
+      }
+    },
+    "input_order": {
+      "required": ["mask"]
+    }
+  },
+  "MiniMaxCropTarget": {
+    "display_name": "Generation resolution",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "image/transform",
+    "output_node": false,
+    "output": ["FLOAT"],
+    "output_name": ["upscale_megapixels"],
+    "input": {
+      "required": {
+        "use_original_resolution": [
+          "BOOLEAN",
+          {
+            "tooltip": "On: keep the face crop at its native pixel size from the source video (no scaling) and ignore the megapixels value. Off: scale the crop to the megapixels below.",
+            "default": false
+          }
+        ],
+        "megapixels": [
+          "FLOAT",
+          {
+            "tooltip": "Resolution of the face crop that H3 generates, in megapixels (0.3 = about 670x450). Only used when 'use original resolution' is off. Smaller is much faster: attention cost grows with the square of the pixel count.",
+            "default": 0.3,
+            "min": 0.05,
+            "max": 4.0,
+            "step": 0.05
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["use_original_resolution", "megapixels"]
+    }
+  },
+  "MiniMaxH3AdaptiveLoader": {
+    "display_name": "MiniMax H3 Loader",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "advanced/multigpu",
+    "output_node": false,
+    "output": ["MODEL", "COMBO"],
+    "output_name": ["MODEL", "gpu_mode"],
+    "input": {
+      "required": {
+        "unet_name": [
+          "COMBO",
+          {
+            "multiselect": false,
+            "options": ["example_1.safetensors"]
+          }
+        ],
+        "weight_dtype": [
+          "COMBO",
+          {
+            "multiselect": false,
+            "options": ["default", "fp8_e4m3fn", "fp8_e4m3fn_fast", "fp8_e5m2"]
+          }
+        ],
+        "gpu_mode": [
+          "COMBO",
+          {
+            "default": "auto",
+            "multiselect": false,
+            "options": ["auto", "single", "dual", "quad", "octa"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["unet_name", "weight_dtype", "gpu_mode"]
+    }
+  },
+  "MiniMaxH3AddGuide": {
+    "display_name": "Add Guide for MiniMax H3",
+    "python_module": "comfy_extras.nodes_minimax_h3",
+    "category": "model/conditioning/minimax",
+    "output_node": false,
+    "output": ["CONDITIONING"],
+    "output_name": ["positive"],
+    "input": {
+      "required": {
+        "positive": ["CONDITIONING", {}],
+        "latent": ["LATENT", {}],
+        "frame_idx": [
+          "INT",
+          {
+            "tooltip": "Frame index to anchor the image or the clip's first frame at. Negative values are counted from the end of the video.",
+            "default": 0,
+            "min": -9999,
+            "max": 9999
+          }
+        ]
+      },
+      "optional": {
+        "vae": [
+          "VAE",
+          {
+            "tooltip": "Video VAE, needed when an image is connected."
+          }
+        ],
+        "audio_vae": [
+          "VAE",
+          {
+            "tooltip": "Audio VAE, needed when an audio is connected."
+          }
+        ],
+        "image": [
+          "IMAGE",
+          {
+            "tooltip": "Image or video frames to anchor. Multi-frame batches are anchored as a clip and cropped down to the model's valid clip lengths: 5, 22, 39... (17k + 5) frames. Batches shorter than 5 frames use only the first image."
+          }
+        ],
+        "audio": [
+          "AUDIO",
+          {
+            "tooltip": "Soundtrack to anchor starting at the same frame index, cropped to the video's remaining duration."
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["positive", "latent", "frame_idx"],
+      "optional": ["vae", "audio_vae", "image", "audio"]
+    }
+  },
+  "MiniMaxH3OptionalShift": {
+    "display_name": "MiniMax Shift (On / Off)",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "model/patch/minimax",
+    "output_node": false,
+    "output": ["MODEL"],
+    "output_name": ["MODEL"],
+    "input": {
+      "required": {
+        "model": ["MODEL", {}],
+        "shift_video": [
+          "FLOAT",
+          {
+            "default": 12.0,
+            "min": 0.01,
+            "max": 100.0,
+            "step": 0.01
+          }
+        ],
+        "shift_audio": [
+          "FLOAT",
+          {
+            "default": 3.0,
+            "min": 0.01,
+            "max": 100.0,
+            "step": 0.01
+          }
+        ],
+        "enabled": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["model", "shift_video", "shift_audio", "enabled"]
+    }
+  },
+  "MiniMaxH3ReferenceToVideo": {
+    "display_name": "MiniMax H3 Reference to Video",
+    "python_module": "comfy_extras.nodes_minimax_h3",
+    "category": "model/conditioning/minimax",
+    "output_node": false,
+    "output": ["CONDITIONING", "LATENT"],
+    "output_name": ["positive", "LATENT"],
+    "input": {
+      "required": {
+        "clip": ["CLIP", {}],
+        "prompt": [
+          "STRING",
+          {
+            "multiline": true,
+            "dynamicPrompts": true
+          }
+        ],
+        "width": [
+          "INT",
+          {
+            "default": 1344,
+            "min": 32,
+            "max": 16384,
+            "step": 32
+          }
+        ],
+        "height": [
+          "INT",
+          {
+            "default": 768,
+            "min": 32,
+            "max": 16384,
+            "step": 32
+          }
+        ],
+        "length": [
+          "INT",
+          {
+            "tooltip": "Frame count at 24 fps, (124 = ~5s, trained range is ~124-362)",
+            "default": 124,
+            "min": 5,
+            "max": 3600,
+            "step": 17
+          }
+        ],
+        "ref_image_size": [
+          "COMBO",
+          {
+            "tooltip": "Reference image sizing. 'match' scales each ref (down only, keeping aspect) to the generation's pixel area; 'max' uses the reference pipeline's 2048px short edge for best identity fidelity. Reference tokens ride through every sampling step, so 'max' can be several times slower.",
+            "default": "match",
+            "multiselect": false,
+            "options": ["match", "max"]
+          }
+        ]
+      },
+      "optional": {
+        "vae": [
+          "VAE",
+          {
+            "tooltip": "Video VAE. Without it reference images/videos only condition the text encoder."
+          }
+        ],
+        "audio_vae": [
+          "VAE",
+          {
+            "tooltip": "Audio VAE. Without it reference audio only conditions the text encoder."
+          }
+        ],
+        "ref_images": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "ref_image": [
+                    "IMAGE",
+                    {
+                      "tooltip": "Reference image (downscaled to 2048 short edge if larger, never upscaled)"
+                    }
+                  ]
+                }
+              },
+              "prefix": "ref_image_",
+              "min": 0,
+              "max": 9
+            }
+          }
+        ],
+        "ref_videos": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "ref_video": [
+                    "IMAGE",
+                    {
+                      "tooltip": "Reference video frames at 24 fps (2-15s)"
+                    }
+                  ]
+                }
+              },
+              "prefix": "ref_video_",
+              "min": 0,
+              "max": 3
+            }
+          }
+        ],
+        "ref_video_audios": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "ref_video_audio": [
+                    "AUDIO",
+                    {
+                      "tooltip": "Soundtrack of the same-numbered reference video"
+                    }
+                  ]
+                }
+              },
+              "prefix": "ref_video_audio_",
+              "min": 0,
+              "max": 3
+            }
+          }
+        ],
+        "ref_audios": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "template": {
+              "input": {
+                "required": {
+                  "ref_audio": [
+                    "AUDIO",
+                    {
+                      "tooltip": "Standalone reference audio"
+                    }
+                  ]
+                }
+              },
+              "prefix": "ref_audio_",
+              "min": 0,
+              "max": 3
+            }
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["clip", "prompt", "width", "height", "length", "ref_image_size"],
+      "optional": ["vae", "audio_vae", "ref_images", "ref_videos", "ref_video_audios", "ref_audios"]
+    }
+  },
+  "MiniMaxH3SPVAEDecode": {
+    "display_name": "MiniMax H3 Multi-GPU VAE Decode",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "advanced/multigpu",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "samples": ["LATENT", {}],
+        "vae": ["VAE", {}]
+      }
+    },
+    "input_order": {
+      "required": ["samples", "vae"]
+    }
+  },
+  "MiniMaxH3SigmaShift": {
+    "display_name": "ModelSamplingMiniMaxH3",
+    "python_module": "comfy_extras.nodes_minimax_h3",
+    "category": "model/patch/minimax",
+    "output_node": false,
+    "output": ["MODEL"],
+    "output_name": ["MODEL"],
+    "input": {
+      "required": {
+        "model": ["MODEL", {}],
+        "shift_video": [
+          "FLOAT",
+          {
+            "default": 12.0,
+            "min": 0.01,
+            "max": 100.0,
+            "step": 0.01
+          }
+        ],
+        "shift_audio": [
+          "FLOAT",
+          {
+            "default": 3.0,
+            "min": 0.01,
+            "max": 100.0,
+            "step": 0.01
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["model", "shift_video", "shift_audio"]
+    }
+  },
+  "MiniMaxLoadImageOptional": {
+    "display_name": "Load Image (optional)",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "image",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "image": [
+          "COMBO",
+          {
+            "tooltip": "\"none\" outputs nothing; the connected optional input stays unset.",
+            "default": "none",
+            "multiselect": false,
+            "options": ["none", "example_1.jpg", "example_2.png"],
+            "image_upload": true,
+            "image_folder": "input"
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["image"]
+    }
+  },
+  "MiniMaxLoadVideoOptional": {
+    "display_name": "Load Video (optional)",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "image/video",
+    "output_node": false,
+    "output": ["IMAGE", "AUDIO"],
+    "output_name": ["frames", "audio"],
+    "input": {
+      "required": {
+        "file": [
+          "COMBO",
+          {
+            "tooltip": "\"none\" outputs nothing; the connected optional inputs stay unset.",
+            "default": "none",
+            "multiselect": false,
+            "options": ["none", "example_1.mp4"],
+            "video_upload": true
+          }
+        ],
+        "max_seconds": [
+          "FLOAT",
+          {
+            "default": 15.0,
+            "min": 0.5,
+            "max": 60.0,
+            "step": 0.5
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["file", "max_seconds"]
+    }
+  },
+  "MiniMaxMarginPxToScale": {
+    "display_name": "Crop margin (px) to crop scale",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "image/transform",
+    "output_node": false,
+    "output": ["FLOAT"],
+    "output_name": ["crop_scale"],
+    "input": {
+      "required": {
+        "masks": [
+          "MASK",
+          {
+            "tooltip": "Subject masks on the tracking frames."
+          }
+        ],
+        "tracking_images": ["IMAGE", {}],
+        "full_images": ["IMAGE", {}],
+        "margin": [
+          "INT",
+          {
+            "tooltip": "Padding on each side of the subject, in source-video pixels.",
+            "default": 32,
+            "min": 0,
+            "max": 4096
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["masks", "tracking_images", "full_images", "margin"]
+    }
+  },
+  "MiniMaxPadFrames": {
+    "display_name": "Pad frames for H3 (17n+5)",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "image/batch",
+    "output_node": false,
+    "output": ["IMAGE", "INT"],
+    "output_name": ["images", "frame_count"],
+    "input": {
+      "required": {
+        "images": ["IMAGE", {}]
+      }
+    },
+    "input_order": {
+      "required": ["images"]
+    }
+  },
+  "MiniMaxPxToCropPx": {
+    "display_name": "Source px to crop px",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "image/transform",
+    "output_node": false,
+    "output": ["INT", "INT"],
+    "output_name": ["margin", "feather"],
+    "input": {
+      "required": {
+        "bboxes": [
+          "BOUNDING_BOX",
+          {
+            "tooltip": "Crop boxes on the tracking frames.",
+            "default": {
+              "x": 0,
+              "y": 0,
+              "width": 512,
+              "height": 512
+            },
+            "socketless": true,
+            "forceInput": true
+          }
+        ],
+        "cropped_images": ["IMAGE", {}],
+        "tracking_images": ["IMAGE", {}],
+        "full_images": ["IMAGE", {}],
+        "margin": [
+          "INT",
+          {
+            "tooltip": "Source-video pixels.",
+            "default": 4,
+            "min": 0,
+            "max": 1024
+          }
+        ],
+        "feather": [
+          "INT",
+          {
+            "tooltip": "Source-video pixels.",
+            "default": 4,
+            "min": 0,
+            "max": 1024
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["bboxes", "cropped_images", "tracking_images", "full_images", "margin", "feather"]
+    }
+  },
+  "MiniMaxScaleBoxes": {
+    "display_name": "Scale crop boxes to full resolution",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "image/transform",
+    "output_node": false,
+    "output": ["BOUNDING_BOX", "INT"],
+    "output_name": ["bboxes", "feather"],
+    "input": {
+      "required": {
+        "bboxes": [
+          "BOUNDING_BOX",
+          {
+            "default": {
+              "x": 0,
+              "y": 0,
+              "width": 512,
+              "height": 512
+            },
+            "socketless": true,
+            "forceInput": true
+          }
+        ],
+        "tracking_images": [
+          "IMAGE",
+          {
+            "tooltip": "Frames the boxes were computed on."
+          }
+        ],
+        "full_images": [
+          "IMAGE",
+          {
+            "tooltip": "Full-resolution frames to paste into."
+          }
+        ],
+        "feather": [
+          "INT",
+          {
+            "tooltip": "Paste-back feather in source-video pixels.",
+            "default": 24,
+            "min": 0
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["bboxes", "tracking_images", "full_images", "feather"]
+    }
+  },
+  "MiniMaxTrimFrames": {
+    "display_name": "Trim frames to count",
+    "python_module": "custom_nodes.buqi-minimax-h3-multigpu",
+    "category": "image/batch",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["images"],
+    "input": {
+      "required": {
+        "images": ["IMAGE", {}],
+        "frame_count": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["images", "frame_count"]
+    }
+  },
+  "MiniMaxVideoEncodeCached": {
+    "display_name": "Video Encode (Auto / Single / Dual)",
+    "python_module": "custom_nodes.comfyui-minimax-swap-tools",
+    "category": "sd",
+    "output_node": false,
+    "output": ["LATENT"],
+    "output_name": ["LATENT"],
+    "input": {
+      "required": {
+        "images": ["IMAGE", {}],
+        "vae": ["VAE", {}]
+      },
+      "optional": {
+        "gpu_mode": [
+          "COMBO",
+          {
+            "default": "auto",
+            "multiselect": false,
+            "options": ["auto", "single", "dual", "quad", "octa"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["images", "vae"],
+      "optional": ["gpu_mode"]
+    }
+  },
+  "MinimaxH3LatentUpscaler3D": {
+    "display_name": "Minimax H3 Latent Upscaler (3D)",
+    "python_module": "custom_nodes.Comfyui_Minimax_h3_latent_Upscaler",
+    "category": "video/MinimaxH3",
+    "output_node": false,
+    "output": ["*"],
+    "output_name": ["latent"],
+    "input": {
+      "required": {
+        "latent": [
+          "*",
+          {
+            "tooltip": "Input latent (image or video)."
+          }
+        ],
+        "model_name": [
+          "COMBO",
+          {
+            "tooltip": "Minimax H3 upscale model.",
+            "multiselect": false,
+            "options": ["example_1.safetensors"]
+          }
+        ],
+        "mode": [
+          "COMFY_DYNAMICCOMBO_V3",
+          {
+            "tooltip": "How the target size is computed.",
+            "options": [
+              {
+                "key": "scale by multiplier",
+                "inputs": {
+                  "required": {
+                    "scale": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Upscale factor.",
+                        "default": 2.0,
+                        "min": 1.0,
+                        "max": 4.0,
+                        "step": 0.05
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "target dimensions",
+                "inputs": {
+                  "required": {
+                    "width": [
+                      "INT",
+                      {
+                        "tooltip": "Target pixel width.",
+                        "default": 1280,
+                        "min": 64,
+                        "max": 8192,
+                        "step": 8
+                      }
+                    ],
+                    "height": [
+                      "INT",
+                      {
+                        "tooltip": "Target pixel height.",
+                        "default": 704,
+                        "min": 64,
+                        "max": 8192,
+                        "step": 8
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "megapixels",
+                "inputs": {
+                  "required": {
+                    "megapixels": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Target megapixels.",
+                        "default": 1.0,
+                        "min": 0.1,
+                        "max": 16.0,
+                        "step": 0.1
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "align": [
+          "INT",
+          {
+            "tooltip": "Pixel-space alignment. 32 is strictly recommended.",
+            "default": 32,
+            "min": 1,
+            "max": 512,
+            "step": 1
+          }
+        ],
+        "enable_temporal_chunking": [
+          "BOOLEAN",
+          {
+            "tooltip": "Enable temporal chunking to save VRAM for long videos and fix end-frame flickering.",
+            "default": true
+          }
+        ],
+        "force_unload": [
+          "BOOLEAN",
+          {
+            "tooltip": "Unload model to CPU after inference to free VRAM for subsequent nodes. Disable if you run this node repeatedly to avoid reload overhead.",
+            "default": true
+          }
+        ],
+        "device": [
+          "COMBO",
+          {
+            "default": "cuda",
+            "multiselect": false,
+            "options": ["cuda", "rocm", "cpu"]
+          }
+        ],
+        "precision": [
+          "COMBO",
+          {
+            "default": "fp16",
+            "multiselect": false,
+            "options": ["fp32", "fp16", "bf16"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "latent",
+        "model_name",
+        "mode",
+        "align",
+        "enable_temporal_chunking",
+        "force_unload",
+        "device",
+        "precision"
+      ]
+    }
+  },
+  "ModelAttentionBackend": {
+    "display_name": "Model Attention Backend",
+    "python_module": "comfy_extras.nodes_model_advanced",
+    "category": "model/patch",
+    "output_node": false,
+    "output": ["MODEL"],
+    "output_name": ["model"],
+    "input": {
+      "required": {
+        "model": [
+          "MODEL",
+          {
+            "tooltip": "The model to patch."
+          }
+        ],
+        "attention": [
+          "COMBO",
+          {
+            "display_name": "backend",
+            "tooltip": "The dense attention backend. Comfy Kitchen attention uses quantized INT8 attention and is available only on Nvidia and AMD GPUs.",
+            "default": "pytorch attention",
+            "multiselect": false,
+            "options": ["pytorch attention", "comfy kitchen attention"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["model", "attention"]
+    }
+  },
+  "ModelPreviewOverrideKJ": {
+    "display_name": "Model Preview Override",
+    "python_module": "custom_nodes.ComfyUI-KJNodes",
+    "category": "KJNodes/sampling",
+    "output_node": false,
+    "output": ["MODEL"],
+    "output_name": ["MODEL"],
+    "input": {
+      "required": {
+        "model": [
+          "MODEL",
+          {
+            "tooltip": "Model to attach the preview override to."
+          }
+        ],
+        "max_resolution": [
+          "INT",
+          {
+            "tooltip": "Max preview side in pixels for the live widget. 0 = full sampler resolution (no downscale).",
+            "default": 1024,
+            "min": 0,
+            "max": 8192,
+            "step": 8
+          }
+        ],
+        "jpeg_quality": [
+          "INT",
+          {
+            "tooltip": "JPEG quality for the live preview transport.",
+            "default": 80,
+            "min": 30,
+            "max": 100,
+            "step": 1
+          }
+        ],
+        "suppress_default_preview": [
+          "BOOLEAN",
+          {
+            "tooltip": "Suppress the standard sampler-node preview overlay while sampling, so only this node's frame updates. Progress bar still advances normally.",
+            "default": true
+          }
+        ],
+        "preview_frames": [
+          "INT",
+          {
+            "tooltip": "Frames to sample from each video step's latent for animated preview. 1 = single frame (current behavior, fastest). >1 = animated WebP playing back at preview_fps. Only applies to video models (5D latents); ignored for image models.",
+            "default": 1,
+            "min": 1,
+            "max": 1024,
+            "step": 1
+          }
+        ],
+        "preview_fps": [
+          "INT",
+          {
+            "tooltip": "Playback FPS for the animated preview. Ignored when preview_frames=1, and when an audio_vae is connected (the clip then plays in real time with its audio).",
+            "default": 12,
+            "min": 1,
+            "max": 60,
+            "step": 1
+          }
+        ]
+      },
+      "optional": {
+        "vae": [
+          "VAE",
+          {
+            "tooltip": "Optional LTX VAE for true-RGB previews. TAEHV-LTX = fast tiny decode (VAE pinned to GPU). Any other LTX VAE = full-quality decode via vae.decode() — MUCH slower per step."
+          }
+        ],
+        "tiny_vae": [
+          "COMBO",
+          {
+            "tooltip": "Tiny VAE decoder from models/vae_approx for true-RGB previews. Overrides Latent2RGB and the 'vae' input.",
+            "default": "none",
+            "multiselect": false,
+            "options": ["none", "example_1.safetensors"]
+          }
+        ],
+        "audio_vae": [
+          "VAE",
+          {
+            "tooltip": "Optional audio VAE for audio+video models (MiniMax H3). With preview_frames > 1 the audio latent is decoded each step, muxed into the animated preview played back in real time (preview_fps is ignored), and its spectrogram is drawn under the graphs."
+          }
+        ]
+      },
+      "hidden": {
+        "unique_id": ["UNIQUE_ID"],
+        "dynprompt": ["DYNPROMPT"]
+      }
+    },
+    "input_order": {
+      "required": [
+        "model",
+        "max_resolution",
+        "jpeg_quality",
+        "suppress_default_preview",
+        "preview_frames",
+        "preview_fps"
+      ],
+      "optional": ["vae", "tiny_vae", "audio_vae"],
+      "hidden": ["unique_id", "dynprompt"]
+    }
+  },
+  "NKDAVLatentPreencoded": {
+    "display_name": "AV Latent From Cached Video",
+    "python_module": "custom_nodes.comfyui-minimax-swap-tools",
+    "category": "😺NKD Nodes/Masking",
+    "output_node": false,
+    "output": ["LATENT"],
+    "output_name": ["latent"],
+    "input": {
+      "required": {
+        "images": [
+          "IMAGE",
+          {
+            "tooltip": "The video, as frames."
+          }
+        ],
+        "audio": [
+          "AUDIO",
+          {
+            "tooltip": "Its soundtrack."
+          }
+        ],
+        "video_vae": [
+          "VAE",
+          {
+            "display_name": "video vae"
+          }
+        ],
+        "audio_vae": [
+          "VAE",
+          {
+            "display_name": "audio vae",
+            "tooltip": "Resampled to this VAE's own rate first, so the audio doesn't have to arrive at it."
+          }
+        ],
+        "audio_mode": [
+          "COMBO",
+          {
+            "display_name": "Audio",
+            "tooltip": "This is what decides, always. Keep: the original soundtrack survives untouched. Regenerate: all of it is resampled, which is what you get with no audio mask at all. Follow mask: resampled only over the stretch of time a mask is on — audio mask if you connected one, the picture mask otherwise — to the nearest 1/40 s, the rate the sound is masked at.",
+            "default": "keep",
+            "multiselect": false,
+            "options": ["keep", "regenerate", "follow mask"]
+          }
+        ],
+        "fps": [
+          "FLOAT",
+          {
+            "tooltip": "Frame rate of the video going in — MiniMax H3 is 24. It is the only thing needed to know how long the soundtrack should be: the sound is cut or padded to exactly the number of audio frames the model expects for this many pictures. Get it wrong and picture and sound drift apart from each other.",
+            "default": 24.0,
+            "min": 1.0,
+            "max": 240.0,
+            "step": 0.01
+          }
+        ],
+        "ramp_ticks": [
+          "INT",
+          {
+            "display_name": "Ramp In",
+            "tooltip": "Follow mask only. Run-up INTO each regenerated stretch, in audio ticks (1/40 s): the last ticks of the ORIGINAL sound before it rise toward the cut, so the model may rework the very end of the real audio to land on the generated one; the first regenerated tick is already fully new. 0 keeps the seam hard. 8 ticks = 200 ms.",
+            "default": 0,
+            "min": 0,
+            "max": 40
+          }
+        ],
+        "ramp_out_ticks": [
+          "INT",
+          {
+            "display_name": "Ramp Out",
+            "tooltip": "Follow mask only. Descent OUT of each regenerated stretch, back into the original sound. Separate from Ramp In because the exit usually wants a hard cut: a descent there lets the model keep 'transitioning' over audio that should simply resume. Leave at 0 unless the return sounds abrupt.",
+            "default": 0,
+            "min": 0,
+            "max": 40
+          }
+        ],
+        "ramp_shape": [
+          "COMBO",
+          {
+            "display_name": "Ramp Shape",
+            "tooltip": "Both ramps. cosine eases in and out; linear is the control; high band spends the whole ramp between 0.85 and 0.995, the narrow range of mask values the model actually distinguishes.",
+            "default": "cosine",
+            "multiselect": false,
+            "options": ["cosine", "linear", "high band", "exponential in", "exponential out"]
+          }
+        ],
+        "video_latent": ["LATENT", {}]
+      },
+      "optional": {
+        "latent_mask": [
+          "MASK",
+          {
+            "display_name": "latent mask",
+            "tooltip": "What to repaint in the picture. Leave it unconnected and the whole video is generated. Feed the latent_mask output of 😺NKD Mask Ops (with its VAE and model connected) and it lands on the model's own grid instead of being stretched onto it here."
+          }
+        ],
+        "audio_mask": [
+          "MASK",
+          {
+            "display_name": "audio mask",
+            "tooltip": "Which moments Follow mask follows, instead of the picture mask above: white regenerates the sound of that moment, black keeps it. Only its timing is read, so feed one at frame rate — the picture mask is already coarser than a frame. Does nothing on the other two settings."
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "images",
+        "audio",
+        "video_vae",
+        "audio_vae",
+        "audio_mode",
+        "fps",
+        "ramp_ticks",
+        "ramp_out_ticks",
+        "ramp_shape",
+        "video_latent"
+      ],
+      "optional": ["latent_mask", "audio_mask"]
+    }
+  },
+  "NKDMaskOps": {
+    "display_name": "😺NKD Mask Ops",
+    "python_module": "custom_nodes.ComfyUI-NKD-Basic-Tools",
+    "category": "😺NKD Nodes/Masking",
+    "output_node": true,
+    "output": ["MASK", "MASK", "MASK"],
+    "output_name": ["mask", "mask_inverted", "latent_mask"],
+    "input": {
+      "required": {
+        "mask": [
+          "MASK",
+          {
+            "tooltip": "Mask or mask batch (one per video frame)."
+          }
+        ],
+        "invert": [
+          "BOOLEAN",
+          {
+            "display_name": "Invert",
+            "tooltip": "Swap masked and unmasked before anything else runs.",
+            "default": false
+          }
+        ],
+        "black_point": [
+          "FLOAT",
+          {
+            "display_name": "Black Point",
+            "tooltip": "Mask values at or below this become empty. Raise it to cut the faint halo a segmentation model leaves around the subject.",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "white_point": [
+          "FLOAT",
+          {
+            "display_name": "White Point",
+            "tooltip": "Mask values at or above this become fully masked. Set it to the same value as Black Point for a hard threshold with no soft edge left.",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "despeckle": [
+          "INT",
+          {
+            "display_name": "Remove Specks",
+            "tooltip": "Remove blobs thinner than about twice this many pixels. What survives keeps its exact shape — thin details like fingers or hair are not shaved off.",
+            "default": 0,
+            "min": 0,
+            "max": 256
+          }
+        ],
+        "fill_holes": [
+          "BOOLEAN",
+          {
+            "display_name": "Fill Holes",
+            "tooltip": "Fill gaps fully enclosed by the mask, so each area becomes a solid shape.",
+            "default": false
+          }
+        ],
+        "close_gaps": [
+          "INT",
+          {
+            "display_name": "Close Gaps",
+            "tooltip": "Bridge cracks and notches narrower than about twice this many pixels without growing the mask overall.",
+            "default": 0,
+            "min": 0,
+            "max": 256
+          }
+        ],
+        "temporal_expand": [
+          "INT",
+          {
+            "display_name": "Expand In Time",
+            "tooltip": "Video only. Each frame also covers what the mask covered this many frames before and after, so a mask that lags the motion still covers it.",
+            "default": 0,
+            "min": 0,
+            "max": 64
+          }
+        ],
+        "temporal_smooth": [
+          "INT",
+          {
+            "display_name": "Smooth In Time",
+            "tooltip": "Video only. Average each frame's mask with this many frames either side to stop the edge from flickering.",
+            "default": 0,
+            "min": 0,
+            "max": 64
+          }
+        ],
+        "expand": [
+          "INT",
+          {
+            "display_name": "Expand / Contract",
+            "tooltip": "Grow the mask outward by this many pixels, or shrink it with a negative value.",
+            "default": 0,
+            "min": -512,
+            "max": 512
+          }
+        ],
+        "blockify": [
+          "INT",
+          {
+            "display_name": "Blockify",
+            "tooltip": "Snap the mask to a grid of squares this many pixels wide, so it survives the trip into latent space with no bleeding into neighbouring blocks. Connect a VAE and the size comes from it; otherwise set it yourself (8 or 16 for most models). Any value above 0 turns it on.",
+            "default": 0,
+            "min": 0,
+            "max": 256
+          }
+        ],
+        "blockify_threshold": [
+          "FLOAT",
+          {
+            "display_name": "Block Coverage",
+            "tooltip": "How much of a block must be covered for it to turn on fully. 0 keeps each block's average as a gray value instead, for a pixelated look.",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "feather": [
+          "INT",
+          {
+            "display_name": "Feather",
+            "tooltip": "Soften the edge by this many pixels. Runs last, so nothing hardens it again.",
+            "default": 0,
+            "min": 0,
+            "max": 256
+          }
+        ],
+        "edge_low": [
+          "FLOAT",
+          {
+            "display_name": "Edge Low",
+            "tooltip": "Where the soft part of a feathered edge starts. Leave 0 and 1 and nothing happens. Some video models only react to a narrow band of mask values, so a feather drawn across the full range behaves like a hard edge; set that band here and the whole feather becomes the transition. Fully black and fully white are left alone, so what the mask protects stays protected.",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "edge_high": [
+          "FLOAT",
+          {
+            "display_name": "Edge High",
+            "tooltip": "The other end of that band.",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ]
+      },
+      "optional": {
+        "vae": [
+          "VAE",
+          {
+            "tooltip": "Optional. Connect the VAE you are sampling with and Blockify turns on with that VAE's own grid — including, on a video VAE, the frames it collapses into a single latent. The mask then lands on latent boundaries exactly, with nothing bleeding into the neighbouring blocks."
+          }
+        ],
+        "model": [
+          "MODEL",
+          {
+            "tooltip": "Optional, alongside the VAE. A few models (MiniMax H3) read the mask themselves and regenerate a whole token the moment any part of it is covered, so the block that has to stay clean is bigger than one latent. Connect the model and Blockify uses whichever of the two applies — it asks the model rather than assuming, and changes nothing for the models where the latent is the unit."
+          }
+        ]
+      },
+      "hidden": {
+        "prompt": ["PROMPT"],
+        "extra_pnginfo": ["EXTRA_PNGINFO"]
+      }
+    },
+    "input_order": {
+      "required": [
+        "mask",
+        "invert",
+        "black_point",
+        "white_point",
+        "despeckle",
+        "fill_holes",
+        "close_gaps",
+        "temporal_expand",
+        "temporal_smooth",
+        "expand",
+        "blockify",
+        "blockify_threshold",
+        "feather",
+        "edge_low",
+        "edge_high"
+      ],
+      "optional": ["vae", "model"],
+      "hidden": ["prompt", "extra_pnginfo"]
+    }
+  },
+  "NKDMaskOpsLean": {
+    "display_name": "😺NKD Mask Ops Lean",
+    "python_module": "custom_nodes.ComfyUI-NKD-Basic-Tools",
+    "category": "😺NKD Nodes/Masking",
+    "output_node": true,
+    "output": ["MASK", "MASK"],
+    "output_name": ["mask", "mask_inverted"],
+    "input": {
+      "required": {
+        "mask": [
+          "MASK",
+          {
+            "tooltip": "Mask or mask batch (one per video frame)."
+          }
+        ],
+        "fill_holes": [
+          "BOOLEAN",
+          {
+            "display_name": "Fill Holes",
+            "tooltip": "Fill gaps fully enclosed by the mask, so each area becomes a solid shape.",
+            "default": false
+          }
+        ],
+        "expand": [
+          "INT",
+          {
+            "display_name": "Expand / Contract",
+            "tooltip": "Grow the mask outward by this many pixels, or shrink it with a negative value.",
+            "default": 0,
+            "min": -512,
+            "max": 512
+          }
+        ],
+        "feather": [
+          "INT",
+          {
+            "display_name": "Feather",
+            "tooltip": "Soften the edge by this many pixels. Runs last, so nothing hardens it again.",
+            "default": 0,
+            "min": 0,
+            "max": 256
+          }
+        ]
+      },
+      "hidden": {
+        "prompt": ["PROMPT"],
+        "extra_pnginfo": ["EXTRA_PNGINFO"]
+      }
+    },
+    "input_order": {
+      "required": ["mask", "fill_holes", "expand", "feather"],
+      "hidden": ["prompt", "extra_pnginfo"]
+    }
+  },
+  "Power Lora Loader (rgthree)": {
+    "display_name": "Power Lora Loader (rgthree)",
+    "python_module": "custom_nodes.rgthree-comfy",
+    "category": "rgthree",
+    "output_node": false,
+    "output": ["MODEL", "CLIP"],
+    "output_name": ["MODEL", "CLIP"],
+    "input": {
+      "required": {},
+      "optional": {
+        "model": ["MODEL"],
+        "clip": ["CLIP"]
+      },
+      "hidden": {}
+    },
+    "input_order": {
+      "required": [],
+      "optional": ["model", "clip"],
+      "hidden": []
+    }
+  },
+  "PreviewImage": {
+    "display_name": "Preview Image",
+    "python_module": "nodes",
+    "category": "image",
+    "output_node": true,
+    "output": ["IMAGE"],
+    "output_name": ["images"],
+    "input": {
+      "required": {
+        "images": ["IMAGE"]
+      },
+      "hidden": {
+        "prompt": "PROMPT",
+        "extra_pnginfo": "EXTRA_PNGINFO"
+      }
+    },
+    "input_order": {
+      "required": ["images"],
+      "hidden": ["prompt", "extra_pnginfo"]
+    }
+  },
+  "PrimitiveBoolean": {
+    "display_name": "Boolean",
+    "python_module": "comfy_extras.nodes_primitive",
+    "category": "utilities/primitive",
+    "output_node": false,
+    "output": ["BOOLEAN"],
+    "output_name": ["BOOLEAN"],
+    "input": {
+      "required": {
+        "value": ["BOOLEAN", {}]
+      }
+    },
+    "input_order": {
+      "required": ["value"]
+    }
+  },
+  "PrimitiveFloat": {
+    "display_name": "Float",
+    "python_module": "comfy_extras.nodes_primitive",
+    "category": "utilities/primitive",
+    "output_node": false,
+    "output": ["FLOAT"],
+    "output_name": ["FLOAT"],
+    "input": {
+      "required": {
+        "value": [
+          "FLOAT",
+          {
+            "min": -9223372036854775807,
+            "max": 9223372036854775807,
+            "step": 0.1
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["value"]
+    }
+  },
+  "PrimitiveString": {
+    "display_name": "Text",
+    "python_module": "comfy_extras.nodes_primitive",
+    "category": "utilities/primitive",
+    "output_node": false,
+    "output": ["STRING"],
+    "output_name": ["STRING"],
+    "input": {
+      "required": {
+        "value": [
+          "STRING",
+          {
+            "multiline": false
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["value"]
+    }
+  },
+  "PrimitiveStringMultiline": {
+    "display_name": "Text (Multiline)",
+    "python_module": "comfy_extras.nodes_primitive",
+    "category": "utilities/primitive",
+    "output_node": false,
+    "output": ["STRING"],
+    "output_name": ["STRING"],
+    "input": {
+      "required": {
+        "value": [
+          "STRING",
+          {
+            "multiline": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["value"]
+    }
+  },
+  "QwenImage21Cache": {
+    "display_name": "Qwen Image 2.1 Cache",
+    "python_module": "comfy_extras.nodes_qwen",
+    "category": "model/conditioning/qwen image",
+    "output_node": false,
+    "output": ["MODEL"],
+    "output_name": ["MODEL"],
+    "input": {
+      "required": {
+        "model": ["MODEL", {}],
+        "device": [
+          "COMBO",
+          {
+            "tooltip": "auto uses spare VRAM, then RAM. cpu (RAM) is prefetched behind compute and costs little speed. off recomputes the prefix every step, which is slower but is the one way to rule the cache out.",
+            "default": "auto",
+            "multiselect": false,
+            "options": ["auto", "gpu", "cpu", "off"]
+          }
+        ],
+        "dtype": [
+          "COMBO",
+          {
+            "tooltip": "Storage precision. default is lossless. int8 halves the cache at about bf16 accuracy, int4 quarters it but roughly doubles the per-step error.",
+            "default": "default",
+            "multiselect": false,
+            "options": ["default", "int8", "int4"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["model", "device", "dtype"]
+    }
+  },
+  "RTXVideoSuperResolution": {
+    "display_name": "RTX Video Super Resolution",
+    "python_module": "custom_nodes.ComfyUI_Nvidia_VFX_Nodes",
+    "category": "image/upscaling",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["upscaled_images"],
+    "input": {
+      "required": {
+        "images": ["IMAGE", {}],
+        "resize_type": [
+          "COMFY_DYNAMICCOMBO_V3",
+          {
+            "tooltip": "Choose to scale by a multiplier or to exact target dimensions. Denoise and deblur modes keep the input dimensions.",
+            "options": [
+              {
+                "key": "scale by multiplier",
+                "inputs": {
+                  "required": {
+                    "scale": [
+                      "FLOAT",
+                      {
+                        "tooltip": "Scale factor (e.g., 2.0 doubles the size).",
+                        "default": 2.0,
+                        "min": 1.0,
+                        "max": 4.0,
+                        "step": 0.01
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "target dimensions",
+                "inputs": {
+                  "required": {
+                    "width": [
+                      "INT",
+                      {
+                        "tooltip": "Target width in pixels.",
+                        "default": 1920,
+                        "min": 64,
+                        "max": 8192,
+                        "step": 8
+                      }
+                    ],
+                    "height": [
+                      "INT",
+                      {
+                        "tooltip": "Target height in pixels.",
+                        "default": 1080,
+                        "min": 64,
+                        "max": 8192,
+                        "step": 8
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "quality": [
+          "COMBO",
+          {
+            "tooltip": "Select the SDK model. DENOISE and DEBLUR process at the original resolution; HIGHBITRATE modes preserve clean sources.",
+            "default": "ULTRA",
+            "multiselect": false,
+            "options": [
+              "BICUBIC",
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "ULTRA",
+              "DENOISE_LOW",
+              "DENOISE_MEDIUM",
+              "DENOISE_HIGH",
+              "DENOISE_ULTRA",
+              "DEBLUR_LOW",
+              "DEBLUR_MEDIUM",
+              "DEBLUR_HIGH",
+              "DEBLUR_ULTRA",
+              "HIGHBITRATE_LOW",
+              "HIGHBITRATE_MEDIUM",
+              "HIGHBITRATE_HIGH",
+              "HIGHBITRATE_ULTRA",
+              "STREAMING_MEDIUM",
+              "STREAMING_ULTRA"
+            ]
+          }
+        ],
+        "strength": [
+          "FLOAT",
+          {
+            "tooltip": "Effect strength.",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.01
+          }
+        ],
+        "image_encoding": [
+          "COMBO",
+          {
+            "tooltip": "SDK pixel encoding. 10-bit preserves more precision but does not by itself convert SDR content to HDR.",
+            "default": "8-bit RGB",
+            "multiselect": false,
+            "options": ["8-bit RGB", "10-bit RGB (RGB10A2)"]
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["images", "resize_type", "quality", "strength", "image_encoding"]
+    }
+  },
+  "RandomNoise": {
+    "display_name": null,
+    "python_module": "comfy_extras.nodes_custom_sampler",
+    "category": "model/sampling/noise",
+    "output_node": false,
+    "output": ["NOISE"],
+    "output_name": ["NOISE"],
+    "input": {
+      "required": {
+        "noise_seed": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 18446744073709551615,
+            "control_after_generate": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["noise_seed"]
+    }
+  },
+  "ResolutionSelector": {
+    "display_name": "Resolution Selector",
+    "python_module": "comfy_extras.nodes_resolution",
+    "category": "utilities",
+    "output_node": false,
+    "output": ["INT", "INT"],
+    "output_name": ["width", "height"],
+    "input": {
+      "required": {
+        "aspect_ratio": [
+          "COMBO",
+          {
+            "tooltip": "The aspect ratio for the output dimensions.",
+            "default": "1:1 (Square)",
+            "multiselect": false,
+            "options": [
+              "1:1 (Square)",
+              "2:3 (Portrait Photo)",
+              "3:2 (Photo)",
+              "3:4 (Portrait Standard)",
+              "4:3 (Standard)",
+              "9:16 (Portrait Widescreen)",
+              "16:9 (Widescreen)",
+              "21:9 (Ultrawide)"
+            ]
+          }
+        ],
+        "megapixels": [
+          "FLOAT",
+          {
+            "tooltip": "Target total megapixels. 1.0 MP ≈ 1024x1024 for square.",
+            "default": 1.0,
+            "min": 0.1,
+            "max": 16.0,
+            "step": 0.1
+          }
+        ],
+        "multiple": [
+          "INT",
+          {
+            "tooltip": "Nearest multiple of the result to set the selected resolution to.",
+            "advanced": true,
+            "default": 8,
+            "min": 8,
+            "max": 128,
+            "step": 4
+          }
+        ]
+      },
+      "optional": {
+        "preview": [
+          "RESOLUTION_PREVIEW",
+          {
+            "tooltip": "Live preview of the calculated output resolution.",
+            "socketless": true,
+            "ratio_widget": "aspect_ratio",
+            "megapixels_widget": "megapixels",
+            "multiple_widget": "multiple"
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["aspect_ratio", "megapixels", "multiple"],
+      "optional": ["preview"]
+    }
+  },
+  "SAM3OptionalExclusion": {
+    "display_name": "SAM3OptionalExclusion",
+    "python_module": "custom_nodes.comfyui-minimax-swap-tools",
+    "category": "mask/exclusion",
+    "output_node": false,
+    "output": ["MASK"],
+    "output_name": ["MASK"],
+    "input": {
+      "required": {
+        "images": ["IMAGE"],
+        "model": ["MODEL"],
+        "clip": ["CLIP"],
+        "text": [
+          "STRING",
+          {
+            "multiline": true,
+            "default": ""
+          }
+        ],
+        "stride": [
+          "INT",
+          {
+            "default": 1,
+            "min": 1,
+            "max": 16
+          }
+        ],
+        "detection_every_frames": [
+          "INT",
+          {
+            "default": 6,
+            "min": 1,
+            "max": 120
+          }
+        ],
+        "flow_width": [
+          "INT",
+          {
+            "default": 512,
+            "min": 128,
+            "max": 1024,
+            "step": 32
+          }
+        ],
+        "motion_compensation": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "images",
+        "model",
+        "clip",
+        "text",
+        "stride",
+        "detection_every_frames",
+        "flow_width",
+        "motion_compensation"
+      ]
+    }
+  },
+  "SAM3TemporalMask": {
+    "display_name": "SAM3 Temporal Mask",
+    "python_module": "custom_nodes.comfyui-minimax-swap-tools",
+    "category": "image/segmentation",
+    "output_node": false,
+    "output": ["MASK"],
+    "output_name": ["MASK"],
+    "input": {
+      "required": {
+        "images": ["IMAGE"],
+        "model": ["MODEL"],
+        "conditioning": ["CONDITIONING"],
+        "stride": [
+          "INT",
+          {
+            "default": 4,
+            "min": 1,
+            "max": 16
+          }
+        ],
+        "detection_every_frames": [
+          "INT",
+          {
+            "default": 6,
+            "min": 1,
+            "max": 120
+          }
+        ],
+        "flow_width": [
+          "INT",
+          {
+            "default": 256,
+            "min": 128,
+            "max": 1024,
+            "step": 32
+          }
+        ],
+        "motion_compensation": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": [
+        "images",
+        "model",
+        "conditioning",
+        "stride",
+        "detection_every_frames",
+        "flow_width",
+        "motion_compensation"
+      ]
+    }
+  },
+  "SamplerCustomAdvanced": {
+    "display_name": null,
+    "python_module": "comfy_extras.nodes_custom_sampler",
+    "category": "model/sampling/custom",
+    "output_node": false,
+    "output": ["LATENT", "LATENT"],
+    "output_name": ["output", "denoised_output"],
+    "input": {
+      "required": {
+        "noise": ["NOISE", {}],
+        "guider": ["GUIDER", {}],
+        "sampler": ["SAMPLER", {}],
+        "sigmas": ["SIGMAS", {}],
+        "latent_image": ["LATENT", {}]
+      }
+    },
+    "input_order": {
+      "required": ["noise", "guider", "sampler", "sigmas", "latent_image"]
+    }
+  },
+  "SaveImage": {
+    "display_name": "Save Image",
+    "python_module": "nodes",
+    "category": "image",
+    "output_node": true,
+    "output": ["IMAGE"],
+    "output_name": ["images"],
+    "input": {
+      "required": {
+        "images": [
+          "IMAGE",
+          {
+            "tooltip": "The images to save."
+          }
+        ],
+        "filename_prefix": [
+          "STRING",
+          {
+            "default": "ComfyUI",
+            "tooltip": "The prefix for the file to save. This may include formatting information such as %date:yyyy-MM-dd% or %Empty Latent Image.width% to include values from nodes."
+          }
+        ]
+      },
+      "hidden": {
+        "prompt": "PROMPT",
+        "extra_pnginfo": "EXTRA_PNGINFO"
+      }
+    },
+    "input_order": {
+      "required": ["images", "filename_prefix"],
+      "hidden": ["prompt", "extra_pnginfo"]
+    }
+  },
+  "SaveVideo": {
+    "display_name": "Save Video",
+    "python_module": "comfy_extras.nodes_video",
+    "category": "video",
+    "output_node": true,
+    "output": ["VIDEO"],
+    "output_name": ["video"],
+    "input": {
+      "required": {
+        "video": [
+          "VIDEO",
+          {
+            "tooltip": "The video to save."
+          }
+        ],
+        "filename_prefix": [
+          "STRING",
+          {
+            "tooltip": "The prefix for the file to save. This may include formatting information such as %date:yyyy-MM-dd% or %Empty Latent Image.width% to include values from nodes.",
+            "default": "video/ComfyUI",
+            "multiline": false
+          }
+        ],
+        "format": [
+          "COMFY_DYNAMICCOMBO_V3",
+          {
+            "tooltip": "The output container. Auto uses MP4 for Auto/H.264 and WebM for AV1. MP4, MKV, and WebM select a specific container.",
+            "options": [
+              {
+                "key": "auto",
+                "inputs": {
+                  "required": {
+                    "codec": [
+                      "COMFY_DYNAMICCOMBO_V3",
+                      {
+                        "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+                        "options": [
+                          {
+                            "key": "auto",
+                            "inputs": {
+                              "required": {}
+                            }
+                          },
+                          {
+                            "key": "h264",
+                            "inputs": {
+                              "required": {},
+                              "optional": {
+                                "encoding": [
+                                  "COMFY_DYNAMICCOMBO_V3",
+                                  {
+                                    "display_name": "encoding mode",
+                                    "tooltip": "Automatic preserves compatible H.264 streams. Re-encode applies custom encoding options.",
+                                    "options": [
+                                      {
+                                        "key": "auto",
+                                        "inputs": {
+                                          "required": {}
+                                        }
+                                      },
+                                      {
+                                        "key": "re-encode",
+                                        "inputs": {
+                                          "required": {
+                                            "crf": [
+                                              "FLOAT",
+                                              {
+                                                "tooltip": "Lower values produce higher quality and larger files.",
+                                                "default": 18.0,
+                                                "min": 0.0,
+                                                "max": 51.0,
+                                                "step": 1.0
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "key": "av1",
+                            "inputs": {
+                              "required": {},
+                              "optional": {
+                                "encoding": [
+                                  "COMFY_DYNAMICCOMBO_V3",
+                                  {
+                                    "display_name": "encoding mode",
+                                    "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+                                    "options": [
+                                      {
+                                        "key": "auto",
+                                        "inputs": {
+                                          "required": {}
+                                        }
+                                      },
+                                      {
+                                        "key": "re-encode",
+                                        "inputs": {
+                                          "required": {
+                                            "crf": [
+                                              "FLOAT",
+                                              {
+                                                "tooltip": "Lower values produce higher quality and larger files.",
+                                                "default": 24.0,
+                                                "min": 0.0,
+                                                "max": 63.0,
+                                                "step": 1.0
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "mp4",
+                "inputs": {
+                  "required": {
+                    "codec": [
+                      "COMFY_DYNAMICCOMBO_V3",
+                      {
+                        "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+                        "options": [
+                          {
+                            "key": "auto",
+                            "inputs": {
+                              "required": {}
+                            }
+                          },
+                          {
+                            "key": "h264",
+                            "inputs": {
+                              "required": {},
+                              "optional": {
+                                "encoding": [
+                                  "COMFY_DYNAMICCOMBO_V3",
+                                  {
+                                    "display_name": "encoding mode",
+                                    "tooltip": "Automatic preserves compatible H.264 streams. Re-encode applies custom encoding options.",
+                                    "options": [
+                                      {
+                                        "key": "auto",
+                                        "inputs": {
+                                          "required": {}
+                                        }
+                                      },
+                                      {
+                                        "key": "re-encode",
+                                        "inputs": {
+                                          "required": {
+                                            "crf": [
+                                              "FLOAT",
+                                              {
+                                                "tooltip": "Lower values produce higher quality and larger files.",
+                                                "default": 18.0,
+                                                "min": 0.0,
+                                                "max": 51.0,
+                                                "step": 1.0
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "key": "av1",
+                            "inputs": {
+                              "required": {},
+                              "optional": {
+                                "encoding": [
+                                  "COMFY_DYNAMICCOMBO_V3",
+                                  {
+                                    "display_name": "encoding mode",
+                                    "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+                                    "options": [
+                                      {
+                                        "key": "auto",
+                                        "inputs": {
+                                          "required": {}
+                                        }
+                                      },
+                                      {
+                                        "key": "re-encode",
+                                        "inputs": {
+                                          "required": {
+                                            "crf": [
+                                              "FLOAT",
+                                              {
+                                                "tooltip": "Lower values produce higher quality and larger files.",
+                                                "default": 24.0,
+                                                "min": 0.0,
+                                                "max": 63.0,
+                                                "step": 1.0
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "mkv",
+                "inputs": {
+                  "required": {
+                    "codec": [
+                      "COMFY_DYNAMICCOMBO_V3",
+                      {
+                        "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+                        "options": [
+                          {
+                            "key": "auto",
+                            "inputs": {
+                              "required": {}
+                            }
+                          },
+                          {
+                            "key": "h264",
+                            "inputs": {
+                              "required": {},
+                              "optional": {
+                                "encoding": [
+                                  "COMFY_DYNAMICCOMBO_V3",
+                                  {
+                                    "display_name": "encoding mode",
+                                    "tooltip": "Automatic preserves compatible H.264 streams. Re-encode applies custom encoding options.",
+                                    "options": [
+                                      {
+                                        "key": "auto",
+                                        "inputs": {
+                                          "required": {}
+                                        }
+                                      },
+                                      {
+                                        "key": "re-encode",
+                                        "inputs": {
+                                          "required": {
+                                            "crf": [
+                                              "FLOAT",
+                                              {
+                                                "tooltip": "Lower values produce higher quality and larger files.",
+                                                "default": 18.0,
+                                                "min": 0.0,
+                                                "max": 51.0,
+                                                "step": 1.0
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "key": "av1",
+                            "inputs": {
+                              "required": {},
+                              "optional": {
+                                "encoding": [
+                                  "COMFY_DYNAMICCOMBO_V3",
+                                  {
+                                    "display_name": "encoding mode",
+                                    "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+                                    "options": [
+                                      {
+                                        "key": "auto",
+                                        "inputs": {
+                                          "required": {}
+                                        }
+                                      },
+                                      {
+                                        "key": "re-encode",
+                                        "inputs": {
+                                          "required": {
+                                            "crf": [
+                                              "FLOAT",
+                                              {
+                                                "tooltip": "Lower values produce higher quality and larger files.",
+                                                "default": 24.0,
+                                                "min": 0.0,
+                                                "max": 63.0,
+                                                "step": 1.0
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "webm",
+                "inputs": {
+                  "required": {
+                    "codec": [
+                      "COMFY_DYNAMICCOMBO_V3",
+                      {
+                        "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+                        "options": [
+                          {
+                            "key": "auto",
+                            "inputs": {
+                              "required": {}
+                            }
+                          },
+                          {
+                            "key": "av1",
+                            "inputs": {
+                              "required": {},
+                              "optional": {
+                                "encoding": [
+                                  "COMFY_DYNAMICCOMBO_V3",
+                                  {
+                                    "display_name": "encoding mode",
+                                    "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+                                    "options": [
+                                      {
+                                        "key": "auto",
+                                        "inputs": {
+                                          "required": {}
+                                        }
+                                      },
+                                      {
+                                        "key": "re-encode",
+                                        "inputs": {
+                                          "required": {
+                                            "crf": [
+                                              "FLOAT",
+                                              {
+                                                "tooltip": "Lower values produce higher quality and larger files.",
+                                                "default": 24.0,
+                                                "min": 0.0,
+                                                "max": 63.0,
+                                                "step": 1.0
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "optional": {
+        "codec": [
+          "COMFY_DYNAMICCOMBO_V3",
+          {
+            "tooltip": "The output video codec. Auto preserves a compatible source stream. H.264 and AV1 re-encoding support SDR, HDR (HLG), and HDR PQ.",
+            "hidden": true,
+            "options": [
+              {
+                "key": "auto",
+                "inputs": {
+                  "required": {}
+                }
+              },
+              {
+                "key": "h264",
+                "inputs": {
+                  "required": {},
+                  "optional": {
+                    "encoding": [
+                      "COMFY_DYNAMICCOMBO_V3",
+                      {
+                        "display_name": "encoding mode",
+                        "tooltip": "Automatic preserves compatible H.264 streams. Re-encode applies custom encoding options.",
+                        "options": [
+                          {
+                            "key": "auto",
+                            "inputs": {
+                              "required": {}
+                            }
+                          },
+                          {
+                            "key": "re-encode",
+                            "inputs": {
+                              "required": {
+                                "crf": [
+                                  "FLOAT",
+                                  {
+                                    "tooltip": "Lower values produce higher quality and larger files.",
+                                    "default": 18.0,
+                                    "min": 0.0,
+                                    "max": 51.0,
+                                    "step": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "key": "av1",
+                "inputs": {
+                  "required": {},
+                  "optional": {
+                    "encoding": [
+                      "COMFY_DYNAMICCOMBO_V3",
+                      {
+                        "display_name": "encoding mode",
+                        "tooltip": "Automatic preserves compatible AV1 streams. Re-encode applies custom encoding options.",
+                        "options": [
+                          {
+                            "key": "auto",
+                            "inputs": {
+                              "required": {}
+                            }
+                          },
+                          {
+                            "key": "re-encode",
+                            "inputs": {
+                              "required": {
+                                "crf": [
+                                  "FLOAT",
+                                  {
+                                    "tooltip": "Lower values produce higher quality and larger files.",
+                                    "default": 24.0,
+                                    "min": 0.0,
+                                    "max": 63.0,
+                                    "step": 1.0
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "hidden": {
+        "prompt": ["PROMPT"],
+        "extra_pnginfo": ["EXTRA_PNGINFO"]
+      }
+    },
+    "input_order": {
+      "required": ["video", "filename_prefix", "format"],
+      "optional": ["codec"],
+      "hidden": ["prompt", "extra_pnginfo"]
+    }
+  },
+  "Seed (rgthree)": {
+    "display_name": "Seed (rgthree)",
+    "python_module": "custom_nodes.rgthree-comfy",
+    "category": "rgthree",
+    "output_node": false,
+    "output": ["INT"],
+    "output_name": ["SEED"],
+    "input": {
+      "required": {
+        "seed": [
+          "INT",
+          {
+            "default": 0,
+            "min": -1125899906842624,
+            "max": 1125899906842624
+          }
+        ]
+      },
+      "hidden": {
+        "prompt": "PROMPT",
+        "extra_pnginfo": "EXTRA_PNGINFO",
+        "unique_id": "UNIQUE_ID"
+      }
+    },
+    "input_order": {
+      "required": ["seed"],
+      "hidden": ["prompt", "extra_pnginfo", "unique_id"]
+    }
+  },
+  "TextEncodeQwenImage21": {
+    "display_name": "Text Encode Qwen Image 2.1",
+    "python_module": "comfy_extras.nodes_qwen",
+    "category": "model/conditioning/qwen image",
+    "output_node": false,
+    "output": ["CONDITIONING", "CONDITIONING", "LATENT"],
+    "output_name": ["positive", "negative", "latent"],
+    "input": {
+      "required": {
+        "clip": ["CLIP", {}],
+        "prompt": [
+          "STRING",
+          {
+            "multiline": true,
+            "dynamicPrompts": true
+          }
+        ],
+        "negative_prompt": [
+          "STRING",
+          {
+            "multiline": true,
+            "dynamicPrompts": true
+          }
+        ],
+        "resolution": [
+          "INT",
+          {
+            "tooltip": "Reference images are resized to about resolution x resolution pixels, at multiples of 32, preserving aspect ratio. 0 keeps each reference at its own size, rounded to a multiple of 32. ",
+            "default": 1024,
+            "min": 0,
+            "max": 4096,
+            "step": 32
+          }
+        ],
+        "images": [
+          "COMFY_AUTOGROW_V3",
+          {
+            "tooltip": "Reference images, seen by the text encoder and spliced into the sequence as VAE latents.",
+            "template": {
+              "input": {
+                "required": {
+                  "image": ["IMAGE", {}]
+                }
+              },
+              "names": [
+                "image_1",
+                "image_2",
+                "image_3",
+                "image_4",
+                "image_5",
+                "image_6",
+                "image_7",
+                "image_8",
+                "image_9",
+                "image_10",
+                "image_11",
+                "image_12",
+                "image_13",
+                "image_14",
+                "image_15",
+                "image_16"
+              ],
+              "min": 0
+            }
+          }
+        ]
+      },
+      "optional": {
+        "vae": ["VAE", {}]
+      }
+    },
+    "input_order": {
+      "required": ["clip", "prompt", "negative_prompt", "resolution", "images"],
+      "optional": ["vae"]
+    }
+  },
+  "UNETLoader": {
+    "display_name": "Load Diffusion Model",
+    "python_module": "nodes",
+    "category": "model/loaders",
+    "output_node": false,
+    "output": ["MODEL"],
+    "output_name": ["MODEL"],
+    "input": {
+      "required": {
+        "unet_name": [["example_1.safetensors"]],
+        "weight_dtype": [
+          ["default", "fp8_e4m3fn", "fp8_e4m3fn_fast", "fp8_e5m2"],
+          {
+            "advanced": true
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["unet_name", "weight_dtype"]
+    }
+  },
+  "VAEDecode": {
+    "display_name": "VAE Decode",
+    "python_module": "nodes",
+    "category": "model/latent",
+    "output_node": false,
+    "output": ["IMAGE"],
+    "output_name": ["IMAGE"],
+    "input": {
+      "required": {
+        "samples": [
+          "LATENT",
+          {
+            "tooltip": "The latent to be decoded."
+          }
+        ],
+        "vae": [
+          "VAE",
+          {
+            "tooltip": "The VAE model used for decoding the latent."
+          }
+        ]
+      }
+    },
+    "input_order": {
+      "required": ["samples", "vae"]
+    }
+  },
+  "VAEDecodeAudio": {
+    "display_name": "VAE Decode Audio",
+    "python_module": "comfy_extras.nodes_audio",
+    "category": "model/latent",
+    "output_node": false,
+    "output": ["AUDIO"],
+    "output_name": ["AUDIO"],
+    "input": {
+      "required": {
+        "samples": ["LATENT", {}],
+        "vae": ["VAE", {}]
+      }
+    },
+    "input_order": {
+      "required": ["samples", "vae"]
+    }
+  },
+  "VAELoader": {
+    "display_name": "Load VAE",
+    "python_module": "nodes",
+    "category": "model/loaders",
+    "output_node": false,
+    "output": ["VAE"],
+    "output_name": ["VAE"],
+    "input": {
+      "required": {
+        "vae_name": [["example_1.safetensors"]]
+      }
+    },
+    "input_order": {
+      "required": ["vae_name"]
+    }
+  },
+  "VHS_LoadVideoTrimSeek": {
+    "display_name": "VHS_LoadVideoTrimSeek",
+    "python_module": "custom_nodes.comfyui-minimax-swap-tools",
+    "category": "Experiments",
+    "output_node": false,
+    "output": ["IMAGE", "INT", "AUDIO", "VHS_VIDEOINFO"],
+    "output_name": ["IMAGE", "frame_count", "audio", "video_info"],
+    "input": {
+      "required": {
+        "video": [["example_1.mp4"]],
+        "force_rate": [
+          "FLOAT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 60,
+            "step": 1,
+            "disable": 0
+          }
+        ],
+        "custom_width": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 8192,
+            "disable": 0
+          }
+        ],
+        "custom_height": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 8192,
+            "disable": 0
+          }
+        ],
+        "start_time": [
+          "FLOAT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 9007199254740991,
+            "step": 0.001,
+            "widgetType": "VHSTIMESTAMP"
+          }
+        ],
+        "duration": [
+          "FLOAT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 9007199254740991,
+            "step": 0.001,
+            "widgetType": "VHSTIMESTAMP"
+          }
+        ],
+        "select_every_nth": [
+          "INT",
+          {
+            "default": 1,
+            "min": 1,
+            "max": 9007199254740991,
+            "step": 1
+          }
+        ]
+      },
+      "optional": {
+        "meta_batch": ["VHS_BatchManager"],
+        "vae": ["VAE"],
+        "format": [
+          ["None", "AnimateDiff", "Mochi", "LTXV", "Hunyuan", "Cosmos", "Wan", "H3"],
+          {
+            "default": "AnimateDiff",
+            "formats": {
+              "None": {},
+              "AnimateDiff": {
+                "target_rate": 8,
+                "dim": [8, 0, 512, 512]
+              },
+              "Mochi": {
+                "target_rate": 24,
+                "dim": [16, 0, 848, 480],
+                "frames": [6, 1]
+              },
+              "LTXV": {
+                "target_rate": 24,
+                "dim": [32, 0, 768, 512],
+                "frames": [8, 1]
+              },
+              "Hunyuan": {
+                "target_rate": 24,
+                "dim": [16, 0, 848, 480],
+                "frames": [4, 1]
+              },
+              "Cosmos": {
+                "target_rate": 24,
+                "dim": [16, 0, 1280, 704],
+                "frames": [8, 1]
+              },
+              "Wan": {
+                "target_rate": 16,
+                "dim": [8, 0, 832, 480],
+                "frames": [4, 1]
+              },
+              "H3": {
+                "target_rate": 24,
+                "dim": [32, 0, 1344, 768],
+                "frames": [17, 5]
+              }
+            }
+          }
+        ]
+      },
+      "hidden": {
+        "force_size": "STRING",
+        "unique_id": "UNIQUE_ID"
+      }
+    },
+    "input_order": {
+      "required": [
+        "video",
+        "force_rate",
+        "custom_width",
+        "custom_height",
+        "start_time",
+        "duration",
+        "select_every_nth"
+      ],
+      "optional": ["meta_batch", "vae", "format"],
+      "hidden": ["force_size", "unique_id"]
+    }
+  },
+  "VHS_VideoCombine": {
+    "display_name": "Video Combine 🎥🅥🅗🅢",
+    "python_module": "custom_nodes.ComfyUI-VideoHelperSuite",
+    "category": "Video Helper Suite 🎥🅥🅗🅢",
+    "output_node": true,
+    "output": ["VHS_FILENAMES"],
+    "output_name": ["Filenames"],
+    "input": {
+      "required": {
+        "images": ["IMAGE"],
+        "frame_rate": [
+          "FLOAT",
+          {
+            "default": 8,
+            "min": 1,
+            "step": 1
+          }
+        ],
+        "loop_count": [
+          "INT",
+          {
+            "default": 0,
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ],
+        "filename_prefix": [
+          "STRING",
+          {
+            "default": "AnimateDiff"
+          }
+        ],
+        "format": [
+          [
+            "image/gif",
+            "image/webp",
+            "video/16bit-png",
+            "video/8bit-png",
+            "video/ProRes",
+            "video/av1-webm",
+            "video/ffmpeg-gif",
+            "video/ffv1-mkv",
+            "video/h264-mp4-fast",
+            "video/h264-mp4",
+            "video/h265-mp4",
+            "video/nvenc_av1-mp4",
+            "video/nvenc_h264-mp4",
+            "video/nvenc_hevc-mp4",
+            "video/webm"
+          ],
+          {
+            "formats": {
+              "video/ProRes": [
+                [
+                  "profile",
+                  ["lt", "standard", "hq", "4444", "4444xq"],
+                  {
+                    "default": "hq"
+                  }
+                ]
+              ],
+              "video/av1-webm": [
+                ["pix_fmt", ["yuv420p10le", "yuv420p"]],
+                [
+                  "crf",
+                  "INT",
+                  {
+                    "default": 23,
+                    "min": 0,
+                    "max": 100,
+                    "step": 1
+                  }
+                ],
+                ["input_color_depth", ["8bit", "16bit"]],
+                [
+                  "save_metadata",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ]
+              ],
+              "video/ffmpeg-gif": [
+                [
+                  "dither",
+                  [
+                    "bayer",
+                    "heckbert",
+                    "floyd_steinberg",
+                    "sierra2",
+                    "sierra2_4a",
+                    "sierra3",
+                    "burkes",
+                    "atkinson",
+                    "none"
+                  ],
+                  {
+                    "default": "sierra2_4a"
+                  },
+                  "[0:v] split [a][b]; [a] palettegen=reserve_transparent=on:transparency_color=ffffff [p]; [b][p] paletteuse=dither=$val"
+                ]
+              ],
+              "video/ffv1-mkv": [
+                [
+                  "level",
+                  ["0", "1", "3"],
+                  {
+                    "default": "3"
+                  }
+                ],
+                [
+                  "coder",
+                  ["0", "1", "2"],
+                  {
+                    "default": "1"
+                  }
+                ],
+                [
+                  "context",
+                  ["0", "1"],
+                  {
+                    "default": "1"
+                  }
+                ],
+                [
+                  "gop_size",
+                  "INT",
+                  {
+                    "default": 1,
+                    "min": 1,
+                    "max": 300,
+                    "step": 1
+                  }
+                ],
+                [
+                  "slices",
+                  ["4", "6", "9", "12", "16", "20", "24", "30"],
+                  {
+                    "default": "16"
+                  }
+                ],
+                [
+                  "slicecrc",
+                  ["0", "1"],
+                  {
+                    "default": "1"
+                  }
+                ],
+                [
+                  "pix_fmt",
+                  [
+                    "rgba64le",
+                    "bgra",
+                    "yuv420p",
+                    "yuv422p",
+                    "yuv444p",
+                    "yuva420p",
+                    "yuva422p",
+                    "yuva444p",
+                    "yuv420p10le",
+                    "yuv422p10le",
+                    "yuv444p10le",
+                    "yuv420p12le",
+                    "yuv422p12le",
+                    "yuv444p12le",
+                    "yuv420p14le",
+                    "yuv422p14le",
+                    "yuv444p14le",
+                    "yuv420p16le",
+                    "yuv422p16le",
+                    "yuv444p16le",
+                    "gray",
+                    "gray10le",
+                    "gray12le",
+                    "gray16le"
+                  ],
+                  {
+                    "default": "rgba64le"
+                  }
+                ],
+                [
+                  "save_metadata",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ],
+                [
+                  "trim_to_audio",
+                  "BOOLEAN",
+                  {
+                    "default": false
+                  }
+                ]
+              ],
+              "video/h264-mp4-fast": [
+                ["pix_fmt", ["yuv420p", "yuv420p10le"]],
+                [
+                  "crf",
+                  "INT",
+                  {
+                    "default": 19,
+                    "min": 0,
+                    "max": 100,
+                    "step": 1
+                  }
+                ],
+                [
+                  "save_metadata",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ],
+                [
+                  "trim_to_audio",
+                  "BOOLEAN",
+                  {
+                    "default": false
+                  }
+                ]
+              ],
+              "video/h264-mp4": [
+                ["pix_fmt", ["yuv420p", "yuv420p10le"]],
+                [
+                  "crf",
+                  "INT",
+                  {
+                    "default": 19,
+                    "min": 0,
+                    "max": 100,
+                    "step": 1
+                  }
+                ],
+                [
+                  "save_metadata",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ],
+                [
+                  "trim_to_audio",
+                  "BOOLEAN",
+                  {
+                    "default": false
+                  }
+                ]
+              ],
+              "video/h265-mp4": [
+                ["pix_fmt", ["yuv420p10le", "yuv420p"]],
+                [
+                  "crf",
+                  "INT",
+                  {
+                    "default": 22,
+                    "min": 0,
+                    "max": 100,
+                    "step": 1
+                  }
+                ],
+                [
+                  "save_metadata",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ]
+              ],
+              "video/nvenc_av1-mp4": [
+                ["pix_fmt", ["yuv420p", "p010le"]],
+                [
+                  "bitrate",
+                  "INT",
+                  {
+                    "default": 10,
+                    "min": 1,
+                    "max": 999,
+                    "step": 1
+                  }
+                ],
+                [
+                  "megabit",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ],
+                [
+                  "save_metadata",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ]
+              ],
+              "video/nvenc_h264-mp4": [
+                ["pix_fmt", ["yuv420p", "p010le"]],
+                [
+                  "bitrate",
+                  "INT",
+                  {
+                    "default": 10,
+                    "min": 1,
+                    "max": 999,
+                    "step": 1
+                  }
+                ],
+                [
+                  "megabit",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ],
+                [
+                  "save_metadata",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ]
+              ],
+              "video/nvenc_hevc-mp4": [
+                ["pix_fmt", ["yuv420p", "p010le"]],
+                [
+                  "bitrate",
+                  "INT",
+                  {
+                    "default": 10,
+                    "min": 1,
+                    "max": 999,
+                    "step": 1
+                  }
+                ],
+                [
+                  "megabit",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ],
+                [
+                  "save_metadata",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ]
+              ],
+              "video/webm": [
+                ["pix_fmt", ["yuv420p", "yuva420p"]],
+                [
+                  "crf",
+                  "INT",
+                  {
+                    "default": 20,
+                    "min": 0,
+                    "max": 100,
+                    "step": 1
+                  }
+                ],
+                [
+                  "save_metadata",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ],
+                [
+                  "trim_to_audio",
+                  "BOOLEAN",
+                  {
+                    "default": false
+                  }
+                ]
+              ],
+              "image/webp": [
+                [
+                  "lossless",
+                  "BOOLEAN",
+                  {
+                    "default": true
+                  }
+                ]
+              ]
+            }
+          }
+        ],
+        "pingpong": [
+          "BOOLEAN",
+          {
+            "default": false
+          }
+        ],
+        "save_output": [
+          "BOOLEAN",
+          {
+            "default": true
+          }
+        ]
+      },
+      "optional": {
+        "audio": ["AUDIO"],
+        "meta_batch": ["VHS_BatchManager"],
+        "vae": ["VAE"]
+      },
+      "hidden": {
+        "prompt": "PROMPT",
+        "extra_pnginfo": "EXTRA_PNGINFO",
+        "unique_id": "UNIQUE_ID"
+      }
+    },
+    "input_order": {
+      "required": ["images", "frame_rate", "loop_count", "filename_prefix", "format", "pingpong", "save_output"],
+      "optional": ["audio", "meta_batch", "vae"],
+      "hidden": ["prompt", "extra_pnginfo", "unique_id"]
+    }
+  },
+  "VHS_VideoInfo": {
+    "display_name": "Video Info 🎥🅥🅗🅢",
+    "python_module": "custom_nodes.ComfyUI-VideoHelperSuite",
+    "category": "Video Helper Suite 🎥🅥🅗🅢",
+    "output_node": false,
+    "output": ["FLOAT", "INT", "FLOAT", "INT", "INT", "FLOAT", "INT", "FLOAT", "INT", "INT"],
+    "output_name": [
+      "source_fps🟨",
+      "source_frame_count🟨",
+      "source_duration🟨",
+      "source_width🟨",
+      "source_height🟨",
+      "loaded_fps🟦",
+      "loaded_frame_count🟦",
+      "loaded_duration🟦",
+      "loaded_width🟦",
+      "loaded_height🟦"
+    ],
+    "input": {
+      "required": {
+        "video_info": ["VHS_VIDEOINFO"]
+      }
+    },
+    "input_order": {
+      "required": ["video_info"]
+    }
+  }
+}

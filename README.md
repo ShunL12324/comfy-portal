@@ -3,7 +3,7 @@
   <h1>Comfy Portal</h1>
   <p><b>ComfyUI on iPhone and iPad</b></p>
   <p>
-    <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="assets/badges/app-store.svg" alt="Download on the App Store" height="44"></a>
+    <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="repo-assets/badges/app-store.svg" alt="Download on the App Store" height="44"></a>
     <br><sub>Version 2.0 is coming soon. The App Store has 1.1.0 today.</sub>
   </p>
   <p>
@@ -78,11 +78,28 @@ Start with the [FAQ](https://shunl12324.github.io/comfy-portal/guide/faq). To re
 
 ## Development
 
-The source on this branch is version 1.1.0, built with Expo for iOS and Android. You need Node.js 22, pnpm 10, and Xcode or Android Studio.
+| Folder | What is in it |
+| :-- | :-- |
+| [`apps/ios`](apps/ios) | Comfy Portal 2.0 for iPhone and iPad, in Swift and SwiftUI |
+| [`apps/react-native`](apps/react-native) | The Expo app: version 1.1.0 with later changes, still the app for Android |
+| [`shared`](shared) | A small demo server, sample workflows and design tokens |
+| [`site`](site) and [`docs`](docs) | The website, the privacy policy and the terms |
+
+**iPhone and iPad.** You need Xcode 27. The simulator needs no developer account:
 
 ```bash
+bash scripts/ios-build.sh build   # builds the app
+bash scripts/ios-build.sh test    # runs the tests
+```
+
+To run the app, open `apps/ios/ComfyPortal.xcodeproj` in Xcode. For your own device, set your team, bundle ID and App Group. [More about the code](apps/ios/README.md)
+
+**Android.** You need Node.js 22, pnpm 10 and Android Studio:
+
+```bash
+cd apps/react-native
 pnpm install
-npx expo run:ios      # or run:android
+npx expo run:android
 ```
 
 ## License

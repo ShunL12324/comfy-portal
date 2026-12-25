@@ -1,0 +1,116 @@
+# Connections: require a host, connect to a local stub, remove only that new entry and reselect Studio.
+appId: com.sillyl12324.comfy-portal
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: server-title-menu
+    timeout: 60000
+- tapOn:
+    id: server-title-menu
+- extendedWaitUntil:
+    visible:
+      id: servers-add
+    timeout: 10000
+- assertVisible:
+    id: server-row-${SERVER_ID}
+- assertNotVisible:
+    text: Manage E2E stub.*
+- assertNotVisible:
+    text: Open E2E stub.*
+- tapOn:
+    id: servers-add
+- extendedWaitUntil:
+    visible:
+      id: add-server-host
+    timeout: 5000
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertVisible:
+    id: add-server-name
+- assertVisible:
+    id: add-server-token-add
+# Name and token are optional. An untouched form must ask for a host and stay open.
+- tapOn:
+    id: add-server-save
+- extendedWaitUntil:
+    visible:
+      text: Host is required
+    timeout: 5000
+- assertVisible:
+    id: add-server-host
+- assertVisible:
+    id: add-server-name
+# Type the name and the combined address directly. Wait for keyboard movement before the next tap.
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    id: add-server-name
+- waitForAnimationToEnd:
+    timeout: 5000
+- inputText: E2E stub
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn:
+    id: add-server-host
+- waitForAnimationToEnd:
+    timeout: 5000
+- inputText: localhost:${STUB_PORT}
+- waitForAnimationToEnd:
+    timeout: 5000
+# A single Connect must succeed, close the form and select the new connection.
+- tapOn:
+    id: add-server-save
+- extendedWaitUntil:
+    visible:
+      text: Switch connection, E2E stub
+    timeout: 15000
+- assertNotVisible:
+    id: add-server-name
+- assertNotVisible:
+    text: Host is required
+- tapOn:
+    id: server-title-menu
+- extendedWaitUntil:
+    visible:
+      text: Manage E2E stub
+    timeout: 10000
+- assertVisible:
+    text: Open E2E stub
+- tapOn:
+    text: Manage E2E stub
+- extendedWaitUntil:
+    visible:
+      text: .*localhost:${STUB_PORT}.*
+    timeout: 5000
+- tapOn:
+    text: Remove connection
+- extendedWaitUntil:
+    visible:
+      text: Remove E2E stub\?
+    timeout: 5000
+- tapOn:
+    id: confirm-dialog-confirm
+- extendedWaitUntil:
+    notVisible:
+      id: confirm-dialog-confirm
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: server-row-${SERVER_ID}
+    timeout: 10000
+- assertNotVisible:
+    text: Manage E2E stub
+- assertNotVisible:
+    text: Open E2E stub.*
+- tapOn:
+    id: server-row-${SERVER_ID}
+- extendedWaitUntil:
+    visible:
+      text: Switch connection, Studio 4090
+    timeout: 10000
+- extendedWaitUntil:
+    visible:
+      id: workflow-card-${CABIN_ID}
+    timeout: 20000

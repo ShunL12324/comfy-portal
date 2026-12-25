@@ -18,8 +18,11 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: apps/react-native
 
     steps:
       - name: Checkout repository
@@ -55,7 +58,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.STORE_PATH }}
-          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('apps/react-native/pnpm-lock.yaml') }}
           restore-keys: |
             pnpm-store-${{ runner.os }}-
 
@@ -64,6 +67,7 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
+          working-directory: apps/react-native
 
       - name: Install dependencies
         run: pnpm install
@@ -72,7 +76,7 @@ jobs:
       - name: Expo prebuild
         env:
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-        run: npx expo prebuild --clean --no-install
+        run: pnpm exec expo prebuild --platform ios --no-install
 
       # ── CocoaPods cache ───────────────────────────────────
       # Restore cached Pods based on the generated Podfile.lock.
@@ -81,8 +85,8 @@ jobs:
       - name: Cache CocoaPods
         uses: actions/cache@v4
         with:
-          path: ios/Pods
-          key: pods-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock') }}
+          path: apps/react-native/ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('apps/react-native/ios/Podfile.lock') }}
           restore-keys: |
             pods-${{ runner.os }}-
 
@@ -100,9 +104,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/Library/Developer/Xcode/DerivedData
-          key: deriveddata-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock') }}-${{ hashFiles('pnpm-lock.yaml') }}
+          key: deriveddata-${{ runner.os }}-${{ hashFiles('apps/react-native/ios/Podfile.lock') }}-${{ hashFiles('apps/react-native/pnpm-lock.yaml') }}
           restore-keys: |
-            deriveddata-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock') }}-
+            deriveddata-${{ runner.os }}-${{ hashFiles('apps/react-native/ios/Podfile.lock') }}-
             deriveddata-${{ runner.os }}-
 
       - name: Setup SSH for Match

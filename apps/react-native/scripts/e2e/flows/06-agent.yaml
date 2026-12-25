@@ -1,0 +1,64 @@
+# Agent: the conversation's title menu lists its actions; Delete asks first, and Cancel keeps the conversation.
+# Nothing is sent to an AI provider.
+appId: com.sillyl12324.comfy-portal
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: studio-settings
+    timeout: 60000
+- tapOn:
+    id: studio-settings
+- extendedWaitUntil:
+    visible:
+      id: settings-ai-assistant
+    timeout: 10000
+- tapOn:
+    id: settings-ai-assistant
+- extendedWaitUntil:
+    visible:
+      id: assistant-provider
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: assistant-open
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: assistant-open
+- extendedWaitUntil:
+    visible:
+      id: agent-title-menu
+    timeout: 10000
+# The seed selects conv-1. Check its last message both before and after cancelling.
+- extendedWaitUntil:
+    visible:
+      text: I could not find a saved Portrait workflow\. You can add one to a copy of this environment\.
+    timeout: 10000
+- tapOn:
+    id: agent-title-menu
+- assertVisible:
+    text: Compact context
+- assertVisible:
+    text: Reset sandbox
+- assertVisible:
+    text: Delete conversation
+- tapOn:
+    text: Delete conversation
+- extendedWaitUntil:
+    visible:
+      text: Delete this conversation\?
+    timeout: 5000
+- assertVisible:
+    id: confirm-dialog-confirm
+- tapOn:
+    id: sheet-cancel
+- extendedWaitUntil:
+    notVisible:
+      text: Delete this conversation\?
+    timeout: 5000
+- assertNotVisible:
+    id: confirm-dialog-confirm
+- assertVisible:
+    text: I could not find a saved Portrait workflow\. You can add one to a copy of this environment\.

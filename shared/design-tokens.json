@@ -1,0 +1,50 @@
+{
+  "version": "comfy-portal-opus-5.6",
+  "source": "apps/ios/Sources/DesignSystem/Theme. Colours are #RRGGBB or #RRGGBBAA.",
+  "palette": {
+    "light": {
+      "canvas": "#F3F3F4", "plate": "#FFFFFFB8", "plateEdge": "#0D0D0F0D", "raise": "#FFFFFF", "sheet": "#F6F6F7",
+      "ink": "#0D0D0F", "ink2": "#0D0D0F9E", "ink3": "#0D0D0F66", "ink4": "#0D0D0F24", "line": "#0D0D0F17",
+      "fill": "#0D0D0F0E", "fillStrong": "#0D0D0F1A", "signal": "#EA5414", "signalHigh": "#FF7F42",
+      "signalText": "#C4460F", "danger": "#CF3027"
+    },
+    "dark": {
+      "canvas": "#0A0A0B", "plate": "#22222699", "plateEdge": "#FFFFFF0E", "raise": "#29292C", "sheet": "#161618",
+      "ink": "#F5F5F6", "ink2": "#F5F5F69E", "ink3": "#F5F5F661", "ink4": "#F5F5F62B", "line": "#FFFFFF17",
+      "fill": "#FFFFFF13", "fillStrong": "#FFFFFF21", "signal": "#F2601F", "signalHigh": "#FF9258",
+      "signalText": "#FF9563", "danger": "#FF6F63"
+    }
+  },
+  "type": {
+    "hero": [26, 600], "number": [28, 500], "reading": [22, 500], "title": [28, 600], "title2": [22, 600],
+    "title3": [20, 600], "headline": [17, 600], "body": [17, 400], "callout": [16, 500],
+    "subheadline": [15, 400], "detail": [14, 400], "footnote": [13, 400], "caption": [12, 500],
+    "mono": [13, 400]
+  },
+  "spacing": {
+    "xxs": 4, "xs": 8, "sm": 12, "md": 16, "plate": 18, "lg": 20, "xl": 24, "xxl": 32
+  },
+  "radius": {
+    "micro": 5, "small": 8, "medium": 13, "page": 20, "large": 24, "xlarge": 30
+  },
+  "chrome": {
+    "control": 44, "margin": 16, "gap": 8, "dockTabs": 62, "dockCompact": 56, "dockBottom": 21,
+    "dockMaxWidth": 370, "minTouchTarget": 44
+  },
+  "springs": {
+    "pageStep": [0.36, 0.16], "pageIn": [0.3, 0.0], "pageOut": [0.13, 0.0], "flight": [0.5, 0.12], "paging": [0.46, 0.1],
+    "arrival": [0.62, 0.12], "resolve": [1.1, 0.0], "rise": [0.5, 0.1], "liquid": [0.5, 0.17],
+    "dropLead": [0.36, 0.16], "dropTrail": [0.56, 0.16], "heldLead": [0.12, 0.05], "heldTrail": [0.24, 0.05],
+    "lift": [0.16, 0.0], "land": [0.5, 0.1], "fill": [0.2, 0.0], "drain": [0.3, 0.0], "batch": [0.46, 0.14],
+    "bud": [0.46, 0.2], "levelReset": [0.8, 0.1], "levelRise": [0.7, 0.0], "levelFull": [0.6, 0.1],
+    "spark": [0.55, 0.35], "refuse": [0.5, 0.5], "drop": [0.62, 0.0], "pop": [0.4, 0.4], "capsule": [0.42, 0.14],
+    "control": [0.34, 0.14], "swap": [0.3, 0.1], "title": [0.32, 0.06], "tap": [0.3, 0.1],
+    "unfold": [0.42, 0.08], "draft": [0.34, 0.04], "fold": [0.42, 0.06], "spread": [0.44, 0.1],
+    "trayOpen": [0.38, 0.06],
+    "trayClose": [0.32, 0.0], "coast": [0.5, 0.0], "viewerOpen": [0.44, 0.1], "viewerClose": [0.4, 0.1],
+    "viewerPage": [0.42, 0.06], "viewerSettings": [0.46, 0.08], "viewerZoom": [0.42, 0.1],
+    "viewerControls": [0.3, 0.0], "viewerControlsOut": [0.12, 0.0],
+    "toastIn": [0.4, 0.2], "toastOut": [0.24, 0.0], "light": [0.9, 0.0],
+    "lightLevel": [0.5, 0.0], "dawn": [1.1, 0.0]
+  }
+}

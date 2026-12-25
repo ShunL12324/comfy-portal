@@ -1,0 +1,138 @@
+# Cabin: start in the editor, change and restore the checkpoint, pin and unpin Save in Nodes and generate two images.
+# An .ad script: the Maestro engine doesn't resolve the native controls inside the Run panel's node list.
+context platform=ios
+context timeout=180000
+open com.sillyl12324.comfy-portal --relaunch
+wait "id=\"server-title-menu\"" 60000
+press "id=\"server-title-menu\""
+wait "id=\"server-row-${SERVER_ID}\"" 10000
+# The tree exposes sheet rows before their slide-in has completed.
+wait 500
+press "id=\"server-row-${SERVER_ID}\""
+wait "id=\"workflow-card-${CABIN_ID}\"" 10000
+press "id=\"workflow-card-${CABIN_ID}\""
+# New workflows begin with the prompt and samplers. Pin the checkpoint from Nodes first.
+wait "id=\"run-pin-2\"" 5000
+wait "id=\"run-pin-5\"" 5000
+wait 420
+press "id=\"run-browse-nodes\""
+wait "id=\"run-node-pin-1\" role=\"button\" selected=false" 5000
+press "id=\"run-node-pin-1\""
+wait "id=\"run-node-pin-1\" role=\"button\" selected=true" 5000
+press "id=\"app-bar-back\""
+wait "id=\"run-create\"" 15000
+wait "id=\"generate-button\"" 5000
+wait "id=\"run-pin-1\"" 5000
+is visible "id=\"run-pin-2\""
+wait "id=\"run-pin-5\"" 5000
+press "id=\"run-pin-1\""
+wait "id=\"model-selector\"" 5000
+# Pick by full path. The compact field shows the chosen filename, including its extension.
+is visible "id=\"model-selector\" label=\"Checkpoint. dreamshaper_8.safetensors\""
+press "id=\"model-selector\""
+wait "id=\"selector-option-sdxl/sd_xl_base_1.0.safetensors\"" 5000
+press "id=\"selector-option-sdxl/sd_xl_base_1.0.safetensors\""
+wait "id=\"model-selector\" label=\"Checkpoint. sd_xl_base_1.0.safetensors\"" 5000
+press "id=\"model-selector\""
+wait "id=\"selector-option-sd15/dreamshaper_8.safetensors\"" 5000
+press "id=\"selector-option-sd15/dreamshaper_8.safetensors\""
+wait "id=\"model-selector\" label=\"Checkpoint. dreamshaper_8.safetensors\"" 5000
+press "id=\"run-apply\""
+wait "id=\"run-browse-nodes\"" 5000
+wait 420
+press "id=\"run-browse-nodes\""
+# XCTest groups Search nodes and its clear button as Other. Tap to focus, then type without clearing.
+# A lone # is nonempty but still shows all nodes. After #7, check the editor and the matching save pin.
+wait "id=\"run-node-1\"" 5000
+wait "label=\"Search nodes\"" 5000
+press "label=\"Search nodes\""
+type "#"
+wait "label=\"Search nodes, Clear search\"" 5000
+wait "id=\"run-node-1\"" 5000
+type "7"
+wait "id=\"run-node-7\" label=\"Save\"" 5000
+wait "id=\"run-node-7\" role=\"button\"" 5000
+wait "id=\"run-node-pin-7\" role=\"button\" label=\"Pin Save\" selected=false" 5000
+# The row opens the editor without pinning it. Apply returns to the same search.
+press "id=\"run-node-7\""
+wait "id=\"run-node-pin\" role=\"button\" label=\"Pin node\"" 5000
+press "id=\"run-apply\""
+wait "id=\"run-node-pin-7\" role=\"button\" label=\"Pin Save\" selected=false" 5000
+# Tapping the pin stays in Nodes. Back must now show Save alongside all three original pins.
+press "id=\"run-node-pin-7\""
+wait "id=\"run-node-pin-7\" role=\"button\" label=\"Unpin Save\" selected=true" 5000
+is visible "id=\"run-node-7\""
+press "label=\"Clear search\""
+wait "label=\"Search nodes\"" 5000
+# Read the seven pin states instead of requiring a count in the header.
+wait "id=\"run-node-pin-1\" role=\"button\" selected=true" 5000
+wait "id=\"run-node-pin-2\" role=\"button\" selected=true" 5000
+wait "id=\"run-node-pin-3\" role=\"button\" selected=false" 5000
+wait "id=\"run-node-pin-4\" role=\"button\" selected=false" 5000
+wait "id=\"run-node-pin-5\" role=\"button\" selected=true" 5000
+wait "id=\"run-node-pin-6\" role=\"button\" selected=false" 5000
+wait "id=\"run-node-pin-7\" role=\"button\" selected=true" 5000
+is visible "id=\"run-node-1\""
+is visible "id=\"run-node-7\""
+press "id=\"app-bar-back\""
+wait "id=\"run-create\"" 5000
+wait "id=\"run-pin-7\"" 5000
+# Four pins now extend past the lower edge of the cover. Scroll within the editor before reading all four.
+wait 550
+scroll bottom
+wait "id=\"run-pin-7\"" 5000
+is visible "id=\"run-pin-1\""
+is visible "id=\"run-pin-2\""
+wait "id=\"run-pin-5\"" 5000
+press "id=\"run-pin-7\""
+wait "id=\"run-node-pin\" role=\"button\" label=\"Unpin node\"" 5000
+press "id=\"run-apply\""
+wait "id=\"run-browse-nodes\"" 5000
+# Reopen Nodes and unpin the same output. It stays searchable and editable.
+wait 420
+press "id=\"run-browse-nodes\""
+wait "id=\"run-node-1\"" 5000
+wait "label=\"Search nodes\"" 5000
+press "label=\"Search nodes\""
+type "#"
+wait "label=\"Search nodes, Clear search\"" 5000
+wait "id=\"run-node-1\"" 5000
+type "7"
+wait "id=\"run-node-7\" label=\"Save\"" 5000
+wait "id=\"run-node-7\" role=\"button\"" 5000
+wait "id=\"run-node-pin-7\" role=\"button\" label=\"Unpin Save\" selected=true" 5000
+press "id=\"run-node-pin-7\""
+wait "id=\"run-node-pin-7\" role=\"button\" label=\"Pin Save\" selected=false" 5000
+press "id=\"run-node-7\""
+wait "id=\"run-node-pin\" role=\"button\" label=\"Pin node\"" 5000
+press "id=\"run-apply\""
+wait "id=\"run-node-pin-7\" role=\"button\" label=\"Pin Save\" selected=false" 5000
+press "label=\"Clear search\""
+wait "label=\"Search nodes\"" 5000
+# Read the seven pin states instead of requiring a count in the header.
+wait "id=\"run-node-pin-1\" role=\"button\" selected=true" 5000
+wait "id=\"run-node-pin-2\" role=\"button\" selected=true" 5000
+wait "id=\"run-node-pin-3\" role=\"button\" selected=false" 5000
+wait "id=\"run-node-pin-4\" role=\"button\" selected=false" 5000
+wait "id=\"run-node-pin-5\" role=\"button\" selected=true" 5000
+wait "id=\"run-node-pin-6\" role=\"button\" selected=false" 5000
+wait "id=\"run-node-pin-7\" role=\"button\" selected=false" 5000
+is visible "id=\"run-node-1\""
+is visible "id=\"run-node-7\""
+# Restore the original two pins without altering any connection to the checkpoint.
+press "id=\"run-node-pin-1\""
+wait "id=\"run-node-pin-1\" role=\"button\" selected=false" 5000
+is visible "id=\"run-node-1\""
+press "id=\"app-bar-back\""
+wait "id=\"run-create\"" 5000
+is visible "id=\"run-pin-2\""
+wait "id=\"run-pin-5\"" 5000
+wait "id=\"generate-button\"" 5000
+press "id=\"generate-button\""
+# A generic Save title uses each output filename. Check the two actual names and positions before tapping.
+wait "id=\"run-dot-1\"" 30000
+is visible "id=\"run-dot-0\" label=\"Show lighthouse_00042_ · #7 · 1 of 2\""
+is visible "id=\"run-dot-1\" label=\"Show lighthouse_00043_ · #7 · 2 of 2\""
+press "id=\"run-dot-0\""
+wait "id=\"run-result-0\"" 10000
+close

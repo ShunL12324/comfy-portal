@@ -1,0 +1,100 @@
+{
+  "CheckpointLoaderSimple": {
+    "input": {
+      "required": {
+        "ckpt_name": [["juggernautXL_v9.safetensors", "flux1-dev.safetensors", "dreamshaper_8.safetensors", "qwen_image_fp8.safetensors"]]
+      }
+    },
+    "output": ["MODEL", "CLIP", "VAE"],
+    "category": "loaders",
+    "display_name": "Load Checkpoint"
+  },
+  "CLIPTextEncode": {
+    "input": {
+      "required": {
+        "text": ["STRING", { "multiline": true, "default": "" }],
+        "clip": ["CLIP"]
+      }
+    },
+    "output": ["CONDITIONING"],
+    "category": "conditioning",
+    "display_name": "CLIP Text Encode"
+  },
+  "EmptyLatentImage": {
+    "input": {
+      "required": {
+        "width": ["INT", { "default": 1024, "min": 64, "max": 8192, "step": 8 }],
+        "height": ["INT", { "default": 1024, "min": 64, "max": 8192, "step": 8 }],
+        "batch_size": ["INT", { "default": 1, "min": 1, "max": 16, "step": 1 }]
+      }
+    },
+    "output": ["LATENT"],
+    "category": "latent",
+    "display_name": "Empty Latent Image"
+  },
+  "KSampler": {
+    "input": {
+      "required": {
+        "model": ["MODEL"],
+        "seed": ["INT", { "default": 0, "min": 0, "max": 18446744073709551615 }],
+        "steps": ["INT", { "default": 20, "min": 1, "max": 10000, "step": 1 }],
+        "cfg": ["FLOAT", { "default": 7.0, "min": 0.0, "max": 100.0, "step": 0.1 }],
+        "sampler_name": [["euler", "euler_ancestral", "dpmpp_2m", "dpmpp_2m_sde", "dpmpp_3m_sde", "ddim"]],
+        "scheduler": [["normal", "karras", "exponential", "sgm_uniform", "simple", "beta"]],
+        "positive": ["CONDITIONING"],
+        "negative": ["CONDITIONING"],
+        "latent_image": ["LATENT"],
+        "denoise": ["FLOAT", { "default": 1.0, "min": 0.0, "max": 1.0, "step": 0.01 }]
+      }
+    },
+    "output": ["LATENT"],
+    "category": "sampling",
+    "display_name": "KSampler"
+  },
+  "LoraLoader": {
+    "input": {
+      "required": {
+        "model": ["MODEL"],
+        "clip": ["CLIP"],
+        "lora_name": [["film_grain_v2.safetensors", "snow_atmosphere.safetensors", "studio_lighting.safetensors"]],
+        "strength_model": ["FLOAT", { "default": 1.0, "min": -10.0, "max": 10.0, "step": 0.01 }],
+        "strength_clip": ["FLOAT", { "default": 1.0, "min": -10.0, "max": 10.0, "step": 0.01 }]
+      }
+    },
+    "output": ["MODEL", "CLIP"],
+    "category": "loaders",
+    "display_name": "Load LoRA"
+  },
+  "LoadImage": {
+    "input": {
+      "required": {
+        "image": [["example_input.png", "reference_board.png"], { "image_upload": true }]
+      }
+    },
+    "output": ["IMAGE", "MASK"],
+    "category": "image",
+    "display_name": "Load Image"
+  },
+  "VAEDecode": {
+    "input": {
+      "required": {
+        "samples": ["LATENT"],
+        "vae": ["VAE"]
+      }
+    },
+    "output": ["IMAGE"],
+    "category": "latent",
+    "display_name": "VAE Decode"
+  },
+  "SaveImage": {
+    "input": {
+      "required": {
+        "images": ["IMAGE"],
+        "filename_prefix": ["STRING", { "default": "ComfyUI" }]
+      }
+    },
+    "output": [],
+    "category": "image",
+    "display_name": "Save Image"
+  }
+}

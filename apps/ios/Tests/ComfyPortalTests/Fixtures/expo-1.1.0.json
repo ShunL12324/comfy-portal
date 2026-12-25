@@ -1,0 +1,460 @@
+{
+ "servers-storage": {
+  "state": {
+   "servers": [
+    {
+     "id": "s-home",
+     "name": "Home",
+     "host": "192.168.1.20",
+     "port": 8188,
+     "useSSL": "Auto",
+     "status": "online",
+     "latency": 12,
+     "models": [],
+     "token": "token-home-1",
+     "CPEEnable": true
+    },
+    {
+     "id": "s-cloud",
+     "name": "Cloud",
+     "host": "comfy.example.com",
+     "port": 443,
+     "useSSL": "Always",
+     "status": "online",
+     "latency": 12,
+     "models": [],
+     "token": "token-cloud-2"
+    },
+    {
+     "id": "s-lab",
+     "name": "Lab",
+     "host": "lab.example.com",
+     "port": 8188,
+     "useSSL": "Never",
+     "status": "online",
+     "latency": 12,
+     "models": []
+    },
+    {
+     "id": "s-auto",
+     "name": "Tunnel",
+     "host": "tunnel.example.com",
+     "port": 8443,
+     "useSSL": "Auto",
+     "status": "online",
+     "latency": 12,
+     "models": []
+    }
+   ]
+  },
+  "version": 0
+ },
+ "workflows-storage": {
+  "state": {
+   "workflow": [
+    {
+     "id": "w-local",
+     "name": "Lighthouse",
+     "serverId": "s-home",
+     "data": {
+      "9": {
+       "inputs": {
+        "filename_prefix": "harbour",
+        "images": [
+         "8",
+         0
+        ]
+       },
+       "class_type": "SaveImage",
+       "_meta": {
+        "title": "Save Image"
+       }
+      },
+      "3": {
+       "inputs": {
+        "seed": 77,
+        "steps": 20,
+        "cfg": 7.5,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 1,
+        "model": [
+         "4",
+         0
+        ],
+        "positive": [
+         "6",
+         0
+        ],
+        "negative": [
+         "7",
+         0
+        ],
+        "latent_image": [
+         "5",
+         0
+        ]
+       },
+       "class_type": "KSampler",
+       "_meta": {
+        "title": "KSampler"
+       }
+      },
+      "4": {
+       "inputs": {
+        "ckpt_name": "harbour.safetensors"
+       },
+       "class_type": "CheckpointLoaderSimple",
+       "_meta": {
+        "title": "Load Checkpoint"
+       }
+      },
+      "5": {
+       "inputs": {
+        "width": 832,
+        "height": 1216,
+        "batch_size": 1
+       },
+       "class_type": "EmptyLatentImage",
+       "_meta": {
+        "title": "Latent"
+       }
+      },
+      "6": {
+       "inputs": {
+        "text": "a lighthouse at dusk",
+        "clip": [
+         "4",
+         1
+        ]
+       },
+       "class_type": "CLIPTextEncode",
+       "_meta": {
+        "title": "Positive"
+       }
+      },
+      "7": {
+       "inputs": {
+        "text": "blurry, \"low\" {quality}",
+        "clip": [
+         "4",
+         1
+        ]
+       },
+       "class_type": "CLIPTextEncode",
+       "_meta": {
+        "title": "Negative"
+       }
+      },
+      "8": {
+       "inputs": {
+        "samples": [
+         "3",
+         0
+        ],
+        "vae": [
+         "4",
+         2
+        ]
+       },
+       "class_type": "VAEDecode",
+       "_meta": {
+        "title": "Decode"
+       }
+      }
+     },
+     "addMethod": "file",
+     "thumbnail": "file:///var/mobile/Containers/Data/Application/0B9D7A52-OLD/Documents/workflows/w-local/thumbnail.png",
+     "createdAt": "2026-01-05T10:00:00.000Z",
+     "lastUsed": "2026-02-01T09:30:00.500Z"
+    },
+    {
+     "id": "w-sync",
+     "name": "Synced",
+     "serverId": "s-home",
+     "data": {
+      "9": {
+       "inputs": {
+        "filename_prefix": "harbour",
+        "images": [
+         "8",
+         0
+        ]
+       },
+       "class_type": "SaveImage",
+       "_meta": {
+        "title": "Save Image"
+       }
+      },
+      "3": {
+       "inputs": {
+        "seed": 5,
+        "steps": 20,
+        "cfg": 7.5,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 1,
+        "model": [
+         "4",
+         0
+        ],
+        "positive": [
+         "6",
+         0
+        ],
+        "negative": [
+         "7",
+         0
+        ],
+        "latent_image": [
+         "5",
+         0
+        ]
+       },
+       "class_type": "KSampler",
+       "_meta": {
+        "title": "KSampler"
+       }
+      },
+      "4": {
+       "inputs": {
+        "ckpt_name": "harbour.safetensors"
+       },
+       "class_type": "CheckpointLoaderSimple",
+       "_meta": {
+        "title": "Load Checkpoint"
+       }
+      },
+      "5": {
+       "inputs": {
+        "width": 832,
+        "height": 1216,
+        "batch_size": 1
+       },
+       "class_type": "EmptyLatentImage",
+       "_meta": {
+        "title": "Latent"
+       }
+      },
+      "6": {
+       "inputs": {
+        "text": "a lighthouse at dusk",
+        "clip": [
+         "4",
+         1
+        ]
+       },
+       "class_type": "CLIPTextEncode",
+       "_meta": {
+        "title": "Positive"
+       }
+      },
+      "7": {
+       "inputs": {
+        "text": "blurry, \"low\" {quality}",
+        "clip": [
+         "4",
+         1
+        ]
+       },
+       "class_type": "CLIPTextEncode",
+       "_meta": {
+        "title": "Negative"
+       }
+      },
+      "8": {
+       "inputs": {
+        "samples": [
+         "3",
+         0
+        ],
+        "vae": [
+         "4",
+         2
+        ]
+       },
+       "class_type": "VAEDecode",
+       "_meta": {
+        "title": "Decode"
+       }
+      }
+     },
+     "addMethod": "server-sync",
+     "createdAt": "2026-01-06T10:00:00.000Z",
+     "metadata": {
+      "originalFilename": "sub/Synced.json",
+      "lastSyncedAt": "2026-01-20T10:00:00.000Z",
+      "serverFileSize": 4321,
+      "serverFileModified": 1767700000.25,
+      "raw_content": "{\"nodes\":[]}"
+     }
+    },
+    {
+     "id": "w-gone",
+     "name": "Old one",
+     "serverId": "s-deleted",
+     "data": {
+      "9": {
+       "inputs": {
+        "filename_prefix": "harbour",
+        "images": [
+         "8",
+         0
+        ]
+       },
+       "class_type": "SaveImage",
+       "_meta": {
+        "title": "Save Image"
+       }
+      },
+      "3": {
+       "inputs": {
+        "seed": 6,
+        "steps": 20,
+        "cfg": 7.5,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 1,
+        "model": [
+         "4",
+         0
+        ],
+        "positive": [
+         "6",
+         0
+        ],
+        "negative": [
+         "7",
+         0
+        ],
+        "latent_image": [
+         "5",
+         0
+        ]
+       },
+       "class_type": "KSampler",
+       "_meta": {
+        "title": "KSampler"
+       }
+      },
+      "4": {
+       "inputs": {
+        "ckpt_name": "harbour.safetensors"
+       },
+       "class_type": "CheckpointLoaderSimple",
+       "_meta": {
+        "title": "Load Checkpoint"
+       }
+      },
+      "5": {
+       "inputs": {
+        "width": 832,
+        "height": 1216,
+        "batch_size": 1
+       },
+       "class_type": "EmptyLatentImage",
+       "_meta": {
+        "title": "Latent"
+       }
+      },
+      "6": {
+       "inputs": {
+        "text": "a lighthouse at dusk",
+        "clip": [
+         "4",
+         1
+        ]
+       },
+       "class_type": "CLIPTextEncode",
+       "_meta": {
+        "title": "Positive"
+       }
+      },
+      "7": {
+       "inputs": {
+        "text": "blurry, \"low\" {quality}",
+        "clip": [
+         "4",
+         1
+        ]
+       },
+       "class_type": "CLIPTextEncode",
+       "_meta": {
+        "title": "Negative"
+       }
+      },
+      "8": {
+       "inputs": {
+        "samples": [
+         "3",
+         0
+        ],
+        "vae": [
+         "4",
+         2
+        ]
+       },
+       "class_type": "VAEDecode",
+       "_meta": {
+        "title": "Decode"
+       }
+      }
+     },
+     "addMethod": "clipboard",
+     "createdAt": "2026-01-07T10:00:00.000Z"
+    },
+    {
+     "id": "w-broken",
+     "name": "Broken",
+     "serverId": "s-home",
+     "data": null,
+     "addMethod": "url",
+     "createdAt": "2026-01-08T10:00:00.000Z"
+    }
+   ]
+  },
+  "version": 0
+ },
+ "ai-assistant-storage": {
+  "state": {
+   "provider": {
+    "id": "p1",
+    "type": "deepseek",
+    "name": "DeepSeek",
+    "endpointUrl": "",
+    "apiKey": "ai-key-3",
+    "modelName": "deepseek-chat",
+    "temperature": 0.7
+   },
+   "customPrompt": "Answer briefly."
+  },
+  "version": 1
+ },
+ "quick-action-storage": {
+  "state": {
+   "actions": [
+    {
+     "id": "q1",
+     "name": "Relight",
+     "serverId": "s-home",
+     "workflowId": "w-local",
+     "targetNodeId": "6",
+     "createdAt": 1769000000000
+    }
+   ]
+  },
+  "version": 0
+ },
+ "theme-storage": {
+  "state": {
+   "preference": "dark"
+  },
+  "version": 0
+ },
+ "install-id-storage": {
+  "state": {
+   "installId": "x"
+  },
+  "version": 0
+ }
+}

@@ -1,0 +1,41 @@
+diff --git a/build/useNavigation.js b/build/useNavigation.js
+index 264586fb74f86a4a9e7dd6a03512ea09622ecf15..564a8f7500fc6ea75d640393fc18db342ab00eda 100644
+--- a/build/useNavigation.js
++++ b/build/useNavigation.js
+@@ -62,7 +62,6 @@ const native_1 = require("./react-navigation/native");
+ function useNavigation(parent) {
+     const rnNavigation = (0, native_1.useNavigation)();
+     let navigation = rnNavigation;
+-    let state = (0, native_1.useStateForPath)();
+     if (parent === undefined) {
+         // If no parent is provided, return the current navigation object
+         return navigation;
+@@ -80,6 +79,9 @@ function useNavigation(parent) {
+         return navigation.getParent(`/expo-router/build/views/Navigator`) ?? navigation.getParent(``);
+     }
+     else if (parent?.startsWith('../')) {
++        // Read only here (`use` may be conditional): the path state changes on every navigation, and reading it
++        // unconditionally re-rendered every caller, and every `useFocusEffect`, on each one.
++        let state = (0, native_1.useStateForPath)();
+         const names = [];
+         while (state) {
+             const route = state.routes[0];
+diff --git a/build/useScreens.js b/build/useScreens.js
+index e188124cb98e8235b81e9d2e546d5f48aa7810e8..cd658443ca5ff3d35ea9144f5e4e5b551c777c0a 100644
+--- a/build/useScreens.js
++++ b/build/useScreens.js
+@@ -220,10 +220,12 @@ function getQualifiedRouteComponent(value) {
+         ScreenComponent = result.default;
+         LayoutSuspenseFallback = value.type === 'layout' ? result.SuspenseFallback : undefined;
+     }
+-    const WrappedScreenComponent = (props) => {
++    // Memoised: BaseRoute re-renders on every navigation (it reads the path state), and its props here are only
++    // `segment`, so a screen that did not change itself is not rendered again.
++    const WrappedScreenComponent = react_2.default.memo((props) => {
+         (0, utils_1.useColorSchemeChangesIfNeeded)();
+         return (0, jsx_runtime_1.jsx)(ScreenComponent, { ...props });
+-    };
++    });
+     function BaseRoute({ 
+     // Remove these React Navigation props to
+     // enforce usage of expo-router hooks (where the query params are correct).

@@ -1,0 +1,155 @@
+{
+ "servers-storage": {
+  "state": {
+   "servers": [
+    {
+     "id": "s-home",
+     "name": "Home",
+     "host": "192.168.1.20",
+     "port": 8188,
+     "useSSL": "Auto",
+     "status": "online",
+     "latency": 12,
+     "models": []
+    }
+   ]
+  },
+  "version": 0
+ },
+ "workflows-storage": {
+  "state": {
+   "workflow": [
+    {
+     "id": "w-local",
+     "name": "Lighthouse",
+     "serverId": "s-home",
+     "data": {
+      "9": {
+       "inputs": {
+        "filename_prefix": "harbour",
+        "images": [
+         "8",
+         0
+        ]
+       },
+       "class_type": "SaveImage",
+       "_meta": {
+        "title": "Save Image"
+       }
+      },
+      "3": {
+       "inputs": {
+        "seed": 77,
+        "steps": 20,
+        "cfg": 7.5,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 1,
+        "model": [
+         "4",
+         0
+        ],
+        "positive": [
+         "6",
+         0
+        ],
+        "negative": [
+         "7",
+         0
+        ],
+        "latent_image": [
+         "5",
+         0
+        ]
+       },
+       "class_type": "KSampler",
+       "_meta": {
+        "title": "KSampler"
+       }
+      },
+      "4": {
+       "inputs": {
+        "ckpt_name": "harbour.safetensors"
+       },
+       "class_type": "CheckpointLoaderSimple",
+       "_meta": {
+        "title": "Load Checkpoint"
+       }
+      },
+      "5": {
+       "inputs": {
+        "width": 832,
+        "height": 1216,
+        "batch_size": 1
+       },
+       "class_type": "EmptyLatentImage",
+       "_meta": {
+        "title": "Latent"
+       }
+      },
+      "6": {
+       "inputs": {
+        "text": "a lighthouse at dusk",
+        "clip": [
+         "4",
+         1
+        ]
+       },
+       "class_type": "CLIPTextEncode",
+       "_meta": {
+        "title": "Positive"
+       }
+      },
+      "7": {
+       "inputs": {
+        "text": "blurry, \"low\" {quality}",
+        "clip": [
+         "4",
+         1
+        ]
+       },
+       "class_type": "CLIPTextEncode",
+       "_meta": {
+        "title": "Negative"
+       }
+      },
+      "8": {
+       "inputs": {
+        "samples": [
+         "3",
+         0
+        ],
+        "vae": [
+         "4",
+         2
+        ]
+       },
+       "class_type": "VAEDecode",
+       "_meta": {
+        "title": "Decode"
+       }
+      }
+     },
+     "addMethod": "preset",
+     "createdAt": "2025-06-05T10:00:00.000Z"
+    }
+   ]
+  },
+  "version": 0
+ },
+ "ai-assistant-storage": {
+  "state": {
+   "provider": {
+    "id": "p0",
+    "name": "Mine",
+    "endpointUrl": "https://llm.example.com/v1",
+    "apiKey": "ai-key-0",
+    "modelName": "qwen",
+    "temperature": 0.2
+   },
+   "templates": [],
+   "selectedTemplateId": null
+  },
+  "version": 0
+ }
+}

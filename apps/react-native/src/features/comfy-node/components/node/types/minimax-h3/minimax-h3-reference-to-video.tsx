@@ -1,0 +1,36 @@
+import SchemaNode, { NodeEditorProps, SchemaFieldDef } from '../../common/schema-node';
+
+/**
+ * The reference media (`ref_images.*`, `ref_videos.*`, ...) are wired
+ * sockets; everything a user tunes per run is here. Width, height and length
+ * are usually fed by other nodes, in which case they say so.
+ */
+const FIELDS: SchemaFieldDef[] = [
+  {
+    inputKey: 'prompt',
+    title: 'Prompt',
+    placeholder: 'Describe the video…',
+    fallback: { kind: 'string', multiline: true },
+  },
+  {
+    inputKey: 'width',
+    title: 'Width (px)',
+    fallback: { kind: 'int', min: 32, max: 16384, step: 32 },
+    pairedWith: { inputKey: 'height', title: 'Height (px)', rowTitle: 'Width × Height (px)', swappable: true },
+  },
+  {
+    inputKey: 'length',
+    title: 'Length (frames)',
+    fallback: { kind: 'int', min: 5, max: 3600, step: 17 },
+  },
+  {
+    inputKey: 'ref_image_size',
+    title: 'Reference image size',
+    fallback: { kind: 'combo', options: ['match', 'max'] },
+    labels: { match: 'Match generation size', max: 'Max (2048 short edge, slower)' },
+  },
+];
+
+export default function MiniMaxH3ReferenceToVideo(props: NodeEditorProps) {
+  return <SchemaNode {...props} fields={FIELDS} />;
+}

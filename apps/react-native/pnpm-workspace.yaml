@@ -1,0 +1,10 @@
+onlyBuiltDependencies:
+  - '@sentry/cli'
+  - esbuild
+  - unrs-resolver
+
+patchedDependencies:
+  expo-router@57.0.24: patches/expo-router@57.0.24.patch
+  metro-runtime@0.84.5: patches/metro-runtime@0.84.5.patch
+  metro@0.84.5: patches/metro@0.84.5.patch
+  react-native: patches/react-native.patch

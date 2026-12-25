@@ -1,0 +1,13 @@
+{
+  "1": {"class_type": "LoadImage", "inputs": {"image": "dunes.jpg"}, "_meta": {"title": "First Frame"}},
+  "2": {"class_type": "UNETLoader", "inputs": {"unet_name": "wan2.2_i2v_14B_fp8_scaled.safetensors", "weight_dtype": "default"}, "_meta": {"title": "Load Diffusion Model"}},
+  "3": {"class_type": "CLIPLoader", "inputs": {"clip_name": "umt5_xxl_fp8_scaled.safetensors", "type": "wan", "device": "default"}, "_meta": {"title": "Load Text Encoder"}},
+  "4": {"class_type": "VAELoader", "inputs": {"vae_name": "wan_2.1_vae.safetensors"}, "_meta": {"title": "Load VAE"}},
+  "5": {"class_type": "CLIPTextEncode", "inputs": {"text": "Slow push in over the dune, drifting sand, the moon stays still", "clip": ["3", 0]}, "_meta": {"title": "Prompt"}},
+  "6": {"class_type": "CLIPTextEncode", "inputs": {"text": "jitter, flicker, text", "clip": ["3", 0]}, "_meta": {"title": "Negative Prompt"}},
+  "7": {"class_type": "WanImageToVideo", "inputs": {"width": 1280, "height": 720, "length": 81, "batch_size": 1, "positive": ["5", 0], "negative": ["6", 0], "vae": ["4", 0], "start_image": ["1", 0]}, "_meta": {"title": "Video Size"}},
+  "8": {"class_type": "KSampler", "inputs": {"seed": 88120375, "steps": 8, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0, "model": ["2", 0], "positive": ["7", 0], "negative": ["7", 1], "latent_image": ["7", 2]}, "_meta": {"title": "KSampler"}},
+  "9": {"class_type": "VAEDecode", "inputs": {"samples": ["8", 0], "vae": ["4", 0]}, "_meta": {"title": "VAE Decode"}},
+  "10": {"class_type": "CreateVideo", "inputs": {"fps": 30.0, "images": ["9", 0]}, "_meta": {"title": "Create Video"}},
+  "11": {"class_type": "SaveVideo", "inputs": {"filename_prefix": "video/Dunes", "format": "auto", "codec": "auto", "video": ["10", 0]}, "_meta": {"title": "Save Video"}}
+}

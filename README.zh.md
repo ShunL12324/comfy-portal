@@ -3,7 +3,7 @@
   <h1>Comfy Portal</h1>
   <p><b>ComfyUI，尽在 iPhone 与 iPad</b></p>
   <p>
-    <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="assets/badges/app-store.svg" alt="在 App Store 下载" height="44"></a>
+    <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="repo-assets/badges/app-store.svg" alt="在 App Store 下载" height="44"></a>
     <br><sub>2.0 即将推出，App Store 目前提供 1.1.0。</sub>
   </p>
   <p>
@@ -78,11 +78,28 @@ Comfy Portal 2.0，为 iPhone 与 iPad 全新原生打造。全新设计，浅�
 
 ## 开发
 
-此分支的源代码为 1.1.0 版，使用 Expo 构建，适用于 iOS 与 Android。需要 Node.js 22、pnpm 10，以及 Xcode 或 Android Studio。
+| 文件夹 | 内容 |
+| :-- | :-- |
+| [`apps/ios`](apps/ios) | iPhone 与 iPad 上的 Comfy Portal 2.0，使用 Swift 与 SwiftUI |
+| [`apps/react-native`](apps/react-native) | Expo 版：1.1.0 及其后续改动，Android 仍使用此版本 |
+| [`shared`](shared) | 小型演示服务器、示例工作流与设计变量 |
+| [`site`](site) 与 [`docs`](docs) | 官网、隐私政策与服务条款 |
+
+**iPhone 与 iPad**：需要 Xcode 27。在模拟器中运行，无需开发者账户：
 
 ```bash
+bash scripts/ios-build.sh build   # 构建 App
+bash scripts/ios-build.sh test    # 运行测试
+```
+
+如需运行 App，请用 Xcode 打开 `apps/ios/ComfyPortal.xcodeproj`。如需装到自己的设备，请改用你自己的团队、Bundle ID 与 App Group。[代码说明（英文）](apps/ios/README.md)
+
+**Android**：需要 Node.js 22、pnpm 10 与 Android Studio：
+
+```bash
+cd apps/react-native
 pnpm install
-npx expo run:ios      # 或 run:android
+npx expo run:android
 ```
 
 ## 许可

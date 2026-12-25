@@ -1,0 +1,688 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Base Checkpoint"
+    },
+    "inputs": {
+      "ckpt_name": "juggernautXL_v9.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "LoraLoader",
+    "_meta": {
+      "title": "Film Grain LoRA"
+    },
+    "inputs": {
+      "lora_name": "film_grain_v2.safetensors",
+      "strength_model": 0.65,
+      "strength_clip": 0.65,
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Positive Prompt"
+    },
+    "inputs": {
+      "text": "A vermilion sail crossing a calm harbour at dawn, misty limestone hills, warm reflection",
+      "clip": [
+        "2",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative Prompt"
+    },
+    "inputs": {
+      "text": "blurry, watermark, oversaturated, text",
+      "clip": [
+        "2",
+        1
+      ]
+    }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Base Canvas"
+    },
+    "inputs": {
+      "width": 1024,
+      "height": 1280,
+      "batch_size": 2
+    }
+  },
+  "6": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "First Pass Sampler"
+    },
+    "inputs": {
+      "seed": 42,
+      "steps": 22,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "2",
+        0
+      ],
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "5",
+        0
+      ]
+    }
+  },
+  "10:1": {
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Refine Positive Prompt"
+    },
+    "inputs": {
+      "text": "crisp water ripples, subtle film grain, delicate morning mist",
+      "clip": [
+        "2",
+        1
+      ]
+    }
+  },
+  "10:2": {
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "Second Pass Sampler"
+    },
+    "inputs": {
+      "seed": 42,
+      "steps": 14,
+      "cfg": 5.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.42,
+      "model": [
+        "2",
+        0
+      ],
+      "positive": [
+        "10:1",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ]
+    }
+  },
+  "10:3": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "Subgraph VAE Decode"
+    },
+    "inputs": {
+      "samples": [
+        "10:2",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "50": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Harbour"
+    },
+    "inputs": {
+      "filename_prefix": "ComfyPortal_Harbour",
+      "images": [
+        "49b",
+        0
+      ]
+    }
+  },
+  "20:1": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 1"
+    },
+    "inputs": {
+      "amount": 0.2,
+      "image": [
+        "10:3",
+        0
+      ]
+    }
+  },
+  "20:2": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 2"
+    },
+    "inputs": {
+      "amount": 0.25,
+      "image": [
+        "20:1",
+        0
+      ]
+    }
+  },
+  "20:3": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 3"
+    },
+    "inputs": {
+      "amount": 0.3,
+      "image": [
+        "20:2",
+        0
+      ]
+    }
+  },
+  "20:4": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 4"
+    },
+    "inputs": {
+      "amount": 0.35,
+      "image": [
+        "20:3",
+        0
+      ]
+    }
+  },
+  "20:5": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 5"
+    },
+    "inputs": {
+      "amount": 0.15,
+      "image": [
+        "20:4",
+        0
+      ]
+    }
+  },
+  "20:6": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 6"
+    },
+    "inputs": {
+      "amount": 0.2,
+      "image": [
+        "20:5",
+        0
+      ]
+    }
+  },
+  "20:7": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 7"
+    },
+    "inputs": {
+      "amount": 0.25,
+      "image": [
+        "20:6",
+        0
+      ]
+    }
+  },
+  "20:8": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 8"
+    },
+    "inputs": {
+      "amount": 0.3,
+      "image": [
+        "20:7",
+        0
+      ]
+    }
+  },
+  "20:9": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 9"
+    },
+    "inputs": {
+      "amount": 0.35,
+      "image": [
+        "20:8",
+        0
+      ]
+    }
+  },
+  "20:10": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 10"
+    },
+    "inputs": {
+      "amount": 0.15,
+      "image": [
+        "20:9",
+        0
+      ]
+    }
+  },
+  "20:11": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 11"
+    },
+    "inputs": {
+      "amount": 0.2,
+      "image": [
+        "20:10",
+        0
+      ]
+    }
+  },
+  "20:12": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 12"
+    },
+    "inputs": {
+      "amount": 0.25,
+      "image": [
+        "20:11",
+        0
+      ]
+    }
+  },
+  "20:13": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 13"
+    },
+    "inputs": {
+      "amount": 0.3,
+      "image": [
+        "20:12",
+        0
+      ]
+    }
+  },
+  "20:14": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 14"
+    },
+    "inputs": {
+      "amount": 0.35,
+      "image": [
+        "20:13",
+        0
+      ]
+    }
+  },
+  "20:15": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 15"
+    },
+    "inputs": {
+      "amount": 0.15,
+      "image": [
+        "20:14",
+        0
+      ]
+    }
+  },
+  "26": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 16"
+    },
+    "inputs": {
+      "amount": 0.2,
+      "image": [
+        "20:15",
+        0
+      ]
+    }
+  },
+  "27": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 17"
+    },
+    "inputs": {
+      "amount": 0.25,
+      "image": [
+        "26",
+        0
+      ]
+    }
+  },
+  "28": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 18"
+    },
+    "inputs": {
+      "amount": 0.3,
+      "image": [
+        "27",
+        0
+      ]
+    }
+  },
+  "29": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 19"
+    },
+    "inputs": {
+      "amount": 0.35,
+      "image": [
+        "28",
+        0
+      ]
+    }
+  },
+  "30": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 20"
+    },
+    "inputs": {
+      "amount": 0.15,
+      "image": [
+        "29",
+        0
+      ]
+    }
+  },
+  "31": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 21"
+    },
+    "inputs": {
+      "amount": 0.2,
+      "image": [
+        "30",
+        0
+      ]
+    }
+  },
+  "32": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 22"
+    },
+    "inputs": {
+      "amount": 0.25,
+      "image": [
+        "31",
+        0
+      ]
+    }
+  },
+  "33": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 23"
+    },
+    "inputs": {
+      "amount": 0.3,
+      "image": [
+        "32",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 24"
+    },
+    "inputs": {
+      "amount": 0.35,
+      "image": [
+        "33",
+        0
+      ]
+    }
+  },
+  "35": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 25"
+    },
+    "inputs": {
+      "amount": 0.15,
+      "image": [
+        "34",
+        0
+      ]
+    }
+  },
+  "36": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 26"
+    },
+    "inputs": {
+      "amount": 0.2,
+      "image": [
+        "35",
+        0
+      ]
+    }
+  },
+  "37": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 27"
+    },
+    "inputs": {
+      "amount": 0.25,
+      "image": [
+        "36",
+        0
+      ]
+    }
+  },
+  "38": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 28"
+    },
+    "inputs": {
+      "amount": 0.3,
+      "image": [
+        "37",
+        0
+      ]
+    }
+  },
+  "39": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 29"
+    },
+    "inputs": {
+      "amount": 0.35,
+      "image": [
+        "38",
+        0
+      ]
+    }
+  },
+  "40": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 30"
+    },
+    "inputs": {
+      "amount": 0.15,
+      "image": [
+        "39",
+        0
+      ]
+    }
+  },
+  "41": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 31"
+    },
+    "inputs": {
+      "amount": 0.2,
+      "image": [
+        "40",
+        0
+      ]
+    }
+  },
+  "42": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 32"
+    },
+    "inputs": {
+      "amount": 0.25,
+      "image": [
+        "41",
+        0
+      ]
+    }
+  },
+  "43": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 33"
+    },
+    "inputs": {
+      "amount": 0.3,
+      "image": [
+        "42",
+        0
+      ]
+    }
+  },
+  "44": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 34"
+    },
+    "inputs": {
+      "amount": 0.35,
+      "image": [
+        "43",
+        0
+      ]
+    }
+  },
+  "45": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 35"
+    },
+    "inputs": {
+      "amount": 0.15,
+      "image": [
+        "44",
+        0
+      ]
+    }
+  },
+  "46": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 36"
+    },
+    "inputs": {
+      "amount": 0.2,
+      "image": [
+        "45",
+        0
+      ]
+    }
+  },
+  "47": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 37"
+    },
+    "inputs": {
+      "amount": 0.25,
+      "image": [
+        "46",
+        0
+      ]
+    }
+  },
+  "48": {
+    "class_type": "ImageSharpen",
+    "_meta": {
+      "title": "Tone Pass 38"
+    },
+    "inputs": {
+      "amount": 0.3,
+      "image": [
+        "47",
+        0
+      ]
+    }
+  },
+  "49": {
+    "class_type": "ColorCorrect",
+    "_meta": {
+      "title": "Tone Pass 39"
+    },
+    "inputs": {
+      "amount": 0.35,
+      "image": [
+        "48",
+        0
+      ]
+    }
+  },
+  "49b": {
+    "class_type": "PreviewBridge",
+    "_meta": {
+      "title": "Final Preview Bridge"
+    },
+    "inputs": {
+      "images": [
+        "49",
+        0
+      ]
+    }
+  }
+}

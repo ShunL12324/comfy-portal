@@ -1,0 +1,13 @@
+diff --git a/Libraries/LogBox/UI/LogBoxNotification.js b/Libraries/LogBox/UI/LogBoxNotification.js
+index 0d1959e9947def6cb1ee9fe6a53060f97ad62622..eb9d5e7944bb669b90fb63cc9746643150325a5b 100644
+--- a/Libraries/LogBox/UI/LogBoxNotification.js
++++ b/Libraries/LogBox/UI/LogBoxNotification.js
+@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
+     width: '100%',
+     justifyContent: 'center',
+     marginTop: 0.5,
+-    backgroundColor: LogBoxStyle.getTextColor(1),
++    backgroundColor: LogBoxStyle.getBackgroundColor(1),
+   },
+   press: {
+     height: 48,

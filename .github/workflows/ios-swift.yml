@@ -1,0 +1,56 @@
+name: iOS Swift Build & Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/ios/**'
+      - 'shared/**'
+      - 'scripts/ios-build.sh'
+      - '.github/workflows/ios-swift.yml'
+  pull_request:
+    paths:
+      - 'apps/ios/**'
+      - 'shared/**'
+      - 'scripts/ios-build.sh'
+      - '.github/workflows/ios-swift.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-simulator:
+    name: Build & Test (iOS Simulator)
+    runs-on: xcode-27
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode and simulators
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | head -n 30
+
+      - name: Build Simulator app
+        run: bash scripts/ios-build.sh build
+
+      - name: Run Swift unit tests
+        run: bash scripts/ios-build.sh test
+
+      - name: Verify unsigned Release archive
+        run: bash scripts/ios-build.sh archive-unsigned
+
+      - name: Upload build artifacts (no release upload)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: comfy-portal-ios-swift-${{ github.sha }}
+          path: |
+            apps/ios/build/ComfyPortal-Simulator.app
+            apps/ios/build/TestResults.xcresult
+          retention-days: 7
+          if-no-files-found: warn

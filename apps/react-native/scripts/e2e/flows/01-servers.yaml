@@ -1,0 +1,96 @@
+# Studio: select a connection, inspect the address and cancel editing and removal.
+appId: com.sillyl12324.comfy-portal
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: server-title-menu
+    timeout: 60000
+- tapOn:
+    id: server-title-menu
+- extendedWaitUntil:
+    visible:
+      id: server-row-${SERVER_ID}
+    timeout: 10000
+- tapOn:
+    id: server-row-${SERVER_ID}
+- extendedWaitUntil:
+    visible:
+      id: workflow-card-${CABIN_ID}
+    timeout: 10000
+# The action sheet for this row shows its address.
+- tapOn:
+    id: server-title-menu
+- extendedWaitUntil:
+    visible:
+      id: server-actions-${SERVER_ID}
+    timeout: 5000
+- tapOn:
+    id: server-actions-${SERVER_ID}
+- extendedWaitUntil:
+    visible:
+      text: .*127\.0\.0\.1:${STUB_PORT}.*
+    timeout: 5000
+- assertVisible:
+    text: Edit connection
+- assertVisible:
+    text: Copy address
+- assertVisible:
+    text: Remove connection
+- tapOn:
+    text: Edit connection
+# Host includes the port. Closing must leave the same connection available.
+- extendedWaitUntil:
+    visible:
+      id: connection-host
+    timeout: 5000
+- assertVisible:
+    id: connection-name
+- assertVisible:
+    id: connection-save
+- tapOn:
+    id: sheet-close
+- extendedWaitUntil:
+    notVisible:
+      id: connection-host
+    timeout: 5000
+- assertVisible:
+    id: server-actions-${SERVER_ID}
+- tapOn:
+    id: server-row-${SERVER_ID}
+- extendedWaitUntil:
+    visible:
+      id: workflow-card-${CABIN_ID}
+    timeout: 10000
+# Studio combines four imported and four synced workflows, with one workflow-assistant chat. Confirm what remains on the device before deciding.
+- tapOn:
+    id: server-title-menu
+- tapOn:
+    id: server-actions-${SERVER_ID}
+- tapOn:
+    text: Remove connection
+- extendedWaitUntil:
+    visible:
+      text: .*1 conversation will stay on this device\..*
+    timeout: 5000
+- assertVisible:
+    text: .*8 workflows will stay in history\..*
+- assertVisible:
+    text: .*Local results and server files are kept\..*
+- assertVisible:
+    id: confirm-dialog-confirm
+- tapOn:
+    id: sheet-cancel
+- extendedWaitUntil:
+    notVisible:
+      id: confirm-dialog-confirm
+    timeout: 5000
+- assertVisible:
+    id: server-row-${SERVER_ID}
+- tapOn:
+    id: server-row-${SERVER_ID}
+- extendedWaitUntil:
+    visible:
+      id: workflow-card-${CABIN_ID}
+    timeout: 10000

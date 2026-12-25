@@ -1,0 +1,57 @@
+# Environments: search narrows the list, a query with no match says so, and clearing it brings the list back.
+appId: com.sillyl12324.comfy-portal
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: studio-settings
+    timeout: 60000
+- tapOn:
+    id: studio-settings
+- extendedWaitUntil:
+    visible:
+      id: settings-environments
+    timeout: 10000
+- tapOn:
+    id: settings-environments
+- extendedWaitUntil:
+    visible:
+      text: Open Qwen Image 2\.1 · Example
+    timeout: 10000
+- assertVisible:
+    text: Open MiniMax H3 Video · Turbo · Example
+# A query narrows the list to what matches it.
+- tapOn:
+    id: environments-search
+- extendedWaitUntil:
+    visible:
+      text: Search environments
+    timeout: 5000
+- waitForAnimationToEnd:
+    timeout: 5000
+- inputText: Qwen
+- extendedWaitUntil:
+    notVisible:
+      text: Open MiniMax H3 Video · Turbo · Example
+    timeout: 5000
+- assertVisible:
+    text: Open Qwen Image 2\.1 · Example
+# One that matches nothing says so, with a way back.
+- inputText: ' zzz'
+- extendedWaitUntil:
+    visible:
+      text: No matching environments
+    timeout: 5000
+- assertNotVisible:
+    text: Open Qwen Image 2\.1 · Example
+- tapOn:
+    id: environments-no-match-clear
+- extendedWaitUntil:
+    visible:
+      text: Open MiniMax H3 Video · Turbo · Example
+    timeout: 5000
+- assertVisible:
+    text: Open Qwen Image 2\.1 · Example
+- assertNotVisible:
+    text: No matching environments

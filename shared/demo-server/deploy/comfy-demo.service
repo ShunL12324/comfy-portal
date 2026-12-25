@@ -1,0 +1,20 @@
+# A user service: ~/.config/systemd/user/comfy-demo.service. It needs `loginctl enable-linger` to run without a login.
+[Unit]
+Description=Comfy Portal demo server for App Review
+
+[Service]
+ExecStart=%h/comfy-demo/demo-server -listen 127.0.0.1:8791 -token-file %h/comfy-demo/token
+Restart=always
+RestartSec=3
+# The machine has other work. This gives way first.
+Nice=10
+CPUQuota=80%
+MemoryHigh=96M
+MemoryMax=160M
+TasksMax=64
+OOMScoreAdjust=800
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target

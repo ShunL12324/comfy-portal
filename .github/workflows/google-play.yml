@@ -26,6 +26,9 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: apps/react-native
 
     steps:
       - name: Checkout repository
@@ -62,7 +65,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.STORE_PATH }}
-          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('apps/react-native/pnpm-lock.yaml') }}
           restore-keys: |
             pnpm-store-${{ runner.os }}-
 
@@ -71,6 +74,7 @@ jobs:
         with:
           ruby-version: '3.3'
           bundler-cache: true
+          working-directory: apps/react-native
 
       - name: Install dependencies
         run: pnpm install
@@ -104,7 +108,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cp ~/.android-keystore/comfy-portal-upload.keystore android/app/comfy-portal-upload.keystore
-          python3 .github/scripts/inject-signing-config.py android/app/build.gradle
+          python3 ../../.github/scripts/inject-signing-config.py android/app/build.gradle
           echo "=== Signing config ==="
           grep -A 20 "signingConfigs" android/app/build.gradle | head -25
 
@@ -116,7 +120,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/build.gradle', 'android/app/build.gradle') }}
+          key: gradle-${{ runner.os }}-${{ hashFiles('apps/react-native/android/gradle/wrapper/gradle-wrapper.properties', 'apps/react-native/android/build.gradle', 'apps/react-native/android/app/build.gradle') }}
           restore-keys: |
             gradle-${{ runner.os }}-
 
@@ -126,10 +130,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            android/.gradle
-            android/app/build
-            android/app/.cxx
-          key: android-build-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'android/app/build.gradle', 'android/gradle.properties') }}
+            apps/react-native/android/.gradle
+            apps/react-native/android/app/build
+            apps/react-native/android/app/.cxx
+          key: android-build-${{ runner.os }}-${{ hashFiles('apps/react-native/pnpm-lock.yaml', 'apps/react-native/android/app/build.gradle', 'apps/react-native/android/gradle.properties') }}
           restore-keys: |
             android-build-${{ runner.os }}-
 

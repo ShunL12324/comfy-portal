@@ -1,0 +1,35 @@
+# Settings: check Appearance and both subpages, return to Studio, then reopen Settings to reach Environments.
+# An .ad script lets us check both the id and the accessible name of the native bar control.
+context platform=ios
+context timeout=180000
+open com.sillyl12324.comfy-portal --relaunch
+wait "id=\"studio-settings\"" 60000
+press "id=\"studio-settings\""
+wait "id=\"settings-bar-back\"" 10000
+is visible "id=\"settings-bar-back\" label=\"Go back\""
+# The seed sets Dark. Re-select it and verify that the row reports the same appearance.
+is visible "id=\"settings-theme\" label=\"Appearance, Dark\""
+press "id=\"settings-theme\""
+wait "id=\"appearance-system\"" 5000
+is visible "id=\"appearance-light\""
+press "id=\"appearance-dark\""
+wait "id=\"settings-theme\" label=\"Appearance, Dark\"" 5000
+wait "id=\"settings-keys\"" 5000
+press "id=\"settings-keys\""
+wait text "Server tokens" 10000
+press "id=\"app-bar-back\""
+wait "id=\"settings-ai-assistant\"" 5000
+press "id=\"settings-ai-assistant\""
+wait text "Provider" 10000
+press "id=\"app-bar-back\""
+wait "id=\"settings-bar-back\"" 5000
+press "id=\"settings-bar-back\""
+# A fresh tap on the original screen must still reach the next destination.
+wait "id=\"studio-settings\"" 5000
+press "id=\"studio-settings\""
+wait "id=\"settings-environments\"" 5000
+press "id=\"settings-environments\""
+wait "id=\"environments-search\"" 10000
+press "id=\"environments-search\""
+wait "label=\"Search environments\"" 5000
+close

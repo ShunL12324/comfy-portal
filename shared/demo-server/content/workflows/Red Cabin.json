@@ -1,0 +1,10 @@
+{
+  "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "sd_xl_base_1.0.safetensors"}, "_meta": {"title": "Load Checkpoint"}},
+  "2": {"class_type": "LoraLoader", "inputs": {"lora_name": "film_grain.safetensors", "strength_model": 0.6, "strength_clip": 1.0, "model": ["1", 0], "clip": ["1", 1]}, "_meta": {"title": "Load LoRA"}},
+  "3": {"class_type": "CLIPTextEncode", "inputs": {"text": "A small red cabin in front of high mountains, a path to the door, clear air, wide shot", "clip": ["2", 1]}, "_meta": {"title": "Prompt"}},
+  "4": {"class_type": "CLIPTextEncode", "inputs": {"text": "blurry, watermark, text", "clip": ["2", 1]}, "_meta": {"title": "Negative Prompt"}},
+  "5": {"class_type": "EmptyLatentImage", "inputs": {"width": 896, "height": 1152, "batch_size": 1}, "_meta": {"title": "Size"}},
+  "6": {"class_type": "KSampler", "inputs": {"seed": 30911264, "steps": 24, "cfg": 6.5, "sampler_name": "dpmpp_2m_sde", "scheduler": "karras", "denoise": 1.0, "model": ["2", 0], "positive": ["3", 0], "negative": ["4", 0], "latent_image": ["5", 0]}, "_meta": {"title": "KSampler"}},
+  "7": {"class_type": "VAEDecode", "inputs": {"samples": ["6", 0], "vae": ["1", 2]}, "_meta": {"title": "VAE Decode"}},
+  "8": {"class_type": "SaveImage", "inputs": {"filename_prefix": "Cabin", "images": ["7", 0]}, "_meta": {"title": "Save Image"}}
+}

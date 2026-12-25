@@ -1,0 +1,2294 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		003958D74A7126A97500F8A3 /* NodeSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EF9A13593983D8BE362F852 /* NodeSize.swift */; };
+		00F0066B0F7E476DFB184FD5 /* NodeBench.swift in Sources */ = {isa = PBXBuildFile; fileRef = F85E5E3401754119709C3B1C /* NodeBench.swift */; };
+		0131DE98864369CBFE79AB57 /* AgentAttachmentStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB169A3E2FADF4E5E828CD63 /* AgentAttachmentStrip.swift */; };
+		01E1EB95D68EDD7646AAFE47 /* PortalQueueGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = C491BCAE1D1907B138B01E9D /* PortalQueueGlyph.swift */; };
+		0275012FE0A60896AC6610AF /* RunDesk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10347D2339F47E43A45CDD96 /* RunDesk.swift */; };
+		02AE9593371BF5FD9F6F37D4 /* RootContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66AD91C5BBF35C4AD9D5F0E9 /* RootContainerView.swift */; };
+		0341930984632E0C22C8F16A /* RunStagePicture.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B224BBE86CD50F575C6C34 /* RunStagePicture.swift */; };
+		034E89340B4D432284462768 /* PortalServerRack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453508A0C7BB5B8AFC87583F /* PortalServerRack.swift */; };
+		04980E4BE31BB2F04E9BA1CC /* general-02-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0F976569A60B46EEFEDAA640 /* general-02-light.jpg */; };
+		054F9106E05939CFCE262732 /* PortalAppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1963295FB99A2E3C34027F4 /* PortalAppShell.swift */; };
+		05DB4B558A548182FF3BBE33 /* AppStore+AgentToolsMore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE6599189C3D1D11BFF62CA2 /* AppStore+AgentToolsMore.swift */; };
+		05E079BE3A4E43324DDDA0E6 /* WorkspaceAssetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E308CFAA47B048000FB98AB /* WorkspaceAssetsView.swift */; };
+		0727F0539D7488168E109021 /* NodeMediaImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF114D440EE1ADCFD4C0EEA /* NodeMediaImport.swift */; };
+		0820B55C88908FA6A3EE0538 /* NodesSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 483AB6D7BE51A0ABC4277126 /* NodesSheet.swift */; };
+		094E4CDE60BE949593E5AD74 /* LibraryPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CA06A1880BB5BBF3B4BC76E /* LibraryPickerSheet.swift */; };
+		097991E876651B83D48443DE /* AppStore+ConnectionHealth.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBBE46D58BD1B5FF4526CD23 /* AppStore+ConnectionHealth.swift */; };
+		09CB73FFE98F2F33BD69AB6C /* upscale-01-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 28C0144E30C672C9469375FC /* upscale-01-dark.jpg */; };
+		0A25310D66F0B6F2EDCF4BC1 /* NodeMediaPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1AF0B93A5F17F529638B126 /* NodeMediaPreview.swift */; };
+		0A6F5E3A8D5C836F84AB371B /* ComfyPortalNodeControlsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6DCC1C2B70E50A24C5359B /* ComfyPortalNodeControlsTests.swift */; };
+		0B20EC84ECBC39FFC0AFE3B4 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFDF555B2A4A5918AAA9177 /* AppStore.swift */; };
+		0BFE5D10E3DF527888F21F8B /* WorkflowForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36DCA8E7CBBA1D4A26E7B5F7 /* WorkflowForm.swift */; };
+		0C71BB9D4B42CD1D3F465546 /* QueueSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA267BF628E4B6586DB40BB /* QueueSheet.swift */; };
+		0CE7530FE73EFBB70164ED2F /* ComfyPortalEnvironmentVariablesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BCE7CAFCAEF75A57CFDB2A1 /* ComfyPortalEnvironmentVariablesTests.swift */; };
+		0F19C483173FD1A2436E978B /* AppStore+AgentConsent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18DF9E135260FDF87019FE50 /* AppStore+AgentConsent.swift */; };
+		0F8AB70BDCD229CE7605CEEA /* PortalDockModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51139168BE5B55C3414219BA /* PortalDockModel.swift */; };
+		0F9EC85139A6FB8A097629AE /* ComfyPortalRouteAPolishedTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15C472F877A78004B40697D /* ComfyPortalRouteAPolishedTests.swift */; };
+		106EB85D22B178D4FFE3B9B5 /* ComfyAPIClient+MediaAndModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC120B787F7CD8F780156A63 /* ComfyAPIClient+MediaAndModels.swift */; };
+		117FC211C84203DCAD10339D /* AppStore+MediaAndQuickAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327AACE5C4B22A6D16143488 /* AppStore+MediaAndQuickAction.swift */; };
+		1246F15438316565ADA56E89 /* PortalDocsBundle.json in Resources */ = {isa = PBXBuildFile; fileRef = D80257AEC20807B1624C82F9 /* PortalDocsBundle.json */; };
+		13C963DF2F30549FDB90907D /* NodeMediaLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C77EE01530C9B605767D6E34 /* NodeMediaLoader.swift */; };
+		1442F34A58D2A5FD8D95B11A /* PortalRemoval.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2071F474ABE2F472F5B9A1 /* PortalRemoval.swift */; };
+		15D23EA093CE577076BC1827 /* ComfyPortalViewerReturnTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F00E20875169C159A235E60 /* ComfyPortalViewerReturnTests.swift */; };
+		16D8FCCC9AF892F81DCF78DC /* NodeFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19420339B662C1AA268E07CB /* NodeFiles.swift */; };
+		17FFE6371B3A0E7DF6F3117C /* InputViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE7298278D11D835638D0D7 /* InputViewer.swift */; };
+		181B5368C5E8E0595FC53861 /* PortalPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7B10E9B847D33D4FBD4C4E4 /* PortalPalette.swift */; };
+		183DC43A4B67153D38E582CF /* ServersSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4233FE72A2A43CB5A284DD8 /* ServersSheet.swift */; };
+		18E6C71154C30D8C7F40BD23 /* PortalMediaAndQuickActionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F6193231E9928BFB5A1353 /* PortalMediaAndQuickActionModels.swift */; };
+		18FC2A30A1C285334017DA77 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 456DD2B7BAE6990B26034A15 /* AboutView.swift */; };
+		196A68C7B16C690A241734B7 /* NodeDesk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE072271CB5F1F39469563F /* NodeDesk.swift */; };
+		1AF25D554779F5FB6995B864 /* WorkflowCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD82D7557F2ED18CEFCF2AC /* WorkflowCover.swift */; };
+		1B5EEC446735039CB7D45435 /* PortalMediaAspect.swift in Sources */ = {isa = PBXBuildFile; fileRef = B805E9A6F337CE6127802780 /* PortalMediaAspect.swift */; };
+		1B9CEC4CAA276A7B6903B54D /* ComfyPortalDefaultCoverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC294CE93BDBB314E4CACA68 /* ComfyPortalDefaultCoverTests.swift */; };
+		1BB64B8F142E15E89567D252 /* PortalTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C99E959D6CD065354F60BAE7 /* PortalTheme.swift */; };
+		1BB8397074B620F06A7799D2 /* ComfyPortalWorkspaceAssetsViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A76B65A5CDE044D76D2D32C /* ComfyPortalWorkspaceAssetsViewTests.swift */; };
+		1D259A937579CBDD226745DD /* PortalScrollRest.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCEE25008BC01FEC8827D094 /* PortalScrollRest.swift */; };
+		1D809C6AB3198A36A78C14A7 /* audio-02-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = AB03A8EA5F9BA7289793E6F0 /* audio-02-dark.jpg */; };
+		1DF0BFE62F2C175F678411B8 /* NodeModelCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2502F1449110E6BB909F79E8 /* NodeModelCatalog.swift */; };
+		1F00B0E83FDC046E99D61522 /* PortalMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85863FAF245D30ADE3AB3503 /* PortalMotion.swift */; };
+		1F8E0C8D6009DD00E5FC0E7B /* NodeLoras.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1BDCFAF595259A3D7AEE31E /* NodeLoras.swift */; };
+		1FDDB20E591EA59F408AA872 /* NumberCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6FA580030ADE80ECD4F8FDA /* NumberCells.swift */; };
+		1FED898C03EB2BC73939568D /* AppStore+ServerAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA92E47CEF2E158277D190C6 /* AppStore+ServerAssets.swift */; };
+		20596016DF1B237AD2760754 /* ComfyPortalComposerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98A6FAEF6C48240DCB4A94B9 /* ComfyPortalComposerTests.swift */; };
+		20C1C5A1623AEC142424C367 /* NodeSeedColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8128F4BB2214E03B81195F9B /* NodeSeedColor.swift */; };
+		222C95CA20CEF0F9FF6C79A5 /* PortalMarkdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6640A6FCDEEC757C8D65552 /* PortalMarkdown.swift */; };
+		24992B9699B3B3EB9038EC7A /* image-02-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0062DE80CECF26ED72A2AE2D /* image-02-light.jpg */; };
+		2556AD64EE69531588B081F6 /* PortalAccent.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 418B3482110888768F2B1BB9 /* PortalAccent.xcassets */; };
+		25D1B5D7B341EB04308ADACC /* expo-1.1.0.json in Resources */ = {isa = PBXBuildFile; fileRef = 4EE8233F578FB0A3F875DDDD /* expo-1.1.0.json */; };
+		264E0C92DE1C67BD09943BE1 /* AgentChangeLines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46D393EC54730A03900634B1 /* AgentChangeLines.swift */; };
+		2693F54B3DAAB0238FE02633 /* WorkflowMenus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5AB76830545E33E1DD945B /* WorkflowMenus.swift */; };
+		2993938A932C44E5A7C0A94D /* AgentTranscriptItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D6C31547D54C02575B6DB0B /* AgentTranscriptItem.swift */; };
+		2A379F656ECCF356A87D0D91 /* PortalGlyphPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF208A897BAA963F58FCB8F /* PortalGlyphPaths.swift */; };
+		2BEB8338F9058F5C6243D88F /* PortalAppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E120A117BC184D4524203A /* PortalAppInfo.swift */; };
+		2C1261E9D5DF22D46F68E262 /* PortalCovers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DF1BAB1CCDCAD5B85E2E448 /* PortalCovers.swift */; };
+		2C7CC0FA51CF7CFDC7497770 /* PortalLoraStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3759E938CF85346AAF46D0D /* PortalLoraStack.swift */; };
+		2CF5C1D9687359B4B5D0DDD6 /* PortalImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C29B21F2FB06A0122423A92 /* PortalImageCache.swift */; };
+		2F01230AF095104A3D066170 /* ComfyPortalServerAssetsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC03F9DDC42E20B54E9F047D /* ComfyPortalServerAssetsTests.swift */; };
+		301499944040DCE89830DB81 /* TilePlaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = 960A36E8DB936E6A02273B0F /* TilePlaces.swift */; };
+		30B2083FB5B01ADF81736E43 /* LibraryFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17414B6F3436C15C0ADB0D84 /* LibraryFilters.swift */; };
+		31843E4DD9B3D62D2D39C706 /* ComfyPreviewFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69286AE926FEA6EA79D3D173 /* ComfyPreviewFrame.swift */; };
+		32D41B72AEDDF20F9A137C59 /* NumberDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F64762B40A64ADD04426D1 /* NumberDial.swift */; };
+		32F5C4C0F71EE5C661375892 /* ComfyPortalNodeFidelityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8D1499F244D1BC1BB6A9D19 /* ComfyPortalNodeFidelityTests.swift */; };
+		33C6A4985C2E42761F9C6D30 /* PromptField.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B82052E268C2F7C98BD77B /* PromptField.swift */; };
+		36499E2847B73CF9F85B1E83 /* GalleryMediaSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA9CC15B853E2D89C7B90494 /* GalleryMediaSupport.swift */; };
+		37300F2B4DDB5E32372ECA29 /* NodeNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB3A9E7737C1FE2762E348F /* NodeNames.swift */; };
+		37AD76004F172EBF6C724C77 /* image-01-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 273862AC8D4B61D76CD0AD04 /* image-01-light.jpg */; };
+		37D477D6A84745262EFC3151 /* AgentComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6C497C9D22999C045F94DA /* AgentComposer.swift */; };
+		38BD7E6CDA20A648FB3B376E /* ServerFileViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F258AF594922DDB6FC5F98E0 /* ServerFileViewer.swift */; };
+		3B46C338E217B9D5531C1908 /* PortalSystemBehaviors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43647EAB7A2D10D2886A3A6E /* PortalSystemBehaviors.swift */; };
+		3B90D4AABB6AE1708C105338 /* PortalEnvironmentVariables.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD72B3C4FAD2293C41024775 /* PortalEnvironmentVariables.swift */; };
+		3C05BC94F5BBA8EBAA85D481 /* PortalDefaultCovers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69F31F311C6A812AEBA40CFD /* PortalDefaultCovers.swift */; };
+		3C95AE41E62B94651203347B /* RunGenerateButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DBE8CD2D153D3B2F083D578 /* RunGenerateButton.swift */; };
+		3F84445CA749CA2B992AF9C4 /* image-04-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0E890E73D007172A073FE0C2 /* image-04-light.jpg */; };
+		3FFEA5AAF73D497414674157 /* AgentConsentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19C8881160F8A4B6340CC9F1 /* AgentConsentSheet.swift */; };
+		4001993E85F3B2C239F06D96 /* KeysTokensSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220E2C53935C69999569ECE1 /* KeysTokensSettingsView.swift */; };
+		4052DBD5D4FEF1F8373462D0 /* LiveServerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5BFF91674530650B0C3AAB1 /* LiveServerTests.swift */; };
+		40CD8A7AD1734856DD42CB05 /* AppStore+ExpoImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35F011170D2180AB113294E7 /* AppStore+ExpoImport.swift */; };
+		410763315BA1C787D5D4F843 /* CameraPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC43789A39D3B2A3840E3B73 /* CameraPage.swift */; };
+		41C506F894B25C1F8785FAB1 /* Viewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCD78C48F0084B3935306717 /* Viewer.swift */; };
+		41E50039203CCFF8E153A041 /* PortalLiquidGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4D37DADE6CF0ACE396FD11 /* PortalLiquidGlass.swift */; };
+		425ED2592CFA171FCFB5DF56 /* AgentMessageText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F25A41BF1EC848FA0C2A309F /* AgentMessageText.swift */; };
+		4300EFFFE2CAB0C6326CBB05 /* ComfyPortalFormsAndUndoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A72F614D54F4234BAA8E7C /* ComfyPortalFormsAndUndoTests.swift */; };
+		45355B87E9786717E145D340 /* ComfyPortalOverlapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD08C94F3326785BD54897F3 /* ComfyPortalOverlapTests.swift */; };
+		4659951BD418646261546627 /* JobRecoveryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C23B796014C36720555A4B8D /* JobRecoveryButton.swift */; };
+		472097F9E9328EAC22CC7564 /* SettingsInfoSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F930B340D61BCBBACDBDCB /* SettingsInfoSheet.swift */; };
+		47D52A7174F5491B408999D7 /* upscale-01-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = AC454378D696E50B0F637C96 /* upscale-01-light.jpg */; };
+		4960D6E1DCEB27D344011C39 /* ServerUsage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F346A08BEB44BB5FACAB502C /* ServerUsage.swift */; };
+		4A040DDA16C317C0F797F959 /* QueueRunHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A766B7601E315E4335941CD3 /* QueueRunHistory.swift */; };
+		4B228767812A94398693730E /* ExpoImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1424B561E333BDF45BC388 /* ExpoImport.swift */; };
+		4C7829456E48BEBA4F3C966C /* ComfyPortalIOSStandardsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C503B1EDA46BFF5D4EF5814D /* ComfyPortalIOSStandardsTests.swift */; };
+		4CAC5B846DD88D1F80E53D6A /* audio-01-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D35114B006A6C40F8A4C0FC7 /* audio-01-dark.jpg */; };
+		4EC01E4BBB21D9EC4DCE01E8 /* AgentComposerForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8852DEDEC25F610E4C7AA599 /* AgentComposerForm.swift */; };
+		4F3D409E69439890308EA8AE /* GeneratedLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 479C949AAFE05D135EE257C3 /* GeneratedLibraryView.swift */; };
+		4FA2304D925CBE99185EE0D6 /* AudioPreviewService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0FF4A730EAF20247131A3D /* AudioPreviewService.swift */; };
+		502E88A5A0332D0929F7B74A /* AgentToolkit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3DF4DA3EE5A848F9BD24677 /* AgentToolkit.swift */; };
+		504846F10D90B86D1DE976B4 /* ComfyPortalSecurityAndFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10F5A645360F672ADD075096 /* ComfyPortalSecurityAndFlowTests.swift */; };
+		50770D6883CCB332D4E87BB1 /* RunFaultTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 512360DC9FF95F3C449C2C24 /* RunFaultTests.swift */; };
+		51EC99CFC1A830CBE7753569 /* PortalDockTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 340C3885A08FC01DF6A3ABD9 /* PortalDockTabs.swift */; };
+		527897EFE336A8AE07BD6293 /* AgentResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 664CBDA027CC70F8B3AD6017 /* AgentResults.swift */; };
+		5288F250534AF05479E65C85 /* ComfyPortalRefreshCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98073C8DF4AE784D2D51787D /* ComfyPortalRefreshCancellationTests.swift */; };
+		52D4A890D03E253760B63289 /* PortalPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D12415F15694786CA9D5362 /* PortalPage.swift */; };
+		535E1E9AEAF08AE13FCC278B /* ComfyPortalAgentConsentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32EDA3DE2A784BCEEEA0CF3 /* ComfyPortalAgentConsentTests.swift */; };
+		55014C39E46A2F4E50E455C7 /* PortalDocuments.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF4A22AE9303B9D3CF8069C4 /* PortalDocuments.swift */; };
+		565415B57CA1D2C0E41BEE2E /* PortalModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 446BE77E6FD94D23A78C5F0B /* PortalModels.swift */; };
+		5673A9CA1EA4E6CD7CC6F875 /* ViewerLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2796C534FDA637EDE019230 /* ViewerLayout.swift */; };
+		57EC79876A1F1A5391E22919 /* WorkSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9579BAE528AFDB6FF1866022 /* WorkSettingsSheet.swift */; };
+		5809648CC17FD05A42DEAEE7 /* ComfyPortalImageCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1ABDC6B8FCE330DCFD445B /* ComfyPortalImageCacheTests.swift */; };
+		59F6F586260766D703D100C6 /* PlaybackSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1065F2FD0D0EC2D2FC27F08 /* PlaybackSession.swift */; };
+		59FA9CC532B188FD30F13A1E /* NumberControlRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46B13B2F52E4009797575D56 /* NumberControlRules.swift */; };
+		5A32636C49342A65C66F2DB0 /* PortalRunPresentationSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = E93DF78AB96DC2991EDD0A31 /* PortalRunPresentationSupport.swift */; };
+		5AD759BE6F947BCE212D640B /* PortalNodeEngines.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98563C1380BD2EEF6D6CD3C /* PortalNodeEngines.swift */; };
+		5B88705F06FDE1CB3C6AEF07 /* NodePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A0942651CD22493AE480B8 /* NodePage.swift */; };
+		5B9A54507F461FD76D6B2F7A /* QueueRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = F323E8C2CF78E00A570FCAB4 /* QueueRows.swift */; };
+		5BBF61B3B61793E727AE5E71 /* WorkflowArrivals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89217AF12200F6B11E0EDDBE /* WorkflowArrivals.swift */; };
+		5D5824BF5C42F883FDED1EF4 /* PortalHalo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 432CD56A4AA65F6DEE7AF0E2 /* PortalHalo.swift */; };
+		5E84AED0BECB324751ED0E90 /* RemoteScripts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7AFEC3A5F12591D8A6DF45 /* RemoteScripts.swift */; };
+		5F8F27D7703B896777940B45 /* AgentSteps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03B9574E5BC8A4353DFD66BC /* AgentSteps.swift */; };
+		5FFF1C9A736FB01511F544EA /* ComfyPortalAgentTurnTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463534AF1A6C156396CBA1B7 /* ComfyPortalAgentTurnTests.swift */; };
+		65C6B7E0F9F5288F145E5B60 /* RunPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 344F9CF12985BBFEA0B69E09 /* RunPage.swift */; };
+		665B17EB04F6902D01B64996 /* RunStageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFF9BAEE5769ECE56EA7F9B8 /* RunStageModel.swift */; };
+		6780AF83E2B4819FF0E7ED4C /* WorkflowLiveBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECBCF57F472537621CC891C7 /* WorkflowLiveBadge.swift */; };
+		6D28224C3374CFE140099AB7 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 9C096CE88E17074F10DA5A91 /* AppIcon.icon */; };
+		6DCAAF40E34149B88E46518A /* PortalSoundStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 328BAAF03EA19561AB2C4C2A /* PortalSoundStrip.swift */; };
+		705C3EAE15EE30E428D687C5 /* WorkflowHistoryPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A03606952394763C45D0E6C4 /* WorkflowHistoryPage.swift */; };
+		7076245FFF11C7772B171298 /* RunStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CEE51D7C1A1118DDBDA3243 /* RunStage.swift */; };
+		717A884B0303F4E35FD8B762 /* PortalShellTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCB4B8D69E2EE55B53CC44D /* PortalShellTab.swift */; };
+		724AC1A0B6BC656FCB73FD20 /* PortalServerPulse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F79CC4F7052354B4C6F65544 /* PortalServerPulse.swift */; };
+		72AC15BF919C57A1ECB2C4E2 /* audio-02-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 70F9B4B74903CECC5F2AF8D1 /* audio-02-light.jpg */; };
+		72EE90AF840D2A800EA6B78C /* general-01-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = B8DDA658DFB82334CCA3A7FF /* general-01-dark.jpg */; };
+		72F5DC388F976843AD1570FC /* PortalAccent.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 418B3482110888768F2B1BB9 /* PortalAccent.xcassets */; };
+		73209FA1023669EEA0CF8CCE /* RunNodeDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C2E515134AC30016E877D1F /* RunNodeDirectory.swift */; };
+		74AC872CA4F966CE7F0EF138 /* AgentAttachmentImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2758D2CC2DA2F2A7ED7A77 /* AgentAttachmentImport.swift */; };
+		74E449FF701BEFBDBF04C0AC /* PortalKeyboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C5F43E7F8D2EADF787C5D9D /* PortalKeyboard.swift */; };
+		75E31F34185A062FC7A49059 /* ProviderDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0515C4DED38BA9C9392C775 /* ProviderDraft.swift */; };
+		760A56BD0902148889DA1272 /* AppStore+AgentTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46D320C503DD9FA9A09EFBD /* AppStore+AgentTools.swift */; };
+		76440BBF2AC1AB44125F1014 /* AppStore+ServerWorkflowSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FEA9B7FB90F4B3126B053CB /* AppStore+ServerWorkflowSync.swift */; };
+		7763D2851A497D0543A7A6ED /* PortalPageDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25286311CDD4E37DE2578C7A /* PortalPageDeck.swift */; };
+		7773805E0DF6974256222D7D /* AppStore+HaloQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 073ADF6460E2435D64B8CFE0 /* AppStore+HaloQueue.swift */; };
+		782D95B8515DAD98054B58BB /* ComfyWorkflowParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D559C13C142019ED5133901 /* ComfyWorkflowParser.swift */; };
+		7831FCD0B414F6A4F235B671 /* PortalTopBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9562066602290444DB3653A1 /* PortalTopBar.swift */; };
+		79093DDE17B04144EB61A508 /* NodeControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6438FA07C15E2CB0112E178 /* NodeControl.swift */; };
+		790C478CFE3DCF152A092F3E /* ComfyPortalMainlineUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 985A097F0FAFA2A640324BD1 /* ComfyPortalMainlineUITests.swift */; };
+		79310BD06CFA02DF650B6602 /* ViewerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB1772E004CE747D35C7073A /* ViewerModel.swift */; };
+		7939E67CCAA700F5071240A1 /* HiddenWorkflowsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E86A5C2D8B5367619B18A6 /* HiddenWorkflowsView.swift */; };
+		7A7AF72980D89F902A55A4C3 /* ComfyPortalIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1617BAE8B8EBF9979BBF4616 /* ComfyPortalIntegrationTests.swift */; };
+		7B12FCECFB7005DA2E613D10 /* ComfyPortalTabPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FD87060482AA52AF960CB3 /* ComfyPortalTabPerformanceTests.swift */; };
+		7C0FC8C5A43AD385B9B08DB9 /* NodePart.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9471005EAE9CA7B8B3D63E5 /* NodePart.swift */; };
+		7CB272A884B8196C7F29B2F1 /* audio-01-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = E16453564148BE720666C52E /* audio-01-light.jpg */; };
+		7CD201550C1C82ED37286D34 /* RunRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5289C723D6C6C0D534C7EAA6 /* RunRules.swift */; };
+		7E7A1B5D69F39A1A3FDDCEEB /* PortalFlight.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0655859441E1B9031401AC78 /* PortalFlight.swift */; };
+		7F4F0BD98420B0378DDDBE27 /* ComfyPortalAgentToolsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E1918C916CC6FD20C190C9 /* ComfyPortalAgentToolsTests.swift */; };
+		8050FA9EC5007644C750E60B /* PortalChips.swift in Sources */ = {isa = PBXBuildFile; fileRef = E105730DB47B7D62D8224352 /* PortalChips.swift */; };
+		8123DDA2822A9E6E688D25CB /* PortalGlyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33C70D3F6B9BB21F58BDC817 /* PortalGlyph.swift */; };
+		81A48AD3B97FD9A927A89C5E /* PortalDockDrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B84241CAD81FB85017E366C /* PortalDockDrop.swift */; };
+		8348D2CDBD5DFFAA0CF7FD53 /* RunPinnedNodes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 995EE6C8E2781AEED7E5098B /* RunPinnedNodes.swift */; };
+		839323137D64635B27E2004B /* image-04-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = AB83F84BAA574393EA61D9EC /* image-04-dark.jpg */; };
+		848AB8EFCEFF3581D8007326 /* RunProgressBars.swift in Sources */ = {isa = PBXBuildFile; fileRef = 776443069CD390C4FF279B61 /* RunProgressBars.swift */; };
+		84C43B5755013C958CAFE259 /* PortalForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DA40C5B8018200DE1C108A /* PortalForm.swift */; };
+		85E9F6B0BA2A583B177851D7 /* ComfyRunFault.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA1D56466F4CCBCF274927A /* ComfyRunFault.swift */; };
+		86EB768DC741A25A1E3F14B0 /* ServerSchemeResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90DCF47F9283F1726E9C8F13 /* ServerSchemeResolver.swift */; };
+		876906F9260B906B1CBFE035 /* PortalMediaSize.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3884899F98F63454C7120B5A /* PortalMediaSize.swift */; };
+		8835F3DFE7D01A20ED589D12 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1C4447B70A5A50197D0A0B40 /* PrivacyInfo.xcprivacy */; };
+		8861BAEE0AB6E5B6EC4EAC06 /* PortalButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288B67073FA0CF497CE51CFB /* PortalButtons.swift */; };
+		88997117CA40D61BE76BCA5F /* ComfyPortalVideoCoverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42308DC319C420FF3966319C /* ComfyPortalVideoCoverTests.swift */; };
+		891D709F44699D3C4B241EBD /* PortalCodeBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09EC283B39719035D9365698 /* PortalCodeBlock.swift */; };
+		898EBCC5A455F3174D2FB958 /* PortalSwitch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D627C1CF12D763E01F8A0DB /* PortalSwitch.swift */; };
+		8AF2350AD34E270359367571 /* ComfyPortalLiftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DB209A12DBEAB71557190A9 /* ComfyPortalLiftTests.swift */; };
+		8B1CB9EB6739E1760A0F5603 /* AgentWordChange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D495EF4679F67A21DE337BE /* AgentWordChange.swift */; };
+		8CBE2C49C28D8EB47A44FA2A /* AgentWelcome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C409A6CE28F284518BE888 /* AgentWelcome.swift */; };
+		8DB59FD969183D058273B985 /* GalleryWall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A97280FA2FF67C122D0EDAC /* GalleryWall.swift */; };
+		8E52D8F5E6E8AC2D161B3145 /* AgentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F33206CCE048EAEAA6D7EF4 /* AgentService.swift */; };
+		8E806B772FC993F0F31D9393 /* video-01-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D331C288EE58C532BD6E7898 /* video-01-light.jpg */; };
+		8EE0708C4C4F870F958CFB58 /* PortalSpringValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F4366E78344E9C4129FAC2F /* PortalSpringValue.swift */; };
+		8FE71FF23D904F92D70D363C /* AppStore+Workflows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9184D8CD98A49D9C318F3A5C /* AppStore+Workflows.swift */; };
+		937586F7330D3B299593EA1A /* NodeIncoming.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBD2DC8A174D7935C3ACF0CA /* NodeIncoming.swift */; };
+		9459F0DC90E203DD73C9B952 /* NodeEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A639F8B642F5A67F3C2FD0C0 /* NodeEntry.swift */; };
+		96B3F281FF520DA9E6B1EED6 /* AddWorkflow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F2FCF8B894DA161C270DBD4 /* AddWorkflow.swift */; };
+		9735D95849056E598ECA42F4 /* StarterTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCE81E4A04EEACF80C1E2619 /* StarterTemplate.swift */; };
+		97CF2C8E259EACA3E15F1608 /* PortalVideoCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8698D080AEE8D2399D62E8E /* PortalVideoCover.swift */; };
+		985FDC9A3F6E7D3517E355D0 /* PortalCoverKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6156058A56788D349B1709C /* PortalCoverKind.swift */; };
+		9871D217B0056F70D1712F2F /* ComfyPortalViewerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C076C4A5B749480859AACCD /* ComfyPortalViewerTests.swift */; };
+		9876ABD6FA3E4FD80779713B /* PortalSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A56C91196226C29629F8BBBD /* PortalSheet.swift */; };
+		9887A470B56958B82997737A /* ComfyPortalNodeCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 833DF434B474E01545335BA9 /* ComfyPortalNodeCatalogTests.swift */; };
+		99394A91CBEA83CFA491FD04 /* ComfyPortalAgentRemoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BDB3B0B3E5EB7888B5642E8 /* ComfyPortalAgentRemoteTests.swift */; };
+		99603FF2CE376EB94AB1D7DF /* ComfyPortalGenerateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31DD41D1AEB8D84F5D1581BE /* ComfyPortalGenerateTests.swift */; };
+		9A089C3EBCA24A3837899BFB /* ComfyPortalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 485309D8CEF594E57E9E82A3 /* ComfyPortalApp.swift */; };
+		9B144E3842B765A2B429D6EC /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 614FA5A8DD50B3857CD1EE3E /* SettingsView.swift */; };
+		9C4643EFA74675B51541CC6B /* RunGeneration.swift in Sources */ = {isa = PBXBuildFile; fileRef = C60F4108655E391E17464ACE /* RunGeneration.swift */; };
+		9D02ABDFC6708CA9DCAB34C8 /* PortalPromptID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81739AB4017C59003A9FA57A /* PortalPromptID.swift */; };
+		9E3BAD369FD43C58B0A9EFD3 /* NodeRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539F4FAD5D6EA656ABC8F971 /* NodeRow.swift */; };
+		9F08A8FF3280E3DEF0B85DF3 /* RunStageLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34E5C368553AC5F9D55D4E8D /* RunStageLayout.swift */; };
+		9F356ED66CD7001BFF613767 /* AgentRunView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B13F4D499C5B3F875113DAF6 /* AgentRunView.swift */; };
+		9F456FAFC1775664C68CB18C /* SSHKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2539C8C4838A6E44AC67670 /* SSHKeys.swift */; };
+		9F69B36920A720D102E0FD9C /* upscale-02-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6C6EFE65272B80E11837D22C /* upscale-02-light.jpg */; };
+		A0058A6FE7519C4140BDC3E8 /* image-02-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 0E3526537567AB3A1557F5EF /* image-02-dark.jpg */; };
+		A0DBEDC1D346C3AB4A1E4832 /* PortalNotices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39099BB25552C34E03B6B552 /* PortalNotices.swift */; };
+		A0EB55141F79F99AF5521D0D /* PortalFirstServerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E61F36798FA8726FF9DA66 /* PortalFirstServerView.swift */; };
+		A1361E861C7F5E95A2FACAD2 /* WorkspaceLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D823B39F2A2F482FC326EFB /* WorkspaceLibraryView.swift */; };
+		A21429B1D99B02BB7C335F2A /* NestedChoiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85BB28A58CAA0CC45BC92D32 /* NestedChoiceTests.swift */; };
+		A256A2D6A7960672A1B41C80 /* PortalStart.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5D2648D7F6D8B8EB49EEEEF /* PortalStart.swift */; };
+		A261B54F39E200A93E43163C /* PortalPlate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C161DB8200B3658A63EC88E3 /* PortalPlate.swift */; };
+		A55DA2F710DA14D51D2C29D7 /* ComfyPortalNodeViewsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B8664D8969B18463A7C42D /* ComfyPortalNodeViewsTests.swift */; };
+		A5F6EA1D87C7917FDC51853F /* ComfyPortalProgressFidelityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05783DDA09746ADF8778C2B8 /* ComfyPortalProgressFidelityTests.swift */; };
+		A62C6238A41804C90A121E0B /* NodeMediaPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D270F977DDB6FDDFC3CB43A /* NodeMediaPicker.swift */; };
+		A6BA4A88198D0FD7BB5CF8F1 /* RunResultTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96124DDD22B8D3C82CBDBB43 /* RunResultTests.swift */; };
+		A9692B565553B546F5D77139 /* ComfyPortalMicroPolishTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3435EABDDA7E39A06ACD63E /* ComfyPortalMicroPolishTests.swift */; };
+		A9F62C8394F2D3019FCCABEC /* RunHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C511C592867607F85E0A8AE3 /* RunHistoryView.swift */; };
+		AA8CAD995D1AC0408467A89C /* NodeCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 805B6B88B314BD0CB0B4BDCA /* NodeCatalog.json */; };
+		AB997DF10A302D7268A07637 /* general-02-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C98FDC13CF3257D5C2122C90 /* general-02-dark.jpg */; };
+		ABB9DE86DA8B1C45220FDBFE /* PortalLift.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E3B77365D691BBB75B02B4 /* PortalLift.swift */; };
+		ABDDFF5030B42B22298D62A7 /* PortalServerMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DAEA36C1EBDBCCB306199C4 /* PortalServerMerge.swift */; };
+		AC2BEEB633941B2D613387E1 /* image-01-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6EA96AC73705777A7660965B /* image-01-dark.jpg */; };
+		AD5C8996BC15CC46C88193C1 /* SharedFileSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F7D8FF608093F9F7A99053 /* SharedFileSheet.swift */; };
+		ADB8DED01E883274CC38DBEE /* WorkflowHomeContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD31E5086FBA5DA08669FEE6 /* WorkflowHomeContent.swift */; };
+		AF12B9D44B5B84718F62CD5C /* PortalDockForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC46390D587234D632524520 /* PortalDockForm.swift */; };
+		AF9553A0FE5807AFCBFDA604 /* AppStore+AgentRemote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 686EEEC5BA810D98A8192F1E /* AppStore+AgentRemote.swift */; };
+		AFB9C79417BAA37ABA0E1FEA /* ShareHandoffStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23F2C7AB4CA0CC7152143930 /* ShareHandoffStore.swift */; };
+		B0301BEC3433C3E77E78ED0B /* AppStore+AgentMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A6FAD8036A1B7318BD0334A /* AppStore+AgentMachine.swift */; };
+		B03D21C7EE29F8B430B6EF8B /* ComfyPortalGalleryViewerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80748A1A598225C0114D8C75 /* ComfyPortalGalleryViewerTests.swift */; };
+		B096BD49F161F251466DCECB /* expo-internal.json in Resources */ = {isa = PBXBuildFile; fileRef = 100E3AEE4093A9FA5D21314E /* expo-internal.json */; };
+		B139A8CE0F73EB9F6B26BD20 /* NodeFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CC00B9E92ABAD0C38D395FA /* NodeFace.swift */; };
+		B144DD3F0F90A7CB81794ECC /* ViewerPlayback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B38FF014D45871828016BDC /* ViewerPlayback.swift */; };
+		B16652EBD84612751A280FED /* AgentWorkflowEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 606D1C772D0C5CC38F548026 /* AgentWorkflowEdit.swift */; };
+		B1D2081D938793F4392489DC /* NIOPosix in Frameworks */ = {isa = PBXBuildFile; productRef = B7687B3965B935D1E09DBA58 /* NIOPosix */; };
+		B254A6A3E96C2B7CE2CDA8D4 /* WorkFacts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E4085450AD9965200F7E19 /* WorkFacts.swift */; };
+		B2F44784DAFD528AE50A0306 /* NumberRuler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11ECB779F7C1C3669704797F /* NumberRuler.swift */; };
+		B83AC73C8343744EFF36FCEB /* general-01-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4E257A8F4C2EC50FC8C78964 /* general-01-light.jpg */; };
+		B92E21EBFEC8634B3363FEEC /* PortalFileTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C557B1AD3FA3758925E399F /* PortalFileTile.swift */; };
+		BB0D4D32EF450474C4F6F9F9 /* RenameFileSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191F17C1A0E53E12C5236FFD /* RenameFileSheet.swift */; };
+		BC9F928162BC701DFBC164A5 /* SSHRemoteShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F843AC60A84B19C478A0DBD /* SSHRemoteShell.swift */; };
+		BD210F71CCA330A6966D3F44 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E3E7BD4F44567851B139B3BF /* PrivacyInfo.xcprivacy */; };
+		BD7BAB1A23C7EA20F51975C8 /* AppStore+Agent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F864B1E70E1C44475FE6F9A /* AppStore+Agent.swift */; };
+		BD8D123469A03E0CE603597C /* AgentWaiting.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3F5C3754EADA942F84F238 /* AgentWaiting.swift */; };
+		BFB7FFA50840AE6311D30813 /* ModelPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 682AF1D8D8D75C279DD25C0F /* ModelPickerSheet.swift */; };
+		BFD9299C3F19626C0D997B1F /* ComfyAPIClient+ServerAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E5D8280A7FEDFFFE47CFA44 /* ComfyAPIClient+ServerAssets.swift */; };
+		C0FD3330999DD4593AF4428A /* ComfyPortalHaloFoundationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25E50E4AEA8AE0FFC7A1194D /* ComfyPortalHaloFoundationTests.swift */; };
+		C1BF072D3AF9F9FDCE57E72A /* PortalList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E8D578F8FF527A859B98D6 /* PortalList.swift */; };
+		C3826265FFBC19F9D4AF8ACA /* ComfyAPIClient+Agent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E95B02095CBBBA24881D136 /* ComfyAPIClient+Agent.swift */; };
+		C52ADEE113AC03E6DCD45C7C /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAEDFD3CD99FF14793646BA0 /* KeychainStore.swift */; };
+		C5601E30EEB55BCE3868CE46 /* PortalPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29B0678782C184930BBAC4EB /* PortalPersistence.swift */; };
+		C5B008EF40A703EA214C442E /* PortalProgressEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9798ABFA54805CF94987A76 /* PortalProgressEngine.swift */; };
+		C5FC14B0813EDC4E18FB1946 /* AgentDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2032DF4300AD43BDC44510D8 /* AgentDocument.swift */; };
+		C69003FBE4C8C5AE2001C0EF /* AgentInk.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE43D7F38CA56D0C2CE9CA19 /* AgentInk.swift */; };
+		C6DA0719E12237E02C81778A /* ComfyPortalPromptIDTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FE6FA86684B73EBED0CD238 /* ComfyPortalPromptIDTests.swift */; };
+		C71F0C859E1DD052EA5140F1 /* AppStore+Servers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47BE35B3EAE5112A02637AFB /* AppStore+Servers.swift */; };
+		C7468EBF4A453F571D2CA778 /* ComfyPortalTextViewSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78E6EAFEA26F6027CFAB6F27 /* ComfyPortalTextViewSyncTests.swift */; };
+		C85C0353D5C5FB5F6D4EBA00 /* ShareHandoffStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23F2C7AB4CA0CC7152143930 /* ShareHandoffStore.swift */; };
+		C9364794BAA8FB78EAB6328D /* NodeCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB4EB2F507DC075DF816D95F /* NodeCatalog.swift */; };
+		C9EDB7D806BDF6DDF5DBECB6 /* ComfyPortalExpoImportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82B79D1F080583668AB14AFC /* ComfyPortalExpoImportTests.swift */; };
+		C9F937E61A8B90A37DEEA0DB /* video-01-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C6711A68994B3B4060794A8E /* video-01-dark.jpg */; };
+		CC1497AEDAD1B6A187521DF7 /* RemoteShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D7301DC7C4C2F6DB145C003 /* RemoteShell.swift */; };
+		CC20A90FDC913E1465E2DD05 /* IntroScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = C538B39850F45FED211FDDE7 /* IntroScene.swift */; };
+		CC4286066F69F1A03AC6564B /* IntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50203F863490323117AAE5A3 /* IntroView.swift */; };
+		CEB56592F5733EA211AE9435 /* ComfyPortalMediaAndQuickActionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC2E8016D9C033AFFEBE087 /* ComfyPortalMediaAndQuickActionTests.swift */; };
+		CEBFE0E928B0E31FC0A43EAF /* image-03-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 41FF48F66F57622936D733ED /* image-03-dark.jpg */; };
+		CF5196EC5670C185E2985F18 /* AIProviderSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 887B90EED069D6A4191EC44D /* AIProviderSettingsView.swift */; };
+		D05BF67ECA6A8B28021D0172 /* ComfyPortalPageDeckTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98CA6238108733DF7BD086F9 /* ComfyPortalPageDeckTests.swift */; };
+		D2A3387834AEF5B43562696C /* NodeBlocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFF037C78EBDD30D560E7FE8 /* NodeBlocks.swift */; };
+		D317F9BF7A8989CFD9D18108 /* NIOSSH in Frameworks */ = {isa = PBXBuildFile; productRef = 37BD5FAFFF41A4A3FB65694A /* NIOSSH */; };
+		D34FD943D553DDC90CAC9504 /* RunEdits.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE5CF9489C8F22B946A8B525 /* RunEdits.swift */; };
+		D3EB52801FDC5B86765A18E5 /* ServerForm.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCE8D62C920B73360410CC5A /* ServerForm.swift */; };
+		D4ED6164EBA2FF0C2F5A72D1 /* ComfyPortalNavigationStackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF503EAA93C011AF462E9E72 /* ComfyPortalNavigationStackTests.swift */; };
+		D5291937DB408F93BF379D59 /* PortalSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 637D01ED94D97E17F8BC695C /* PortalSelection.swift */; };
+		D59D5CBE84326B8ABC502C61 /* PortalPullToRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03436127867723A8169DD25B /* PortalPullToRefresh.swift */; };
+		D5C63173D96C62B77EC4BEAC /* PortalCommitButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97778A232A1F10D5BD737B0 /* PortalCommitButton.swift */; };
+		D67A199664C5A8842C7B1E36 /* NodePrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EB525F4AE055E511AE8A46C /* NodePrompt.swift */; };
+		D68BA544D69807C7536BEB2A /* NodeSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D25DC8C5B00B79CF1055CAC0 /* NodeSummary.swift */; };
+		D71AC3FD62F0FD553D20DA72 /* PortalIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 500F89EE21C30118856AE72D /* PortalIcon.swift */; };
+		D841245A324C85E0D42DF228 /* ComfyPortalConversationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48309485191B5159DA66A87F /* ComfyPortalConversationTests.swift */; };
+		DAC31DB3C203C9E95CA60781 /* RunNotices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07B0C42F23BA9FB7EC2DFA6C /* RunNotices.swift */; };
+		DB8963E630A78F824E70E8AE /* ComfyAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CADC6A8CA8A0AEAF99A51CA /* ComfyAPIClient.swift */; };
+		DBB1C57E1388CDBECBDA4B54 /* NodeTextPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1AA9922D166FD254025B08E /* NodeTextPage.swift */; };
+		DE620C53454BB643D4C82B57 /* ComfyPortalServerMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6CE4D37174284855AC2D9CA /* ComfyPortalServerMergeTests.swift */; };
+		DFEDCA4436E5EAA72D3901C1 /* PortalReveal.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAB35667540D32FEA2F3FCA /* PortalReveal.swift */; };
+		E0ADD7C61EBD6883A1DF636A /* ConnectionGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 058CED0AFD33A46B4F3FB1AF /* ConnectionGuideView.swift */; };
+		E0BA41D69F864F1BD71F02B6 /* image-03-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 573F15A6367FE6F2CF8FFD2F /* image-03-light.jpg */; };
+		E1FAC30D8314296B8004B5A8 /* ComfyPortalIntroTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DAFB1DFD7D173FC378F660F /* ComfyPortalIntroTests.swift */; };
+		E25B2301BFE616BE5A0BF9D3 /* NodeMore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2396C6475DD569AD3D27EA7 /* NodeMore.swift */; };
+		E3F7D159C2C07D750F5BC524 /* PromptKeys.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5AC4DA641D4C5F94074EC7 /* PromptKeys.swift */; };
+		E569FAD62D4818299FEC095E /* PortalPan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55F6D02AE69CAC60870DDB59 /* PortalPan.swift */; };
+		E5E811FB78AC6CD782720DFD /* expo-1.0.6.json in Resources */ = {isa = PBXBuildFile; fileRef = DCEE9CEA090E46B3E3E8005E /* expo-1.0.6.json */; };
+		E64D5A12D67794CB5C242207 /* PortalConnectionStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = E984E53075104B5F63D0E711 /* PortalConnectionStatus.swift */; };
+		E65B35F7254B9088008CFC0F /* NodeMediaHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58C2C73439321C0EB9CE1BDA /* NodeMediaHelpers.swift */; };
+		E6B8169C88DFDB0333AA61A1 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8AF64F3B85DA3634F801BC0 /* ShareViewController.swift */; };
+		E75E780BFD370EC26D82F988 /* NodeChoiceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F745BDBCCE05DF4A6C19FF /* NodeChoiceSheet.swift */; };
+		E897082DABEF3B470DA10D82 /* AppStore+AgentFollowUps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3166C19F78BDF0F10487EA43 /* AppStore+AgentFollowUps.swift */; };
+		E8B49BCB20501E0B98EAA98E /* video-02-light.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A1FEF1E6C5BD3DAB8CE6EEC5 /* video-02-light.jpg */; };
+		EA1C2CC9C76D2E8BC76A21F9 /* upscale-02-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 91AD1B6F0F8176C934363B53 /* upscale-02-dark.jpg */; };
+		EA2CB45DE4FE646B52E5898C /* PortalTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DEE818944C3D0BF2A9324D3 /* PortalTextView.swift */; };
+		EAACCA05B5E915EBFB77E83A /* PortalCaret.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1C4BBB6F8702633934B336A /* PortalCaret.swift */; };
+		EAE7DB54DC742916725DA5BF /* PortalSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E4C2A961724027C1DDBF09 /* PortalSearch.swift */; };
+		EB12D92726E84683E3272259 /* SentrySPM in Frameworks */ = {isa = PBXBuildFile; productRef = 183C5BB03FA100AE0304A6BF /* SentrySPM */; };
+		EC79D5DB2C5846C8A0C0877D /* WorkflowInspection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7866DA798C527156B1114861 /* WorkflowInspection.swift */; };
+		EC9E674E73601929043BB4BF /* PortalDock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40AF3A0203BE68E42DA9F8C3 /* PortalDock.swift */; };
+		ED14D6CF11D4648173722A0D /* ComfyPortalShellTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DC46FE62072CE7A8B9557FD /* ComfyPortalShellTests.swift */; };
+		ED85D3121D3041D5F67987D6 /* RunProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FFE642FB9D4F4E87390CDF4 /* RunProgress.swift */; };
+		EF604C0E739B5A9F14C0BCF0 /* AgentTranscript.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F25BC1BEBE04EBFCFCCC695 /* AgentTranscript.swift */; };
+		EFF272D86E64E69031F1CE71 /* WindowsScripts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F04DDF5D69445BE25262348 /* WindowsScripts.swift */; };
+		F08770762BEA95D191DC1A33 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D158245EAF0BA137C594C18D /* Assets.xcassets */; };
+		F2D183DF454A8DB5A72BF507 /* video-02-dark.jpg in Resources */ = {isa = PBXBuildFile; fileRef = C62F931ECECD62D844AF0E74 /* video-02-dark.jpg */; };
+		F394ECF61808518F1DADF942 /* NodeDimensionRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5113912B94832D13964EC445 /* NodeDimensionRules.swift */; };
+		F3B98C2ADE156C276FBF5BEE /* ComfyPortalListRowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3B095620D1498B46B8E651C /* ComfyPortalListRowTests.swift */; };
+		F3D2B75E1502EC3CAC2ABD41 /* PortalSingleConversation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6AB830D83FF60856C57069B /* PortalSingleConversation.swift */; };
+		F3FB0A86268CAADB9B0AA08D /* ComfyPortalSingleConversationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6DAA47ACD4B201A668F0321 /* ComfyPortalSingleConversationTests.swift */; };
+		F457C1341A89B290EE3F51FE /* ComfyPortalCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F393C326DD996E549E07FAA5 /* ComfyPortalCoreTests.swift */; };
+		F514480B6D0FBD8923F3837D /* WorkspaceAgentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1852874C2E1ABBDBBFC364BC /* WorkspaceAgentView.swift */; };
+		F60D57673E53CD5E604D7DF7 /* NodeServerFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = E09970F8FA0F3EA1DF073624 /* NodeServerFiles.swift */; };
+		F8B116C92665B768A414D238 /* ViewerCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E66237ADAB1E2D16C6FD13D /* ViewerCanvas.swift */; };
+		FA1EC25E2C88F882C9DD2541 /* EnvironmentVariablesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 918C206EF8BC43B42A7CA758 /* EnvironmentVariablesView.swift */; };
+		FA283DE8E3992BCBFD8B5DD9 /* AgentChangeCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A664288922153A8D585B0022 /* AgentChangeCard.swift */; };
+		FABE56E80430F3A64852946F /* AppStore+ExecutionAndGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 334A9D5CC5A4C71C35CAEA04 /* AppStore+ExecutionAndGallery.swift */; };
+		FC6BF10FAE401BEEE073028E /* WorkViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A5EA48F2A9421144EBA74A0 /* WorkViewer.swift */; };
+		FC85354E272BCD8B13801215 /* WorkflowRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EB19697A6FF412BB27A8848 /* WorkflowRow.swift */; };
+		FD86B5339EF54CCD6ADF8E59 /* WorkflowsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B67AA44764277F0FA53FC40A /* WorkflowsPage.swift */; };
+		FD8E1F63BAAD6D6A1D6ADDFE /* ExpoStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE01FDCB5247678AF5353523 /* ExpoStorage.swift */; };
+		FDCC4385D5219167F11ED6E0 /* NumberScale.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11971C61EF754765450FAC8 /* NumberScale.swift */; };
+		FF7EAC56BFC9DCB4FD7C2EF6 /* PortalPasteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A84F95597CDF306C6C8D293 /* PortalPasteButton.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		14F4512DD360B9500DCBE639 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 45048E5EF24B2B07E28F0AF6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6143FB8AC993AFFFFEF77644;
+			remoteInfo = ComfyPortal;
+		};
+		6F3A79E280F7C6B8754164A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 45048E5EF24B2B07E28F0AF6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6143FB8AC993AFFFFEF77644;
+			remoteInfo = ComfyPortal;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0062DE80CECF26ED72A2AE2D /* image-02-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "image-02-light.jpg"; sourceTree = "<group>"; };
+		01E4085450AD9965200F7E19 /* WorkFacts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkFacts.swift; sourceTree = "<group>"; };
+		03436127867723A8169DD25B /* PortalPullToRefresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPullToRefresh.swift; sourceTree = "<group>"; };
+		03B9574E5BC8A4353DFD66BC /* AgentSteps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSteps.swift; sourceTree = "<group>"; };
+		04B8664D8969B18463A7C42D /* ComfyPortalNodeViewsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalNodeViewsTests.swift; sourceTree = "<group>"; };
+		05783DDA09746ADF8778C2B8 /* ComfyPortalProgressFidelityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalProgressFidelityTests.swift; sourceTree = "<group>"; };
+		058CED0AFD33A46B4F3FB1AF /* ConnectionGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionGuideView.swift; sourceTree = "<group>"; };
+		0655859441E1B9031401AC78 /* PortalFlight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalFlight.swift; sourceTree = "<group>"; };
+		073ADF6460E2435D64B8CFE0 /* AppStore+HaloQueue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+HaloQueue.swift"; sourceTree = "<group>"; };
+		07B0C42F23BA9FB7EC2DFA6C /* RunNotices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunNotices.swift; sourceTree = "<group>"; };
+		09EC283B39719035D9365698 /* PortalCodeBlock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalCodeBlock.swift; sourceTree = "<group>"; };
+		0CEE51D7C1A1118DDBDA3243 /* RunStage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunStage.swift; sourceTree = "<group>"; };
+		0D823B39F2A2F482FC326EFB /* WorkspaceLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceLibraryView.swift; sourceTree = "<group>"; };
+		0DB3A9E7737C1FE2762E348F /* NodeNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeNames.swift; sourceTree = "<group>"; };
+		0E3526537567AB3A1557F5EF /* image-02-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "image-02-dark.jpg"; sourceTree = "<group>"; };
+		0E890E73D007172A073FE0C2 /* image-04-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "image-04-light.jpg"; sourceTree = "<group>"; };
+		0E95B02095CBBBA24881D136 /* ComfyAPIClient+Agent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ComfyAPIClient+Agent.swift"; sourceTree = "<group>"; };
+		0F976569A60B46EEFEDAA640 /* general-02-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "general-02-light.jpg"; sourceTree = "<group>"; };
+		100E3AEE4093A9FA5D21314E /* expo-internal.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "expo-internal.json"; sourceTree = "<group>"; };
+		10347D2339F47E43A45CDD96 /* RunDesk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunDesk.swift; sourceTree = "<group>"; };
+		10F5A645360F672ADD075096 /* ComfyPortalSecurityAndFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalSecurityAndFlowTests.swift; sourceTree = "<group>"; };
+		11ECB779F7C1C3669704797F /* NumberRuler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberRuler.swift; sourceTree = "<group>"; };
+		14DA40C5B8018200DE1C108A /* PortalForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalForm.swift; sourceTree = "<group>"; };
+		1617BAE8B8EBF9979BBF4616 /* ComfyPortalIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalIntegrationTests.swift; sourceTree = "<group>"; };
+		17414B6F3436C15C0ADB0D84 /* LibraryFilters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryFilters.swift; sourceTree = "<group>"; };
+		1852874C2E1ABBDBBFC364BC /* WorkspaceAgentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceAgentView.swift; sourceTree = "<group>"; };
+		18DF9E135260FDF87019FE50 /* AppStore+AgentConsent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+AgentConsent.swift"; sourceTree = "<group>"; };
+		191F17C1A0E53E12C5236FFD /* RenameFileSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenameFileSheet.swift; sourceTree = "<group>"; };
+		19420339B662C1AA268E07CB /* NodeFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeFiles.swift; sourceTree = "<group>"; };
+		19C8881160F8A4B6340CC9F1 /* AgentConsentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentConsentSheet.swift; sourceTree = "<group>"; };
+		1A76B65A5CDE044D76D2D32C /* ComfyPortalWorkspaceAssetsViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalWorkspaceAssetsViewTests.swift; sourceTree = "<group>"; };
+		1B84241CAD81FB85017E366C /* PortalDockDrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalDockDrop.swift; sourceTree = "<group>"; };
+		1BCE7CAFCAEF75A57CFDB2A1 /* ComfyPortalEnvironmentVariablesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalEnvironmentVariablesTests.swift; sourceTree = "<group>"; };
+		1C4447B70A5A50197D0A0B40 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1D495EF4679F67A21DE337BE /* AgentWordChange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentWordChange.swift; sourceTree = "<group>"; };
+		1D627C1CF12D763E01F8A0DB /* PortalSwitch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalSwitch.swift; sourceTree = "<group>"; };
+		1DEE818944C3D0BF2A9324D3 /* PortalTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalTextView.swift; sourceTree = "<group>"; };
+		1E308CFAA47B048000FB98AB /* WorkspaceAssetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceAssetsView.swift; sourceTree = "<group>"; };
+		1EB525F4AE055E511AE8A46C /* NodePrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodePrompt.swift; sourceTree = "<group>"; };
+		1F25BC1BEBE04EBFCFCCC695 /* AgentTranscript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTranscript.swift; sourceTree = "<group>"; };
+		1F4366E78344E9C4129FAC2F /* PortalSpringValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalSpringValue.swift; sourceTree = "<group>"; };
+		1F5AB76830545E33E1DD945B /* WorkflowMenus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowMenus.swift; sourceTree = "<group>"; };
+		2032DF4300AD43BDC44510D8 /* AgentDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentDocument.swift; sourceTree = "<group>"; };
+		220E2C53935C69999569ECE1 /* KeysTokensSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeysTokensSettingsView.swift; sourceTree = "<group>"; };
+		22A72F614D54F4234BAA8E7C /* ComfyPortalFormsAndUndoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalFormsAndUndoTests.swift; sourceTree = "<group>"; };
+		23F2C7AB4CA0CC7152143930 /* ShareHandoffStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareHandoffStore.swift; sourceTree = "<group>"; };
+		2502F1449110E6BB909F79E8 /* NodeModelCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeModelCatalog.swift; sourceTree = "<group>"; };
+		25286311CDD4E37DE2578C7A /* PortalPageDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPageDeck.swift; sourceTree = "<group>"; };
+		25E50E4AEA8AE0FFC7A1194D /* ComfyPortalHaloFoundationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalHaloFoundationTests.swift; sourceTree = "<group>"; };
+		273862AC8D4B61D76CD0AD04 /* image-01-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "image-01-light.jpg"; sourceTree = "<group>"; };
+		288B67073FA0CF497CE51CFB /* PortalButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalButtons.swift; sourceTree = "<group>"; };
+		28C0144E30C672C9469375FC /* upscale-01-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "upscale-01-dark.jpg"; sourceTree = "<group>"; };
+		29B0678782C184930BBAC4EB /* PortalPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPersistence.swift; sourceTree = "<group>"; };
+		2B38FF014D45871828016BDC /* ViewerPlayback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerPlayback.swift; sourceTree = "<group>"; };
+		2C557B1AD3FA3758925E399F /* PortalFileTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalFileTile.swift; sourceTree = "<group>"; };
+		2CA06A1880BB5BBF3B4BC76E /* LibraryPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryPickerSheet.swift; sourceTree = "<group>"; };
+		2DBE8CD2D153D3B2F083D578 /* RunGenerateButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunGenerateButton.swift; sourceTree = "<group>"; };
+		2E66237ADAB1E2D16C6FD13D /* ViewerCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerCanvas.swift; sourceTree = "<group>"; };
+		2EB19697A6FF412BB27A8848 /* WorkflowRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowRow.swift; sourceTree = "<group>"; };
+		2F2FCF8B894DA161C270DBD4 /* AddWorkflow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddWorkflow.swift; sourceTree = "<group>"; };
+		2F33206CCE048EAEAA6D7EF4 /* AgentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentService.swift; sourceTree = "<group>"; };
+		2F843AC60A84B19C478A0DBD /* SSHRemoteShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHRemoteShell.swift; sourceTree = "<group>"; };
+		30C409A6CE28F284518BE888 /* AgentWelcome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentWelcome.swift; sourceTree = "<group>"; };
+		3166C19F78BDF0F10487EA43 /* AppStore+AgentFollowUps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+AgentFollowUps.swift"; sourceTree = "<group>"; };
+		31DD41D1AEB8D84F5D1581BE /* ComfyPortalGenerateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalGenerateTests.swift; sourceTree = "<group>"; };
+		327AACE5C4B22A6D16143488 /* AppStore+MediaAndQuickAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+MediaAndQuickAction.swift"; sourceTree = "<group>"; };
+		328BAAF03EA19561AB2C4C2A /* PortalSoundStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalSoundStrip.swift; sourceTree = "<group>"; };
+		334A9D5CC5A4C71C35CAEA04 /* AppStore+ExecutionAndGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+ExecutionAndGallery.swift"; sourceTree = "<group>"; };
+		33C70D3F6B9BB21F58BDC817 /* PortalGlyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalGlyph.swift; sourceTree = "<group>"; };
+		340C3885A08FC01DF6A3ABD9 /* PortalDockTabs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalDockTabs.swift; sourceTree = "<group>"; };
+		344F9CF12985BBFEA0B69E09 /* RunPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunPage.swift; sourceTree = "<group>"; };
+		34E5C368553AC5F9D55D4E8D /* RunStageLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunStageLayout.swift; sourceTree = "<group>"; };
+		35F011170D2180AB113294E7 /* AppStore+ExpoImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+ExpoImport.swift"; sourceTree = "<group>"; };
+		36DCA8E7CBBA1D4A26E7B5F7 /* WorkflowForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowForm.swift; sourceTree = "<group>"; };
+		36F745BDBCCE05DF4A6C19FF /* NodeChoiceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeChoiceSheet.swift; sourceTree = "<group>"; };
+		3884899F98F63454C7120B5A /* PortalMediaSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalMediaSize.swift; sourceTree = "<group>"; };
+		39099BB25552C34E03B6B552 /* PortalNotices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalNotices.swift; sourceTree = "<group>"; };
+		3A5EA48F2A9421144EBA74A0 /* WorkViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkViewer.swift; sourceTree = "<group>"; };
+		3C29B21F2FB06A0122423A92 /* PortalImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalImageCache.swift; sourceTree = "<group>"; };
+		3D1ABDC6B8FCE330DCFD445B /* ComfyPortalImageCacheTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalImageCacheTests.swift; sourceTree = "<group>"; };
+		3D4DAEC3F9A3A101E1B9FE83 /* ComfyPortal.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ComfyPortal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3D559C13C142019ED5133901 /* ComfyWorkflowParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyWorkflowParser.swift; sourceTree = "<group>"; };
+		3DA267BF628E4B6586DB40BB /* QueueSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueSheet.swift; sourceTree = "<group>"; };
+		3DAEA36C1EBDBCCB306199C4 /* PortalServerMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalServerMerge.swift; sourceTree = "<group>"; };
+		3DB209A12DBEAB71557190A9 /* ComfyPortalLiftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalLiftTests.swift; sourceTree = "<group>"; };
+		3DF1BAB1CCDCAD5B85E2E448 /* PortalCovers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalCovers.swift; sourceTree = "<group>"; };
+		3E5D8280A7FEDFFFE47CFA44 /* ComfyAPIClient+ServerAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ComfyAPIClient+ServerAssets.swift"; sourceTree = "<group>"; };
+		3E6C497C9D22999C045F94DA /* AgentComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentComposer.swift; sourceTree = "<group>"; };
+		40AF3A0203BE68E42DA9F8C3 /* PortalDock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalDock.swift; sourceTree = "<group>"; };
+		418B3482110888768F2B1BB9 /* PortalAccent.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = PortalAccent.xcassets; sourceTree = "<group>"; };
+		41FF48F66F57622936D733ED /* image-03-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "image-03-dark.jpg"; sourceTree = "<group>"; };
+		42308DC319C420FF3966319C /* ComfyPortalVideoCoverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalVideoCoverTests.swift; sourceTree = "<group>"; };
+		432CD56A4AA65F6DEE7AF0E2 /* PortalHalo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalHalo.swift; sourceTree = "<group>"; };
+		43647EAB7A2D10D2886A3A6E /* PortalSystemBehaviors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalSystemBehaviors.swift; sourceTree = "<group>"; };
+		446BE77E6FD94D23A78C5F0B /* PortalModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalModels.swift; sourceTree = "<group>"; };
+		44E120A117BC184D4524203A /* PortalAppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalAppInfo.swift; sourceTree = "<group>"; };
+		453508A0C7BB5B8AFC87583F /* PortalServerRack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalServerRack.swift; sourceTree = "<group>"; };
+		456DD2B7BAE6990B26034A15 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		463534AF1A6C156396CBA1B7 /* ComfyPortalAgentTurnTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalAgentTurnTests.swift; sourceTree = "<group>"; };
+		46B13B2F52E4009797575D56 /* NumberControlRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberControlRules.swift; sourceTree = "<group>"; };
+		46D393EC54730A03900634B1 /* AgentChangeLines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentChangeLines.swift; sourceTree = "<group>"; };
+		479C949AAFE05D135EE257C3 /* GeneratedLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratedLibraryView.swift; sourceTree = "<group>"; };
+		47BE35B3EAE5112A02637AFB /* AppStore+Servers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Servers.swift"; sourceTree = "<group>"; };
+		48309485191B5159DA66A87F /* ComfyPortalConversationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalConversationTests.swift; sourceTree = "<group>"; };
+		483AB6D7BE51A0ABC4277126 /* NodesSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodesSheet.swift; sourceTree = "<group>"; };
+		485309D8CEF594E57E9E82A3 /* ComfyPortalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalApp.swift; sourceTree = "<group>"; };
+		48F64762B40A64ADD04426D1 /* NumberDial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberDial.swift; sourceTree = "<group>"; };
+		4A6FAD8036A1B7318BD0334A /* AppStore+AgentMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+AgentMachine.swift"; sourceTree = "<group>"; };
+		4E257A8F4C2EC50FC8C78964 /* general-01-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "general-01-light.jpg"; sourceTree = "<group>"; };
+		4EE8233F578FB0A3F875DDDD /* expo-1.1.0.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "expo-1.1.0.json"; sourceTree = "<group>"; };
+		4FE7298278D11D835638D0D7 /* InputViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputViewer.swift; sourceTree = "<group>"; };
+		500F89EE21C30118856AE72D /* PortalIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalIcon.swift; sourceTree = "<group>"; };
+		50203F863490323117AAE5A3 /* IntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroView.swift; sourceTree = "<group>"; };
+		50E61F36798FA8726FF9DA66 /* PortalFirstServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalFirstServerView.swift; sourceTree = "<group>"; };
+		5113912B94832D13964EC445 /* NodeDimensionRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeDimensionRules.swift; sourceTree = "<group>"; };
+		51139168BE5B55C3414219BA /* PortalDockModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalDockModel.swift; sourceTree = "<group>"; };
+		511F607BA9A53A0877A574D0 /* ComfyPortalUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ComfyPortalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		512360DC9FF95F3C449C2C24 /* RunFaultTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunFaultTests.swift; sourceTree = "<group>"; };
+		5289C723D6C6C0D534C7EAA6 /* RunRules.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunRules.swift; sourceTree = "<group>"; };
+		539F4FAD5D6EA656ABC8F971 /* NodeRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeRow.swift; sourceTree = "<group>"; };
+		53F6193231E9928BFB5A1353 /* PortalMediaAndQuickActionModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalMediaAndQuickActionModels.swift; sourceTree = "<group>"; };
+		55F6D02AE69CAC60870DDB59 /* PortalPan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPan.swift; sourceTree = "<group>"; };
+		573F15A6367FE6F2CF8FFD2F /* image-03-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "image-03-light.jpg"; sourceTree = "<group>"; };
+		58C2C73439321C0EB9CE1BDA /* NodeMediaHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeMediaHelpers.swift; sourceTree = "<group>"; };
+		5A97280FA2FF67C122D0EDAC /* GalleryWall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryWall.swift; sourceTree = "<group>"; };
+		5D12415F15694786CA9D5362 /* PortalPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPage.swift; sourceTree = "<group>"; };
+		5D7301DC7C4C2F6DB145C003 /* RemoteShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteShell.swift; sourceTree = "<group>"; };
+		5F864B1E70E1C44475FE6F9A /* AppStore+Agent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Agent.swift"; sourceTree = "<group>"; };
+		5FC2E8016D9C033AFFEBE087 /* ComfyPortalMediaAndQuickActionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalMediaAndQuickActionTests.swift; sourceTree = "<group>"; };
+		5FD82D7557F2ED18CEFCF2AC /* WorkflowCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowCover.swift; sourceTree = "<group>"; };
+		606D1C772D0C5CC38F548026 /* AgentWorkflowEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentWorkflowEdit.swift; sourceTree = "<group>"; };
+		614FA5A8DD50B3857CD1EE3E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		637D01ED94D97E17F8BC695C /* PortalSelection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalSelection.swift; sourceTree = "<group>"; };
+		664CBDA027CC70F8B3AD6017 /* AgentResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentResults.swift; sourceTree = "<group>"; };
+		66AD91C5BBF35C4AD9D5F0E9 /* RootContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootContainerView.swift; sourceTree = "<group>"; };
+		682AF1D8D8D75C279DD25C0F /* ModelPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelPickerSheet.swift; sourceTree = "<group>"; };
+		686EEEC5BA810D98A8192F1E /* AppStore+AgentRemote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+AgentRemote.swift"; sourceTree = "<group>"; };
+		69286AE926FEA6EA79D3D173 /* ComfyPreviewFrame.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPreviewFrame.swift; sourceTree = "<group>"; };
+		69F31F311C6A812AEBA40CFD /* PortalDefaultCovers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalDefaultCovers.swift; sourceTree = "<group>"; };
+		6A84F95597CDF306C6C8D293 /* PortalPasteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPasteButton.swift; sourceTree = "<group>"; };
+		6C6EFE65272B80E11837D22C /* upscale-02-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "upscale-02-light.jpg"; sourceTree = "<group>"; };
+		6EA96AC73705777A7660965B /* image-01-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "image-01-dark.jpg"; sourceTree = "<group>"; };
+		6FE6FA86684B73EBED0CD238 /* ComfyPortalPromptIDTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalPromptIDTests.swift; sourceTree = "<group>"; };
+		70F9B4B74903CECC5F2AF8D1 /* audio-02-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "audio-02-light.jpg"; sourceTree = "<group>"; };
+		776443069CD390C4FF279B61 /* RunProgressBars.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunProgressBars.swift; sourceTree = "<group>"; };
+		7866DA798C527156B1114861 /* WorkflowInspection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowInspection.swift; sourceTree = "<group>"; };
+		78E6EAFEA26F6027CFAB6F27 /* ComfyPortalTextViewSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalTextViewSyncTests.swift; sourceTree = "<group>"; };
+		7BDB3B0B3E5EB7888B5642E8 /* ComfyPortalAgentRemoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalAgentRemoteTests.swift; sourceTree = "<group>"; };
+		7C076C4A5B749480859AACCD /* ComfyPortalViewerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalViewerTests.swift; sourceTree = "<group>"; };
+		7CADC6A8CA8A0AEAF99A51CA /* ComfyAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyAPIClient.swift; sourceTree = "<group>"; };
+		7D270F977DDB6FDDFC3CB43A /* NodeMediaPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeMediaPicker.swift; sourceTree = "<group>"; };
+		7EF208A897BAA963F58FCB8F /* PortalGlyphPaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalGlyphPaths.swift; sourceTree = "<group>"; };
+		7F04DDF5D69445BE25262348 /* WindowsScripts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowsScripts.swift; sourceTree = "<group>"; };
+		7FEA9B7FB90F4B3126B053CB /* AppStore+ServerWorkflowSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+ServerWorkflowSync.swift"; sourceTree = "<group>"; };
+		7FFE642FB9D4F4E87390CDF4 /* RunProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunProgress.swift; sourceTree = "<group>"; };
+		805B6B88B314BD0CB0B4BDCA /* NodeCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = NodeCatalog.json; sourceTree = "<group>"; };
+		80748A1A598225C0114D8C75 /* ComfyPortalGalleryViewerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalGalleryViewerTests.swift; sourceTree = "<group>"; };
+		8128F4BB2214E03B81195F9B /* NodeSeedColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeSeedColor.swift; sourceTree = "<group>"; };
+		81739AB4017C59003A9FA57A /* PortalPromptID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPromptID.swift; sourceTree = "<group>"; };
+		82B79D1F080583668AB14AFC /* ComfyPortalExpoImportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalExpoImportTests.swift; sourceTree = "<group>"; };
+		833DF434B474E01545335BA9 /* ComfyPortalNodeCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalNodeCatalogTests.swift; sourceTree = "<group>"; };
+		83E8D578F8FF527A859B98D6 /* PortalList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalList.swift; sourceTree = "<group>"; };
+		85863FAF245D30ADE3AB3503 /* PortalMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalMotion.swift; sourceTree = "<group>"; };
+		85BB28A58CAA0CC45BC92D32 /* NestedChoiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NestedChoiceTests.swift; sourceTree = "<group>"; };
+		8852DEDEC25F610E4C7AA599 /* AgentComposerForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentComposerForm.swift; sourceTree = "<group>"; };
+		887B90EED069D6A4191EC44D /* AIProviderSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProviderSettingsView.swift; sourceTree = "<group>"; };
+		89217AF12200F6B11E0EDDBE /* WorkflowArrivals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowArrivals.swift; sourceTree = "<group>"; };
+		8C2E515134AC30016E877D1F /* RunNodeDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunNodeDirectory.swift; sourceTree = "<group>"; };
+		8C5F43E7F8D2EADF787C5D9D /* PortalKeyboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalKeyboard.swift; sourceTree = "<group>"; };
+		8C7AFEC3A5F12591D8A6DF45 /* RemoteScripts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteScripts.swift; sourceTree = "<group>"; };
+		8CC00B9E92ABAD0C38D395FA /* NodeFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeFace.swift; sourceTree = "<group>"; };
+		90DCF47F9283F1726E9C8F13 /* ServerSchemeResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSchemeResolver.swift; sourceTree = "<group>"; };
+		9184D8CD98A49D9C318F3A5C /* AppStore+Workflows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+Workflows.swift"; sourceTree = "<group>"; };
+		918C206EF8BC43B42A7CA758 /* EnvironmentVariablesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvironmentVariablesView.swift; sourceTree = "<group>"; };
+		91AD1B6F0F8176C934363B53 /* upscale-02-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "upscale-02-dark.jpg"; sourceTree = "<group>"; };
+		9562066602290444DB3653A1 /* PortalTopBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalTopBar.swift; sourceTree = "<group>"; };
+		9579BAE528AFDB6FF1866022 /* WorkSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkSettingsSheet.swift; sourceTree = "<group>"; };
+		960A36E8DB936E6A02273B0F /* TilePlaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TilePlaces.swift; sourceTree = "<group>"; };
+		96124DDD22B8D3C82CBDBB43 /* RunResultTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunResultTests.swift; sourceTree = "<group>"; };
+		96E1918C916CC6FD20C190C9 /* ComfyPortalAgentToolsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalAgentToolsTests.swift; sourceTree = "<group>"; };
+		98073C8DF4AE784D2D51787D /* ComfyPortalRefreshCancellationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalRefreshCancellationTests.swift; sourceTree = "<group>"; };
+		985A097F0FAFA2A640324BD1 /* ComfyPortalMainlineUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalMainlineUITests.swift; sourceTree = "<group>"; };
+		98A6FAEF6C48240DCB4A94B9 /* ComfyPortalComposerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalComposerTests.swift; sourceTree = "<group>"; };
+		98CA6238108733DF7BD086F9 /* ComfyPortalPageDeckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalPageDeckTests.swift; sourceTree = "<group>"; };
+		995EE6C8E2781AEED7E5098B /* RunPinnedNodes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunPinnedNodes.swift; sourceTree = "<group>"; };
+		99F7D8FF608093F9F7A99053 /* SharedFileSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedFileSheet.swift; sourceTree = "<group>"; };
+		9B4D37DADE6CF0ACE396FD11 /* PortalLiquidGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalLiquidGlass.swift; sourceTree = "<group>"; };
+		9BE072271CB5F1F39469563F /* NodeDesk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeDesk.swift; sourceTree = "<group>"; };
+		9C096CE88E17074F10DA5A91 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		9C0FF4A730EAF20247131A3D /* AudioPreviewService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPreviewService.swift; sourceTree = "<group>"; };
+		9D6C31547D54C02575B6DB0B /* AgentTranscriptItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentTranscriptItem.swift; sourceTree = "<group>"; };
+		9DAFB1DFD7D173FC378F660F /* ComfyPortalIntroTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalIntroTests.swift; sourceTree = "<group>"; };
+		9DC46FE62072CE7A8B9557FD /* ComfyPortalShellTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalShellTests.swift; sourceTree = "<group>"; };
+		9EF9A13593983D8BE362F852 /* NodeSize.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeSize.swift; sourceTree = "<group>"; };
+		9F00E20875169C159A235E60 /* ComfyPortalViewerReturnTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalViewerReturnTests.swift; sourceTree = "<group>"; };
+		A03606952394763C45D0E6C4 /* WorkflowHistoryPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowHistoryPage.swift; sourceTree = "<group>"; };
+		A15C472F877A78004B40697D /* ComfyPortalRouteAPolishedTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalRouteAPolishedTests.swift; sourceTree = "<group>"; };
+		A1FEF1E6C5BD3DAB8CE6EEC5 /* video-02-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "video-02-light.jpg"; sourceTree = "<group>"; };
+		A2796C534FDA637EDE019230 /* ViewerLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerLayout.swift; sourceTree = "<group>"; };
+		A3B095620D1498B46B8E651C /* ComfyPortalListRowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalListRowTests.swift; sourceTree = "<group>"; };
+		A56C91196226C29629F8BBBD /* PortalSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalSheet.swift; sourceTree = "<group>"; };
+		A5BFF91674530650B0C3AAB1 /* LiveServerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveServerTests.swift; sourceTree = "<group>"; };
+		A639F8B642F5A67F3C2FD0C0 /* NodeEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeEntry.swift; sourceTree = "<group>"; };
+		A664288922153A8D585B0022 /* AgentChangeCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentChangeCard.swift; sourceTree = "<group>"; };
+		A766B7601E315E4335941CD3 /* QueueRunHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueRunHistory.swift; sourceTree = "<group>"; };
+		A7E3B77365D691BBB75B02B4 /* PortalLift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalLift.swift; sourceTree = "<group>"; };
+		A98563C1380BD2EEF6D6CD3C /* PortalNodeEngines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalNodeEngines.swift; sourceTree = "<group>"; };
+		AB03A8EA5F9BA7289793E6F0 /* audio-02-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "audio-02-dark.jpg"; sourceTree = "<group>"; };
+		AB83F84BAA574393EA61D9EC /* image-04-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "image-04-dark.jpg"; sourceTree = "<group>"; };
+		AC454378D696E50B0F637C96 /* upscale-01-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "upscale-01-light.jpg"; sourceTree = "<group>"; };
+		AE43D7F38CA56D0C2CE9CA19 /* AgentInk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentInk.swift; sourceTree = "<group>"; };
+		AF1424B561E333BDF45BC388 /* ExpoImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpoImport.swift; sourceTree = "<group>"; };
+		B13F4D499C5B3F875113DAF6 /* AgentRunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentRunView.swift; sourceTree = "<group>"; };
+		B32EDA3DE2A784BCEEEA0CF3 /* ComfyPortalAgentConsentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalAgentConsentTests.swift; sourceTree = "<group>"; };
+		B5E86A5C2D8B5367619B18A6 /* HiddenWorkflowsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiddenWorkflowsView.swift; sourceTree = "<group>"; };
+		B6640A6FCDEEC757C8D65552 /* PortalMarkdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalMarkdown.swift; sourceTree = "<group>"; };
+		B67AA44764277F0FA53FC40A /* WorkflowsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowsPage.swift; sourceTree = "<group>"; };
+		B7B10E9B847D33D4FBD4C4E4 /* PortalPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPalette.swift; sourceTree = "<group>"; };
+		B805E9A6F337CE6127802780 /* PortalMediaAspect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalMediaAspect.swift; sourceTree = "<group>"; };
+		B8DDA658DFB82334CCA3A7FF /* general-01-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "general-01-dark.jpg"; sourceTree = "<group>"; };
+		BBFDF555B2A4A5918AAA9177 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		BC120B787F7CD8F780156A63 /* ComfyAPIClient+MediaAndModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ComfyAPIClient+MediaAndModels.swift"; sourceTree = "<group>"; };
+		BC294CE93BDBB314E4CACA68 /* ComfyPortalDefaultCoverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalDefaultCoverTests.swift; sourceTree = "<group>"; };
+		BC43789A39D3B2A3840E3B73 /* CameraPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPage.swift; sourceTree = "<group>"; };
+		BCEE25008BC01FEC8827D094 /* PortalScrollRest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalScrollRest.swift; sourceTree = "<group>"; };
+		BD08C94F3326785BD54897F3 /* ComfyPortalOverlapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalOverlapTests.swift; sourceTree = "<group>"; };
+		BD3F5C3754EADA942F84F238 /* AgentWaiting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentWaiting.swift; sourceTree = "<group>"; };
+		BD72B3C4FAD2293C41024775 /* PortalEnvironmentVariables.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalEnvironmentVariables.swift; sourceTree = "<group>"; };
+		BE01FDCB5247678AF5353523 /* ExpoStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpoStorage.swift; sourceTree = "<group>"; };
+		C0FD87060482AA52AF960CB3 /* ComfyPortalTabPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalTabPerformanceTests.swift; sourceTree = "<group>"; };
+		C161DB8200B3658A63EC88E3 /* PortalPlate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPlate.swift; sourceTree = "<group>"; };
+		C1963295FB99A2E3C34027F4 /* PortalAppShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalAppShell.swift; sourceTree = "<group>"; };
+		C23B796014C36720555A4B8D /* JobRecoveryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobRecoveryButton.swift; sourceTree = "<group>"; };
+		C2539C8C4838A6E44AC67670 /* SSHKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHKeys.swift; sourceTree = "<group>"; };
+		C29053C4DC02B1C24E2D5DEA /* ComfyPortalShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ComfyPortalShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C491BCAE1D1907B138B01E9D /* PortalQueueGlyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalQueueGlyph.swift; sourceTree = "<group>"; };
+		C503B1EDA46BFF5D4EF5814D /* ComfyPortalIOSStandardsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalIOSStandardsTests.swift; sourceTree = "<group>"; };
+		C511C592867607F85E0A8AE3 /* RunHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunHistoryView.swift; sourceTree = "<group>"; };
+		C538B39850F45FED211FDDE7 /* IntroScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroScene.swift; sourceTree = "<group>"; };
+		C56DDF5105AC08DE0EA3FF1C /* ComfyPortalTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ComfyPortalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C5D2648D7F6D8B8EB49EEEEF /* PortalStart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalStart.swift; sourceTree = "<group>"; };
+		C60F4108655E391E17464ACE /* RunGeneration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunGeneration.swift; sourceTree = "<group>"; };
+		C62F931ECECD62D844AF0E74 /* video-02-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "video-02-dark.jpg"; sourceTree = "<group>"; };
+		C6711A68994B3B4060794A8E /* video-01-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "video-01-dark.jpg"; sourceTree = "<group>"; };
+		C6DAA47ACD4B201A668F0321 /* ComfyPortalSingleConversationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalSingleConversationTests.swift; sourceTree = "<group>"; };
+		C77EE01530C9B605767D6E34 /* NodeMediaLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeMediaLoader.swift; sourceTree = "<group>"; };
+		C8D1499F244D1BC1BB6A9D19 /* ComfyPortalNodeFidelityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalNodeFidelityTests.swift; sourceTree = "<group>"; };
+		C97778A232A1F10D5BD737B0 /* PortalCommitButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalCommitButton.swift; sourceTree = "<group>"; };
+		C98FDC13CF3257D5C2122C90 /* general-02-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "general-02-dark.jpg"; sourceTree = "<group>"; };
+		C99E959D6CD065354F60BAE7 /* PortalTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalTheme.swift; sourceTree = "<group>"; };
+		CA92E47CEF2E158277D190C6 /* AppStore+ServerAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+ServerAssets.swift"; sourceTree = "<group>"; };
+		CA9CC15B853E2D89C7B90494 /* GalleryMediaSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryMediaSupport.swift; sourceTree = "<group>"; };
+		CAF114D440EE1ADCFD4C0EEA /* NodeMediaImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeMediaImport.swift; sourceTree = "<group>"; };
+		CB1772E004CE747D35C7073A /* ViewerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerModel.swift; sourceTree = "<group>"; };
+		CB4EB2F507DC075DF816D95F /* NodeCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeCatalog.swift; sourceTree = "<group>"; };
+		CBD2DC8A174D7935C3ACF0CA /* NodeIncoming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeIncoming.swift; sourceTree = "<group>"; };
+		CD31E5086FBA5DA08669FEE6 /* WorkflowHomeContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowHomeContent.swift; sourceTree = "<group>"; };
+		CEAB35667540D32FEA2F3FCA /* PortalReveal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalReveal.swift; sourceTree = "<group>"; };
+		CFA1D56466F4CCBCF274927A /* ComfyRunFault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyRunFault.swift; sourceTree = "<group>"; };
+		D158245EAF0BA137C594C18D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D1AF0B93A5F17F529638B126 /* NodeMediaPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeMediaPreview.swift; sourceTree = "<group>"; };
+		D1C4BBB6F8702633934B336A /* PortalCaret.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalCaret.swift; sourceTree = "<group>"; };
+		D25DC8C5B00B79CF1055CAC0 /* NodeSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeSummary.swift; sourceTree = "<group>"; };
+		D2A0942651CD22493AE480B8 /* NodePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodePage.swift; sourceTree = "<group>"; };
+		D331C288EE58C532BD6E7898 /* video-01-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "video-01-light.jpg"; sourceTree = "<group>"; };
+		D35114B006A6C40F8A4C0FC7 /* audio-01-dark.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "audio-01-dark.jpg"; sourceTree = "<group>"; };
+		D46D320C503DD9FA9A09EFBD /* AppStore+AgentTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+AgentTools.swift"; sourceTree = "<group>"; };
+		D80257AEC20807B1624C82F9 /* PortalDocsBundle.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = PortalDocsBundle.json; sourceTree = "<group>"; };
+		D8698D080AEE8D2399D62E8E /* PortalVideoCover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalVideoCover.swift; sourceTree = "<group>"; };
+		D8AF64F3B85DA3634F801BC0 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		D8F930B340D61BCBBACDBDCB /* SettingsInfoSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsInfoSheet.swift; sourceTree = "<group>"; };
+		D9471005EAE9CA7B8B3D63E5 /* NodePart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodePart.swift; sourceTree = "<group>"; };
+		D9B224BBE86CD50F575C6C34 /* RunStagePicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunStagePicture.swift; sourceTree = "<group>"; };
+		DC46390D587234D632524520 /* PortalDockForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalDockForm.swift; sourceTree = "<group>"; };
+		DC6DCC1C2B70E50A24C5359B /* ComfyPortalNodeControlsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalNodeControlsTests.swift; sourceTree = "<group>"; };
+		DCE8D62C920B73360410CC5A /* ServerForm.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerForm.swift; sourceTree = "<group>"; };
+		DCEE9CEA090E46B3E3E8005E /* expo-1.0.6.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "expo-1.0.6.json"; sourceTree = "<group>"; };
+		DD5AC4DA641D4C5F94074EC7 /* PromptKeys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptKeys.swift; sourceTree = "<group>"; };
+		DDCB4B8D69E2EE55B53CC44D /* PortalShellTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalShellTab.swift; sourceTree = "<group>"; };
+		DF2071F474ABE2F472F5B9A1 /* PortalRemoval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalRemoval.swift; sourceTree = "<group>"; };
+		DFF9BAEE5769ECE56EA7F9B8 /* RunStageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunStageModel.swift; sourceTree = "<group>"; };
+		E0515C4DED38BA9C9392C775 /* ProviderDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderDraft.swift; sourceTree = "<group>"; };
+		E09970F8FA0F3EA1DF073624 /* NodeServerFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeServerFiles.swift; sourceTree = "<group>"; };
+		E105730DB47B7D62D8224352 /* PortalChips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalChips.swift; sourceTree = "<group>"; };
+		E1065F2FD0D0EC2D2FC27F08 /* PlaybackSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackSession.swift; sourceTree = "<group>"; };
+		E11971C61EF754765450FAC8 /* NumberScale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberScale.swift; sourceTree = "<group>"; };
+		E16453564148BE720666C52E /* audio-01-light.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "audio-01-light.jpg"; sourceTree = "<group>"; };
+		E3759E938CF85346AAF46D0D /* PortalLoraStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalLoraStack.swift; sourceTree = "<group>"; };
+		E3E7BD4F44567851B139B3BF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E4233FE72A2A43CB5A284DD8 /* ServersSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServersSheet.swift; sourceTree = "<group>"; };
+		E5B82052E268C2F7C98BD77B /* PromptField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptField.swift; sourceTree = "<group>"; };
+		E6FA580030ADE80ECD4F8FDA /* NumberCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberCells.swift; sourceTree = "<group>"; };
+		E93DF78AB96DC2991EDD0A31 /* PortalRunPresentationSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalRunPresentationSupport.swift; sourceTree = "<group>"; };
+		E984E53075104B5F63D0E711 /* PortalConnectionStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalConnectionStatus.swift; sourceTree = "<group>"; };
+		EA2758D2CC2DA2F2A7ED7A77 /* AgentAttachmentImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentAttachmentImport.swift; sourceTree = "<group>"; };
+		EAEDFD3CD99FF14793646BA0 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		EC03F9DDC42E20B54E9F047D /* ComfyPortalServerAssetsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalServerAssetsTests.swift; sourceTree = "<group>"; };
+		ECBCF57F472537621CC891C7 /* WorkflowLiveBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkflowLiveBadge.swift; sourceTree = "<group>"; };
+		EFF037C78EBDD30D560E7FE8 /* NodeBlocks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeBlocks.swift; sourceTree = "<group>"; };
+		F1AA9922D166FD254025B08E /* NodeTextPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeTextPage.swift; sourceTree = "<group>"; };
+		F1BDCFAF595259A3D7AEE31E /* NodeLoras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeLoras.swift; sourceTree = "<group>"; };
+		F2396C6475DD569AD3D27EA7 /* NodeMore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeMore.swift; sourceTree = "<group>"; };
+		F258AF594922DDB6FC5F98E0 /* ServerFileViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerFileViewer.swift; sourceTree = "<group>"; };
+		F25A41BF1EC848FA0C2A309F /* AgentMessageText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentMessageText.swift; sourceTree = "<group>"; };
+		F323E8C2CF78E00A570FCAB4 /* QueueRows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueueRows.swift; sourceTree = "<group>"; };
+		F3435EABDDA7E39A06ACD63E /* ComfyPortalMicroPolishTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalMicroPolishTests.swift; sourceTree = "<group>"; };
+		F346A08BEB44BB5FACAB502C /* ServerUsage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerUsage.swift; sourceTree = "<group>"; };
+		F393C326DD996E549E07FAA5 /* ComfyPortalCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalCoreTests.swift; sourceTree = "<group>"; };
+		F3DF4DA3EE5A848F9BD24677 /* AgentToolkit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentToolkit.swift; sourceTree = "<group>"; };
+		F6156058A56788D349B1709C /* PortalCoverKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalCoverKind.swift; sourceTree = "<group>"; };
+		F6438FA07C15E2CB0112E178 /* NodeControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeControl.swift; sourceTree = "<group>"; };
+		F6AB830D83FF60856C57069B /* PortalSingleConversation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalSingleConversation.swift; sourceTree = "<group>"; };
+		F6CE4D37174284855AC2D9CA /* ComfyPortalServerMergeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalServerMergeTests.swift; sourceTree = "<group>"; };
+		F79CC4F7052354B4C6F65544 /* PortalServerPulse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalServerPulse.swift; sourceTree = "<group>"; };
+		F85E5E3401754119709C3B1C /* NodeBench.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeBench.swift; sourceTree = "<group>"; };
+		F8E4C2A961724027C1DDBF09 /* PortalSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalSearch.swift; sourceTree = "<group>"; };
+		F9798ABFA54805CF94987A76 /* PortalProgressEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalProgressEngine.swift; sourceTree = "<group>"; };
+		FB169A3E2FADF4E5E828CD63 /* AgentAttachmentStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentAttachmentStrip.swift; sourceTree = "<group>"; };
+		FBBE46D58BD1B5FF4526CD23 /* AppStore+ConnectionHealth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+ConnectionHealth.swift"; sourceTree = "<group>"; };
+		FCD78C48F0084B3935306717 /* Viewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Viewer.swift; sourceTree = "<group>"; };
+		FCE81E4A04EEACF80C1E2619 /* StarterTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarterTemplate.swift; sourceTree = "<group>"; };
+		FE5CF9489C8F22B946A8B525 /* RunEdits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunEdits.swift; sourceTree = "<group>"; };
+		FE6599189C3D1D11BFF62CA2 /* AppStore+AgentToolsMore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppStore+AgentToolsMore.swift"; sourceTree = "<group>"; };
+		FF4A22AE9303B9D3CF8069C4 /* PortalDocuments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalDocuments.swift; sourceTree = "<group>"; };
+		FF503EAA93C011AF462E9E72 /* ComfyPortalNavigationStackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComfyPortalNavigationStackTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8E49929E5E160ABE96F21F81 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EB12D92726E84683E3272259 /* SentrySPM in Frameworks */,
+				D317F9BF7A8989CFD9D18108 /* NIOSSH in Frameworks */,
+				B1D2081D938793F4392489DC /* NIOPosix in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		04EF3C630B5D8F94D0FE987B /* Icons */ = {
+			isa = PBXGroup;
+			children = (
+				33C70D3F6B9BB21F58BDC817 /* PortalGlyph.swift */,
+				7EF208A897BAA963F58FCB8F /* PortalGlyphPaths.swift */,
+				500F89EE21C30118856AE72D /* PortalIcon.swift */,
+			);
+			path = Icons;
+			sourceTree = "<group>";
+		};
+		0952081C3CAC37EFB27CBEF1 /* Generate */ = {
+			isa = PBXGroup;
+			children = (
+				2DBE8CD2D153D3B2F083D578 /* RunGenerateButton.swift */,
+				C60F4108655E391E17464ACE /* RunGeneration.swift */,
+				7FFE642FB9D4F4E87390CDF4 /* RunProgress.swift */,
+				776443069CD390C4FF279B61 /* RunProgressBars.swift */,
+			);
+			path = Generate;
+			sourceTree = "<group>";
+		};
+		0A1C89F4ABA0FBD46118BB79 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3D4DAEC3F9A3A101E1B9FE83 /* ComfyPortal.app */,
+				C29053C4DC02B1C24E2D5DEA /* ComfyPortalShareExtension.appex */,
+				C56DDF5105AC08DE0EA3FF1C /* ComfyPortalTests.xctest */,
+				511F607BA9A53A0877A574D0 /* ComfyPortalUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0EBA36C80253665B63C197ED /* DefaultCovers */ = {
+			isa = PBXGroup;
+			children = (
+				D35114B006A6C40F8A4C0FC7 /* audio-01-dark.jpg */,
+				E16453564148BE720666C52E /* audio-01-light.jpg */,
+				AB03A8EA5F9BA7289793E6F0 /* audio-02-dark.jpg */,
+				70F9B4B74903CECC5F2AF8D1 /* audio-02-light.jpg */,
+				B8DDA658DFB82334CCA3A7FF /* general-01-dark.jpg */,
+				4E257A8F4C2EC50FC8C78964 /* general-01-light.jpg */,
+				C98FDC13CF3257D5C2122C90 /* general-02-dark.jpg */,
+				0F976569A60B46EEFEDAA640 /* general-02-light.jpg */,
+				6EA96AC73705777A7660965B /* image-01-dark.jpg */,
+				273862AC8D4B61D76CD0AD04 /* image-01-light.jpg */,
+				0E3526537567AB3A1557F5EF /* image-02-dark.jpg */,
+				0062DE80CECF26ED72A2AE2D /* image-02-light.jpg */,
+				41FF48F66F57622936D733ED /* image-03-dark.jpg */,
+				573F15A6367FE6F2CF8FFD2F /* image-03-light.jpg */,
+				AB83F84BAA574393EA61D9EC /* image-04-dark.jpg */,
+				0E890E73D007172A073FE0C2 /* image-04-light.jpg */,
+				28C0144E30C672C9469375FC /* upscale-01-dark.jpg */,
+				AC454378D696E50B0F637C96 /* upscale-01-light.jpg */,
+				91AD1B6F0F8176C934363B53 /* upscale-02-dark.jpg */,
+				6C6EFE65272B80E11837D22C /* upscale-02-light.jpg */,
+				C6711A68994B3B4060794A8E /* video-01-dark.jpg */,
+				D331C288EE58C532BD6E7898 /* video-01-light.jpg */,
+				C62F931ECECD62D844AF0E74 /* video-02-dark.jpg */,
+				A1FEF1E6C5BD3DAB8CE6EEC5 /* video-02-light.jpg */,
+			);
+			path = DefaultCovers;
+			sourceTree = "<group>";
+		};
+		190868EDDDD7419524364218 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				485309D8CEF594E57E9E82A3 /* ComfyPortalApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1A04194AD8DFB8E4E32768D0 /* Fixtures */ = {
+			isa = PBXGroup;
+			children = (
+				DCEE9CEA090E46B3E3E8005E /* expo-1.0.6.json */,
+				4EE8233F578FB0A3F875DDDD /* expo-1.1.0.json */,
+				100E3AEE4093A9FA5D21314E /* expo-internal.json */,
+			);
+			path = Fixtures;
+			sourceTree = "<group>";
+		};
+		1DBA38C7064AB55B9F173761 /* Artwork */ = {
+			isa = PBXGroup;
+			children = (
+				F6156058A56788D349B1709C /* PortalCoverKind.swift */,
+				3DF1BAB1CCDCAD5B85E2E448 /* PortalCovers.swift */,
+				69F31F311C6A812AEBA40CFD /* PortalDefaultCovers.swift */,
+				3C29B21F2FB06A0122423A92 /* PortalImageCache.swift */,
+				B805E9A6F337CE6127802780 /* PortalMediaAspect.swift */,
+				D8698D080AEE8D2399D62E8E /* PortalVideoCover.swift */,
+			);
+			path = Artwork;
+			sourceTree = "<group>";
+		};
+		1E33C47EEB341D11BB57C7D7 /* Agent */ = {
+			isa = PBXGroup;
+			children = (
+				2F33206CCE048EAEAA6D7EF4 /* AgentService.swift */,
+				F3DF4DA3EE5A848F9BD24677 /* AgentToolkit.swift */,
+				606D1C772D0C5CC38F548026 /* AgentWorkflowEdit.swift */,
+			);
+			path = Agent;
+			sourceTree = "<group>";
+		};
+		2713D2D4F806D5017134D6F0 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				BBFDF555B2A4A5918AAA9177 /* AppStore.swift */,
+				5F864B1E70E1C44475FE6F9A /* AppStore+Agent.swift */,
+				18DF9E135260FDF87019FE50 /* AppStore+AgentConsent.swift */,
+				3166C19F78BDF0F10487EA43 /* AppStore+AgentFollowUps.swift */,
+				4A6FAD8036A1B7318BD0334A /* AppStore+AgentMachine.swift */,
+				686EEEC5BA810D98A8192F1E /* AppStore+AgentRemote.swift */,
+				D46D320C503DD9FA9A09EFBD /* AppStore+AgentTools.swift */,
+				FE6599189C3D1D11BFF62CA2 /* AppStore+AgentToolsMore.swift */,
+				FBBE46D58BD1B5FF4526CD23 /* AppStore+ConnectionHealth.swift */,
+				334A9D5CC5A4C71C35CAEA04 /* AppStore+ExecutionAndGallery.swift */,
+				35F011170D2180AB113294E7 /* AppStore+ExpoImport.swift */,
+				073ADF6460E2435D64B8CFE0 /* AppStore+HaloQueue.swift */,
+				327AACE5C4B22A6D16143488 /* AppStore+MediaAndQuickAction.swift */,
+				CA92E47CEF2E158277D190C6 /* AppStore+ServerAssets.swift */,
+				47BE35B3EAE5112A02637AFB /* AppStore+Servers.swift */,
+				7FEA9B7FB90F4B3126B053CB /* AppStore+ServerWorkflowSync.swift */,
+				9184D8CD98A49D9C318F3A5C /* AppStore+Workflows.swift */,
+				3DAEA36C1EBDBCCB306199C4 /* PortalServerMerge.swift */,
+				F6AB830D83FF60856C57069B /* PortalSingleConversation.swift */,
+				89217AF12200F6B11E0EDDBE /* WorkflowArrivals.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		29491E539128578A57FBFE84 /* Viewer */ = {
+			isa = PBXGroup;
+			children = (
+				4FE7298278D11D835638D0D7 /* InputViewer.swift */,
+				960A36E8DB936E6A02273B0F /* TilePlaces.swift */,
+				FCD78C48F0084B3935306717 /* Viewer.swift */,
+				2E66237ADAB1E2D16C6FD13D /* ViewerCanvas.swift */,
+				A2796C534FDA637EDE019230 /* ViewerLayout.swift */,
+				CB1772E004CE747D35C7073A /* ViewerModel.swift */,
+				2B38FF014D45871828016BDC /* ViewerPlayback.swift */,
+				01E4085450AD9965200F7E19 /* WorkFacts.swift */,
+				9579BAE528AFDB6FF1866022 /* WorkSettingsSheet.swift */,
+				3A5EA48F2A9421144EBA74A0 /* WorkViewer.swift */,
+			);
+			path = Viewer;
+			sourceTree = "<group>";
+		};
+		2B30FB9D75C18A1B6FEBAA7F /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				2CA06A1880BB5BBF3B4BC76E /* LibraryPickerSheet.swift */,
+				CAF114D440EE1ADCFD4C0EEA /* NodeMediaImport.swift */,
+				7D270F977DDB6FDDFC3CB43A /* NodeMediaPicker.swift */,
+				D1AF0B93A5F17F529638B126 /* NodeMediaPreview.swift */,
+				E09970F8FA0F3EA1DF073624 /* NodeServerFiles.swift */,
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		307ED37811F847A9C3717478 /* Light */ = {
+			isa = PBXGroup;
+			children = (
+				432CD56A4AA65F6DEE7AF0E2 /* PortalHalo.swift */,
+				B7B10E9B847D33D4FBD4C4E4 /* PortalPalette.swift */,
+			);
+			path = Light;
+			sourceTree = "<group>";
+		};
+		42CB3EB8D5FBC0964B24D255 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				AF1424B561E333BDF45BC388 /* ExpoImport.swift */,
+				BE01FDCB5247678AF5353523 /* ExpoStorage.swift */,
+				29B0678782C184930BBAC4EB /* PortalPersistence.swift */,
+				23F2C7AB4CA0CC7152143930 /* ShareHandoffStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		47902BEC7174260A345CF3A9 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				B5E86A5C2D8B5367619B18A6 /* HiddenWorkflowsView.swift */,
+				17414B6F3436C15C0ADB0D84 /* LibraryFilters.swift */,
+				5FD82D7557F2ED18CEFCF2AC /* WorkflowCover.swift */,
+				CD31E5086FBA5DA08669FEE6 /* WorkflowHomeContent.swift */,
+				ECBCF57F472537621CC891C7 /* WorkflowLiveBadge.swift */,
+				1F5AB76830545E33E1DD945B /* WorkflowMenus.swift */,
+				2EB19697A6FF412BB27A8848 /* WorkflowRow.swift */,
+				B67AA44764277F0FA53FC40A /* WorkflowsPage.swift */,
+				0D823B39F2A2F482FC326EFB /* WorkspaceLibraryView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		4CA471799AE47128269ACB15 /* Dock */ = {
+			isa = PBXGroup;
+			children = (
+				40AF3A0203BE68E42DA9F8C3 /* PortalDock.swift */,
+				1B84241CAD81FB85017E366C /* PortalDockDrop.swift */,
+				DC46390D587234D632524520 /* PortalDockForm.swift */,
+				51139168BE5B55C3414219BA /* PortalDockModel.swift */,
+				340C3885A08FC01DF6A3ABD9 /* PortalDockTabs.swift */,
+			);
+			path = Dock;
+			sourceTree = "<group>";
+		};
+		54FD98038305905597067CD8 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				53F6193231E9928BFB5A1353 /* PortalMediaAndQuickActionModels.swift */,
+				446BE77E6FD94D23A78C5F0B /* PortalModels.swift */,
+				F346A08BEB44BB5FACAB502C /* ServerUsage.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		56576F25ADCC800C877B0348 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				F489169FAA6DE90EF90A0AA2 /* Agent */,
+				D9A885A25339CD4E5660D9EA /* Assets */,
+				D49466FE17FA8FEE640CDA13 /* Gallery */,
+				47902BEC7174260A345CF3A9 /* Home */,
+				EA3E762D0D408CB5EC7BD61D /* Intro */,
+				5F8456184E06513D36159312 /* Queue */,
+				FD1D99E7B1F14737C698D23A /* Root */,
+				8A49EA51603DD616395A4160 /* Run */,
+				E9B058417A3C0D343AFE9D34 /* Servers */,
+				DA9103904B1672A2235F2440 /* Settings */,
+				D948EE0A818CA3474A8AEF96 /* Share */,
+				29491E539128578A57FBFE84 /* Viewer */,
+				A0C6947A974C65C06B37DC8A /* WorkflowImport */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		5F8456184E06513D36159312 /* Queue */ = {
+			isa = PBXGroup;
+			children = (
+				C23B796014C36720555A4B8D /* JobRecoveryButton.swift */,
+				F323E8C2CF78E00A570FCAB4 /* QueueRows.swift */,
+				A766B7601E315E4335941CD3 /* QueueRunHistory.swift */,
+				3DA267BF628E4B6586DB40BB /* QueueSheet.swift */,
+			);
+			path = Queue;
+			sourceTree = "<group>";
+		};
+		62E1BA4AC9B03ED439CAAA75 /* ComfyPortalTests */ = {
+			isa = PBXGroup;
+			children = (
+				B32EDA3DE2A784BCEEEA0CF3 /* ComfyPortalAgentConsentTests.swift */,
+				7BDB3B0B3E5EB7888B5642E8 /* ComfyPortalAgentRemoteTests.swift */,
+				96E1918C916CC6FD20C190C9 /* ComfyPortalAgentToolsTests.swift */,
+				463534AF1A6C156396CBA1B7 /* ComfyPortalAgentTurnTests.swift */,
+				98A6FAEF6C48240DCB4A94B9 /* ComfyPortalComposerTests.swift */,
+				48309485191B5159DA66A87F /* ComfyPortalConversationTests.swift */,
+				F393C326DD996E549E07FAA5 /* ComfyPortalCoreTests.swift */,
+				BC294CE93BDBB314E4CACA68 /* ComfyPortalDefaultCoverTests.swift */,
+				1BCE7CAFCAEF75A57CFDB2A1 /* ComfyPortalEnvironmentVariablesTests.swift */,
+				82B79D1F080583668AB14AFC /* ComfyPortalExpoImportTests.swift */,
+				22A72F614D54F4234BAA8E7C /* ComfyPortalFormsAndUndoTests.swift */,
+				80748A1A598225C0114D8C75 /* ComfyPortalGalleryViewerTests.swift */,
+				31DD41D1AEB8D84F5D1581BE /* ComfyPortalGenerateTests.swift */,
+				25E50E4AEA8AE0FFC7A1194D /* ComfyPortalHaloFoundationTests.swift */,
+				3D1ABDC6B8FCE330DCFD445B /* ComfyPortalImageCacheTests.swift */,
+				1617BAE8B8EBF9979BBF4616 /* ComfyPortalIntegrationTests.swift */,
+				9DAFB1DFD7D173FC378F660F /* ComfyPortalIntroTests.swift */,
+				C503B1EDA46BFF5D4EF5814D /* ComfyPortalIOSStandardsTests.swift */,
+				3DB209A12DBEAB71557190A9 /* ComfyPortalLiftTests.swift */,
+				A3B095620D1498B46B8E651C /* ComfyPortalListRowTests.swift */,
+				5FC2E8016D9C033AFFEBE087 /* ComfyPortalMediaAndQuickActionTests.swift */,
+				F3435EABDDA7E39A06ACD63E /* ComfyPortalMicroPolishTests.swift */,
+				FF503EAA93C011AF462E9E72 /* ComfyPortalNavigationStackTests.swift */,
+				833DF434B474E01545335BA9 /* ComfyPortalNodeCatalogTests.swift */,
+				DC6DCC1C2B70E50A24C5359B /* ComfyPortalNodeControlsTests.swift */,
+				C8D1499F244D1BC1BB6A9D19 /* ComfyPortalNodeFidelityTests.swift */,
+				04B8664D8969B18463A7C42D /* ComfyPortalNodeViewsTests.swift */,
+				BD08C94F3326785BD54897F3 /* ComfyPortalOverlapTests.swift */,
+				98CA6238108733DF7BD086F9 /* ComfyPortalPageDeckTests.swift */,
+				05783DDA09746ADF8778C2B8 /* ComfyPortalProgressFidelityTests.swift */,
+				6FE6FA86684B73EBED0CD238 /* ComfyPortalPromptIDTests.swift */,
+				98073C8DF4AE784D2D51787D /* ComfyPortalRefreshCancellationTests.swift */,
+				A15C472F877A78004B40697D /* ComfyPortalRouteAPolishedTests.swift */,
+				10F5A645360F672ADD075096 /* ComfyPortalSecurityAndFlowTests.swift */,
+				EC03F9DDC42E20B54E9F047D /* ComfyPortalServerAssetsTests.swift */,
+				F6CE4D37174284855AC2D9CA /* ComfyPortalServerMergeTests.swift */,
+				9DC46FE62072CE7A8B9557FD /* ComfyPortalShellTests.swift */,
+				C6DAA47ACD4B201A668F0321 /* ComfyPortalSingleConversationTests.swift */,
+				C0FD87060482AA52AF960CB3 /* ComfyPortalTabPerformanceTests.swift */,
+				78E6EAFEA26F6027CFAB6F27 /* ComfyPortalTextViewSyncTests.swift */,
+				42308DC319C420FF3966319C /* ComfyPortalVideoCoverTests.swift */,
+				9F00E20875169C159A235E60 /* ComfyPortalViewerReturnTests.swift */,
+				7C076C4A5B749480859AACCD /* ComfyPortalViewerTests.swift */,
+				1A76B65A5CDE044D76D2D32C /* ComfyPortalWorkspaceAssetsViewTests.swift */,
+				A5BFF91674530650B0C3AAB1 /* LiveServerTests.swift */,
+				85BB28A58CAA0CC45BC92D32 /* NestedChoiceTests.swift */,
+				512360DC9FF95F3C449C2C24 /* RunFaultTests.swift */,
+				96124DDD22B8D3C82CBDBB43 /* RunResultTests.swift */,
+				1A04194AD8DFB8E4E32768D0 /* Fixtures */,
+			);
+			path = ComfyPortalTests;
+			sourceTree = "<group>";
+		};
+		65E7A8C2DDB7ED267ADDCF76 /* Secrets */ = {
+			isa = PBXGroup;
+			children = (
+				EAEDFD3CD99FF14793646BA0 /* KeychainStore.swift */,
+				BD72B3C4FAD2293C41024775 /* PortalEnvironmentVariables.swift */,
+			);
+			path = Secrets;
+			sourceTree = "<group>";
+		};
+		673A1061806127FDB5794D80 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9C096CE88E17074F10DA5A91 /* AppIcon.icon */,
+				D158245EAF0BA137C594C18D /* Assets.xcassets */,
+				805B6B88B314BD0CB0B4BDCA /* NodeCatalog.json */,
+				418B3482110888768F2B1BB9 /* PortalAccent.xcassets */,
+				D80257AEC20807B1624C82F9 /* PortalDocsBundle.json */,
+				E3E7BD4F44567851B139B3BF /* PrivacyInfo.xcprivacy */,
+				0EBA36C80253665B63C197ED /* DefaultCovers */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		6C7CC9FFF4B15C6CCCE2B6DB /* Comfy */ = {
+			isa = PBXGroup;
+			children = (
+				9C0FF4A730EAF20247131A3D /* AudioPreviewService.swift */,
+				7CADC6A8CA8A0AEAF99A51CA /* ComfyAPIClient.swift */,
+				0E95B02095CBBBA24881D136 /* ComfyAPIClient+Agent.swift */,
+				BC120B787F7CD8F780156A63 /* ComfyAPIClient+MediaAndModels.swift */,
+				3E5D8280A7FEDFFFE47CFA44 /* ComfyAPIClient+ServerAssets.swift */,
+				69286AE926FEA6EA79D3D173 /* ComfyPreviewFrame.swift */,
+				CFA1D56466F4CCBCF274927A /* ComfyRunFault.swift */,
+				3D559C13C142019ED5133901 /* ComfyWorkflowParser.swift */,
+				CB4EB2F507DC075DF816D95F /* NodeCatalog.swift */,
+				5113912B94832D13964EC445 /* NodeDimensionRules.swift */,
+				58C2C73439321C0EB9CE1BDA /* NodeMediaHelpers.swift */,
+				46B13B2F52E4009797575D56 /* NumberControlRules.swift */,
+				E1065F2FD0D0EC2D2FC27F08 /* PlaybackSession.swift */,
+				E3759E938CF85346AAF46D0D /* PortalLoraStack.swift */,
+				3884899F98F63454C7120B5A /* PortalMediaSize.swift */,
+				A98563C1380BD2EEF6D6CD3C /* PortalNodeEngines.swift */,
+				F9798ABFA54805CF94987A76 /* PortalProgressEngine.swift */,
+				81739AB4017C59003A9FA57A /* PortalPromptID.swift */,
+				90DCF47F9283F1726E9C8F13 /* ServerSchemeResolver.swift */,
+			);
+			path = Comfy;
+			sourceTree = "<group>";
+		};
+		77C8C1E22D15646B5D41F931 /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				1C4447B70A5A50197D0A0B40 /* PrivacyInfo.xcprivacy */,
+				D8AF64F3B85DA3634F801BC0 /* ShareViewController.swift */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
+		7A1BE0D64E91580285342842 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				62E1BA4AC9B03ED439CAAA75 /* ComfyPortalTests */,
+				8D4BC1DB122A1E5A3B5A30A0 /* ComfyPortalUITests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		7FEAB5F21FAD6A0798884713 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				1DBA38C7064AB55B9F173761 /* Artwork */,
+				F99A3F9AEE9EF3C2E5AEFD42 /* Components */,
+				E18DE6A85A319421FDD4CFDE /* Glass */,
+				04EF3C630B5D8F94D0FE987B /* Icons */,
+				307ED37811F847A9C3717478 /* Light */,
+				A1C2A3FB4B680F616B074CA5 /* System */,
+				B522FBF361257A191146B1DD /* Theme */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		8A49EA51603DD616395A4160 /* Run */ = {
+			isa = PBXGroup;
+			children = (
+				682AF1D8D8D75C279DD25C0F /* ModelPickerSheet.swift */,
+				10347D2339F47E43A45CDD96 /* RunDesk.swift */,
+				C511C592867607F85E0A8AE3 /* RunHistoryView.swift */,
+				07B0C42F23BA9FB7EC2DFA6C /* RunNotices.swift */,
+				344F9CF12985BBFEA0B69E09 /* RunPage.swift */,
+				995EE6C8E2781AEED7E5098B /* RunPinnedNodes.swift */,
+				5289C723D6C6C0D534C7EAA6 /* RunRules.swift */,
+				0952081C3CAC37EFB27CBEF1 /* Generate */,
+				2B30FB9D75C18A1B6FEBAA7F /* Media */,
+				C546E094A80B20774E2DA410 /* Nodes */,
+				C752E42CDAD69EBED2BACCB3 /* Stage */,
+			);
+			path = Run;
+			sourceTree = "<group>";
+		};
+		8D4BC1DB122A1E5A3B5A30A0 /* ComfyPortalUITests */ = {
+			isa = PBXGroup;
+			children = (
+				985A097F0FAFA2A640324BD1 /* ComfyPortalMainlineUITests.swift */,
+			);
+			path = ComfyPortalUITests;
+			sourceTree = "<group>";
+		};
+		8DEBCDB4DA225E9815E112C1 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				1E33C47EEB341D11BB57C7D7 /* Agent */,
+				6C7CC9FFF4B15C6CCCE2B6DB /* Comfy */,
+				54FD98038305905597067CD8 /* Models */,
+				E60CAF526C436118D279DE78 /* Remote */,
+				65E7A8C2DDB7ED267ADDCF76 /* Secrets */,
+				42CB3EB8D5FBC0964B24D255 /* Storage */,
+				2713D2D4F806D5017134D6F0 /* Store */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		A0C6947A974C65C06B37DC8A /* WorkflowImport */ = {
+			isa = PBXGroup;
+			children = (
+				2F2FCF8B894DA161C270DBD4 /* AddWorkflow.swift */,
+				FCE81E4A04EEACF80C1E2619 /* StarterTemplate.swift */,
+				36DCA8E7CBBA1D4A26E7B5F7 /* WorkflowForm.swift */,
+				A03606952394763C45D0E6C4 /* WorkflowHistoryPage.swift */,
+				7866DA798C527156B1114861 /* WorkflowInspection.swift */,
+			);
+			path = WorkflowImport;
+			sourceTree = "<group>";
+		};
+		A1C2A3FB4B680F616B074CA5 /* System */ = {
+			isa = PBXGroup;
+			children = (
+				D1C4BBB6F8702633934B336A /* PortalCaret.swift */,
+				8C5F43E7F8D2EADF787C5D9D /* PortalKeyboard.swift */,
+				A7E3B77365D691BBB75B02B4 /* PortalLift.swift */,
+				55F6D02AE69CAC60870DDB59 /* PortalPan.swift */,
+				BCEE25008BC01FEC8827D094 /* PortalScrollRest.swift */,
+				1F4366E78344E9C4129FAC2F /* PortalSpringValue.swift */,
+				43647EAB7A2D10D2886A3A6E /* PortalSystemBehaviors.swift */,
+			);
+			path = System;
+			sourceTree = "<group>";
+		};
+		A64B2F979F643FD93D9E3DD8 = {
+			isa = PBXGroup;
+			children = (
+				673A1061806127FDB5794D80 /* Resources */,
+				77C8C1E22D15646B5D41F931 /* ShareExtension */,
+				DA1E28712C79A49234A777EA /* Sources */,
+				7A1BE0D64E91580285342842 /* Tests */,
+				0A1C89F4ABA0FBD46118BB79 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B522FBF361257A191146B1DD /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				85863FAF245D30ADE3AB3503 /* PortalMotion.swift */,
+				C99E959D6CD065354F60BAE7 /* PortalTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		C546E094A80B20774E2DA410 /* Nodes */ = {
+			isa = PBXGroup;
+			children = (
+				F85E5E3401754119709C3B1C /* NodeBench.swift */,
+				EFF037C78EBDD30D560E7FE8 /* NodeBlocks.swift */,
+				36F745BDBCCE05DF4A6C19FF /* NodeChoiceSheet.swift */,
+				F6438FA07C15E2CB0112E178 /* NodeControl.swift */,
+				9BE072271CB5F1F39469563F /* NodeDesk.swift */,
+				A639F8B642F5A67F3C2FD0C0 /* NodeEntry.swift */,
+				8CC00B9E92ABAD0C38D395FA /* NodeFace.swift */,
+				19420339B662C1AA268E07CB /* NodeFiles.swift */,
+				CBD2DC8A174D7935C3ACF0CA /* NodeIncoming.swift */,
+				F1BDCFAF595259A3D7AEE31E /* NodeLoras.swift */,
+				C77EE01530C9B605767D6E34 /* NodeMediaLoader.swift */,
+				2502F1449110E6BB909F79E8 /* NodeModelCatalog.swift */,
+				F2396C6475DD569AD3D27EA7 /* NodeMore.swift */,
+				0DB3A9E7737C1FE2762E348F /* NodeNames.swift */,
+				D2A0942651CD22493AE480B8 /* NodePage.swift */,
+				D9471005EAE9CA7B8B3D63E5 /* NodePart.swift */,
+				1EB525F4AE055E511AE8A46C /* NodePrompt.swift */,
+				539F4FAD5D6EA656ABC8F971 /* NodeRow.swift */,
+				8128F4BB2214E03B81195F9B /* NodeSeedColor.swift */,
+				9EF9A13593983D8BE362F852 /* NodeSize.swift */,
+				483AB6D7BE51A0ABC4277126 /* NodesSheet.swift */,
+				D25DC8C5B00B79CF1055CAC0 /* NodeSummary.swift */,
+				F1AA9922D166FD254025B08E /* NodeTextPage.swift */,
+				E6FA580030ADE80ECD4F8FDA /* NumberCells.swift */,
+				48F64762B40A64ADD04426D1 /* NumberDial.swift */,
+				11ECB779F7C1C3669704797F /* NumberRuler.swift */,
+				E11971C61EF754765450FAC8 /* NumberScale.swift */,
+				E5B82052E268C2F7C98BD77B /* PromptField.swift */,
+				DD5AC4DA641D4C5F94074EC7 /* PromptKeys.swift */,
+				FE5CF9489C8F22B946A8B525 /* RunEdits.swift */,
+				8C2E515134AC30016E877D1F /* RunNodeDirectory.swift */,
+			);
+			path = Nodes;
+			sourceTree = "<group>";
+		};
+		C752E42CDAD69EBED2BACCB3 /* Stage */ = {
+			isa = PBXGroup;
+			children = (
+				0CEE51D7C1A1118DDBDA3243 /* RunStage.swift */,
+				34E5C368553AC5F9D55D4E8D /* RunStageLayout.swift */,
+				DFF9BAEE5769ECE56EA7F9B8 /* RunStageModel.swift */,
+				D9B224BBE86CD50F575C6C34 /* RunStagePicture.swift */,
+			);
+			path = Stage;
+			sourceTree = "<group>";
+		};
+		D49466FE17FA8FEE640CDA13 /* Gallery */ = {
+			isa = PBXGroup;
+			children = (
+				CA9CC15B853E2D89C7B90494 /* GalleryMediaSupport.swift */,
+				5A97280FA2FF67C122D0EDAC /* GalleryWall.swift */,
+				479C949AAFE05D135EE257C3 /* GeneratedLibraryView.swift */,
+				328BAAF03EA19561AB2C4C2A /* PortalSoundStrip.swift */,
+			);
+			path = Gallery;
+			sourceTree = "<group>";
+		};
+		D948EE0A818CA3474A8AEF96 /* Share */ = {
+			isa = PBXGroup;
+			children = (
+				99F7D8FF608093F9F7A99053 /* SharedFileSheet.swift */,
+			);
+			path = Share;
+			sourceTree = "<group>";
+		};
+		D9A885A25339CD4E5660D9EA /* Assets */ = {
+			isa = PBXGroup;
+			children = (
+				191F17C1A0E53E12C5236FFD /* RenameFileSheet.swift */,
+				F258AF594922DDB6FC5F98E0 /* ServerFileViewer.swift */,
+				1E308CFAA47B048000FB98AB /* WorkspaceAssetsView.swift */,
+			);
+			path = Assets;
+			sourceTree = "<group>";
+		};
+		DA1E28712C79A49234A777EA /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				190868EDDDD7419524364218 /* App */,
+				8DEBCDB4DA225E9815E112C1 /* Core */,
+				7FEAB5F21FAD6A0798884713 /* DesignSystem */,
+				56576F25ADCC800C877B0348 /* Features */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		DA9103904B1672A2235F2440 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				456DD2B7BAE6990B26034A15 /* AboutView.swift */,
+				887B90EED069D6A4191EC44D /* AIProviderSettingsView.swift */,
+				058CED0AFD33A46B4F3FB1AF /* ConnectionGuideView.swift */,
+				918C206EF8BC43B42A7CA758 /* EnvironmentVariablesView.swift */,
+				220E2C53935C69999569ECE1 /* KeysTokensSettingsView.swift */,
+				44E120A117BC184D4524203A /* PortalAppInfo.swift */,
+				FF4A22AE9303B9D3CF8069C4 /* PortalDocuments.swift */,
+				E0515C4DED38BA9C9392C775 /* ProviderDraft.swift */,
+				D8F930B340D61BCBBACDBDCB /* SettingsInfoSheet.swift */,
+				614FA5A8DD50B3857CD1EE3E /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		E18DE6A85A319421FDD4CFDE /* Glass */ = {
+			isa = PBXGroup;
+			children = (
+				9B4D37DADE6CF0ACE396FD11 /* PortalLiquidGlass.swift */,
+			);
+			path = Glass;
+			sourceTree = "<group>";
+		};
+		E60CAF526C436118D279DE78 /* Remote */ = {
+			isa = PBXGroup;
+			children = (
+				8C7AFEC3A5F12591D8A6DF45 /* RemoteScripts.swift */,
+				5D7301DC7C4C2F6DB145C003 /* RemoteShell.swift */,
+				C2539C8C4838A6E44AC67670 /* SSHKeys.swift */,
+				2F843AC60A84B19C478A0DBD /* SSHRemoteShell.swift */,
+				7F04DDF5D69445BE25262348 /* WindowsScripts.swift */,
+			);
+			path = Remote;
+			sourceTree = "<group>";
+		};
+		E9B058417A3C0D343AFE9D34 /* Servers */ = {
+			isa = PBXGroup;
+			children = (
+				DCE8D62C920B73360410CC5A /* ServerForm.swift */,
+				E4233FE72A2A43CB5A284DD8 /* ServersSheet.swift */,
+			);
+			path = Servers;
+			sourceTree = "<group>";
+		};
+		EA3E762D0D408CB5EC7BD61D /* Intro */ = {
+			isa = PBXGroup;
+			children = (
+				C538B39850F45FED211FDDE7 /* IntroScene.swift */,
+				50203F863490323117AAE5A3 /* IntroView.swift */,
+			);
+			path = Intro;
+			sourceTree = "<group>";
+		};
+		F489169FAA6DE90EF90A0AA2 /* Agent */ = {
+			isa = PBXGroup;
+			children = (
+				EA2758D2CC2DA2F2A7ED7A77 /* AgentAttachmentImport.swift */,
+				FB169A3E2FADF4E5E828CD63 /* AgentAttachmentStrip.swift */,
+				A664288922153A8D585B0022 /* AgentChangeCard.swift */,
+				46D393EC54730A03900634B1 /* AgentChangeLines.swift */,
+				3E6C497C9D22999C045F94DA /* AgentComposer.swift */,
+				8852DEDEC25F610E4C7AA599 /* AgentComposerForm.swift */,
+				19C8881160F8A4B6340CC9F1 /* AgentConsentSheet.swift */,
+				2032DF4300AD43BDC44510D8 /* AgentDocument.swift */,
+				AE43D7F38CA56D0C2CE9CA19 /* AgentInk.swift */,
+				F25A41BF1EC848FA0C2A309F /* AgentMessageText.swift */,
+				664CBDA027CC70F8B3AD6017 /* AgentResults.swift */,
+				B13F4D499C5B3F875113DAF6 /* AgentRunView.swift */,
+				03B9574E5BC8A4353DFD66BC /* AgentSteps.swift */,
+				1F25BC1BEBE04EBFCFCCC695 /* AgentTranscript.swift */,
+				9D6C31547D54C02575B6DB0B /* AgentTranscriptItem.swift */,
+				BD3F5C3754EADA942F84F238 /* AgentWaiting.swift */,
+				30C409A6CE28F284518BE888 /* AgentWelcome.swift */,
+				1D495EF4679F67A21DE337BE /* AgentWordChange.swift */,
+				BC43789A39D3B2A3840E3B73 /* CameraPage.swift */,
+				1852874C2E1ABBDBBFC364BC /* WorkspaceAgentView.swift */,
+			);
+			path = Agent;
+			sourceTree = "<group>";
+		};
+		F99A3F9AEE9EF3C2E5AEFD42 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				288B67073FA0CF497CE51CFB /* PortalButtons.swift */,
+				E105730DB47B7D62D8224352 /* PortalChips.swift */,
+				09EC283B39719035D9365698 /* PortalCodeBlock.swift */,
+				C97778A232A1F10D5BD737B0 /* PortalCommitButton.swift */,
+				E984E53075104B5F63D0E711 /* PortalConnectionStatus.swift */,
+				2C557B1AD3FA3758925E399F /* PortalFileTile.swift */,
+				14DA40C5B8018200DE1C108A /* PortalForm.swift */,
+				83E8D578F8FF527A859B98D6 /* PortalList.swift */,
+				B6640A6FCDEEC757C8D65552 /* PortalMarkdown.swift */,
+				39099BB25552C34E03B6B552 /* PortalNotices.swift */,
+				6A84F95597CDF306C6C8D293 /* PortalPasteButton.swift */,
+				C161DB8200B3658A63EC88E3 /* PortalPlate.swift */,
+				03436127867723A8169DD25B /* PortalPullToRefresh.swift */,
+				DF2071F474ABE2F472F5B9A1 /* PortalRemoval.swift */,
+				CEAB35667540D32FEA2F3FCA /* PortalReveal.swift */,
+				F8E4C2A961724027C1DDBF09 /* PortalSearch.swift */,
+				637D01ED94D97E17F8BC695C /* PortalSelection.swift */,
+				F79CC4F7052354B4C6F65544 /* PortalServerPulse.swift */,
+				453508A0C7BB5B8AFC87583F /* PortalServerRack.swift */,
+				A56C91196226C29629F8BBBD /* PortalSheet.swift */,
+				C5D2648D7F6D8B8EB49EEEEF /* PortalStart.swift */,
+				1D627C1CF12D763E01F8A0DB /* PortalSwitch.swift */,
+				1DEE818944C3D0BF2A9324D3 /* PortalTextView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		FD1D99E7B1F14737C698D23A /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				C1963295FB99A2E3C34027F4 /* PortalAppShell.swift */,
+				50E61F36798FA8726FF9DA66 /* PortalFirstServerView.swift */,
+				0655859441E1B9031401AC78 /* PortalFlight.swift */,
+				5D12415F15694786CA9D5362 /* PortalPage.swift */,
+				25286311CDD4E37DE2578C7A /* PortalPageDeck.swift */,
+				C491BCAE1D1907B138B01E9D /* PortalQueueGlyph.swift */,
+				E93DF78AB96DC2991EDD0A31 /* PortalRunPresentationSupport.swift */,
+				DDCB4B8D69E2EE55B53CC44D /* PortalShellTab.swift */,
+				9562066602290444DB3653A1 /* PortalTopBar.swift */,
+				66AD91C5BBF35C4AD9D5F0E9 /* RootContainerView.swift */,
+				4CA471799AE47128269ACB15 /* Dock */,
+			);
+			path = Root;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1AF0B2B64B424EDF5B52C5F0 /* ComfyPortalUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9EB971E6676B7F41009717AA /* Build configuration list for PBXNativeTarget "ComfyPortalUITests" */;
+			buildPhases = (
+				D024D3643A62F30ACBD80177 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				83AF29AE7D4F5DB4670F8E1F /* PBXTargetDependency */,
+			);
+			name = ComfyPortalUITests;
+			packageProductDependencies = (
+			);
+			productName = ComfyPortalUITests;
+			productReference = 511F607BA9A53A0877A574D0 /* ComfyPortalUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		6143FB8AC993AFFFFEF77644 /* ComfyPortal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A6592F797957BF80B68ACFC1 /* Build configuration list for PBXNativeTarget "ComfyPortal" */;
+			buildPhases = (
+				31927F1BD6E9E4A2BAF6692A /* Sources */,
+				86ED942386B69ECAE06324A1 /* Resources */,
+				8E49929E5E160ABE96F21F81 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ComfyPortal;
+			packageProductDependencies = (
+				183C5BB03FA100AE0304A6BF /* SentrySPM */,
+				37BD5FAFFF41A4A3FB65694A /* NIOSSH */,
+				B7687B3965B935D1E09DBA58 /* NIOPosix */,
+			);
+			productName = ComfyPortal;
+			productReference = 3D4DAEC3F9A3A101E1B9FE83 /* ComfyPortal.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6AA1ACFE8313E45FB79F93EF /* ComfyPortalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0D06CA28D1FC4F8811C63173 /* Build configuration list for PBXNativeTarget "ComfyPortalTests" */;
+			buildPhases = (
+				ACA6CC59526887E322FDF9E4 /* Sources */,
+				1083F393E1B1F31C78DCAE4B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D5282565DFAC08B1E2C4E74F /* PBXTargetDependency */,
+			);
+			name = ComfyPortalTests;
+			packageProductDependencies = (
+			);
+			productName = ComfyPortalTests;
+			productReference = C56DDF5105AC08DE0EA3FF1C /* ComfyPortalTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B623C92FF49451F418D61C92 /* ComfyPortalShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 498584B01E5151A567246445 /* Build configuration list for PBXNativeTarget "ComfyPortalShareExtension" */;
+			buildPhases = (
+				D9C369DFB1A5388F6484587B /* Sources */,
+				F5B30872E22F1E8137CF8585 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ComfyPortalShareExtension;
+			packageProductDependencies = (
+			);
+			productName = ComfyPortalShareExtension;
+			productReference = C29053C4DC02B1C24E2D5DEA /* ComfyPortalShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		45048E5EF24B2B07E28F0AF6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					1AF0B2B64B424EDF5B52C5F0 = {
+						DevelopmentTeam = QUVB58SSQ7;
+						ProvisioningStyle = Automatic;
+						TestTargetID = 6143FB8AC993AFFFFEF77644;
+					};
+					6143FB8AC993AFFFFEF77644 = {
+						DevelopmentTeam = QUVB58SSQ7;
+						ProvisioningStyle = Automatic;
+					};
+					6AA1ACFE8313E45FB79F93EF = {
+						DevelopmentTeam = QUVB58SSQ7;
+						ProvisioningStyle = Automatic;
+					};
+					B623C92FF49451F418D61C92 = {
+						DevelopmentTeam = QUVB58SSQ7;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = ED9055F5D75D488FE6CAC26E /* Build configuration list for PBXProject "ComfyPortal" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A64B2F979F643FD93D9E3DD8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				EEDBFEE187477FA9F3676CA0 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+				E481A191A35073E25D5329AC /* XCRemoteSwiftPackageReference "swift-nio" */,
+				A0147B1ECDD24A57B84D7041 /* XCRemoteSwiftPackageReference "swift-nio-ssh" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0A1C89F4ABA0FBD46118BB79 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6143FB8AC993AFFFFEF77644 /* ComfyPortal */,
+				B623C92FF49451F418D61C92 /* ComfyPortalShareExtension */,
+				6AA1ACFE8313E45FB79F93EF /* ComfyPortalTests */,
+				1AF0B2B64B424EDF5B52C5F0 /* ComfyPortalUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1083F393E1B1F31C78DCAE4B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E5E811FB78AC6CD782720DFD /* expo-1.0.6.json in Resources */,
+				25D1B5D7B341EB04308ADACC /* expo-1.1.0.json in Resources */,
+				B096BD49F161F251466DCECB /* expo-internal.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		86ED942386B69ECAE06324A1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D28224C3374CFE140099AB7 /* AppIcon.icon in Resources */,
+				F08770762BEA95D191DC1A33 /* Assets.xcassets in Resources */,
+				AA8CAD995D1AC0408467A89C /* NodeCatalog.json in Resources */,
+				72F5DC388F976843AD1570FC /* PortalAccent.xcassets in Resources */,
+				1246F15438316565ADA56E89 /* PortalDocsBundle.json in Resources */,
+				BD210F71CCA330A6966D3F44 /* PrivacyInfo.xcprivacy in Resources */,
+				4CAC5B846DD88D1F80E53D6A /* audio-01-dark.jpg in Resources */,
+				7CB272A884B8196C7F29B2F1 /* audio-01-light.jpg in Resources */,
+				1D809C6AB3198A36A78C14A7 /* audio-02-dark.jpg in Resources */,
+				72AC15BF919C57A1ECB2C4E2 /* audio-02-light.jpg in Resources */,
+				72EE90AF840D2A800EA6B78C /* general-01-dark.jpg in Resources */,
+				B83AC73C8343744EFF36FCEB /* general-01-light.jpg in Resources */,
+				AB997DF10A302D7268A07637 /* general-02-dark.jpg in Resources */,
+				04980E4BE31BB2F04E9BA1CC /* general-02-light.jpg in Resources */,
+				AC2BEEB633941B2D613387E1 /* image-01-dark.jpg in Resources */,
+				37AD76004F172EBF6C724C77 /* image-01-light.jpg in Resources */,
+				A0058A6FE7519C4140BDC3E8 /* image-02-dark.jpg in Resources */,
+				24992B9699B3B3EB9038EC7A /* image-02-light.jpg in Resources */,
+				CEBFE0E928B0E31FC0A43EAF /* image-03-dark.jpg in Resources */,
+				E0BA41D69F864F1BD71F02B6 /* image-03-light.jpg in Resources */,
+				839323137D64635B27E2004B /* image-04-dark.jpg in Resources */,
+				3F84445CA749CA2B992AF9C4 /* image-04-light.jpg in Resources */,
+				09CB73FFE98F2F33BD69AB6C /* upscale-01-dark.jpg in Resources */,
+				47D52A7174F5491B408999D7 /* upscale-01-light.jpg in Resources */,
+				EA1C2CC9C76D2E8BC76A21F9 /* upscale-02-dark.jpg in Resources */,
+				9F69B36920A720D102E0FD9C /* upscale-02-light.jpg in Resources */,
+				C9F937E61A8B90A37DEEA0DB /* video-01-dark.jpg in Resources */,
+				8E806B772FC993F0F31D9393 /* video-01-light.jpg in Resources */,
+				F2D183DF454A8DB5A72BF507 /* video-02-dark.jpg in Resources */,
+				E8B49BCB20501E0B98EAA98E /* video-02-light.jpg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5B30872E22F1E8137CF8585 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2556AD64EE69531588B081F6 /* PortalAccent.xcassets in Resources */,
+				8835F3DFE7D01A20ED589D12 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		31927F1BD6E9E4A2BAF6692A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CF5196EC5670C185E2985F18 /* AIProviderSettingsView.swift in Sources */,
+				18FC2A30A1C285334017DA77 /* AboutView.swift in Sources */,
+				96B3F281FF520DA9E6B1EED6 /* AddWorkflow.swift in Sources */,
+				74AC872CA4F966CE7F0EF138 /* AgentAttachmentImport.swift in Sources */,
+				0131DE98864369CBFE79AB57 /* AgentAttachmentStrip.swift in Sources */,
+				FA283DE8E3992BCBFD8B5DD9 /* AgentChangeCard.swift in Sources */,
+				264E0C92DE1C67BD09943BE1 /* AgentChangeLines.swift in Sources */,
+				37D477D6A84745262EFC3151 /* AgentComposer.swift in Sources */,
+				4EC01E4BBB21D9EC4DCE01E8 /* AgentComposerForm.swift in Sources */,
+				3FFEA5AAF73D497414674157 /* AgentConsentSheet.swift in Sources */,
+				C5FC14B0813EDC4E18FB1946 /* AgentDocument.swift in Sources */,
+				C69003FBE4C8C5AE2001C0EF /* AgentInk.swift in Sources */,
+				425ED2592CFA171FCFB5DF56 /* AgentMessageText.swift in Sources */,
+				527897EFE336A8AE07BD6293 /* AgentResults.swift in Sources */,
+				9F356ED66CD7001BFF613767 /* AgentRunView.swift in Sources */,
+				8E52D8F5E6E8AC2D161B3145 /* AgentService.swift in Sources */,
+				5F8F27D7703B896777940B45 /* AgentSteps.swift in Sources */,
+				502E88A5A0332D0929F7B74A /* AgentToolkit.swift in Sources */,
+				EF604C0E739B5A9F14C0BCF0 /* AgentTranscript.swift in Sources */,
+				2993938A932C44E5A7C0A94D /* AgentTranscriptItem.swift in Sources */,
+				BD8D123469A03E0CE603597C /* AgentWaiting.swift in Sources */,
+				8CBE2C49C28D8EB47A44FA2A /* AgentWelcome.swift in Sources */,
+				8B1CB9EB6739E1760A0F5603 /* AgentWordChange.swift in Sources */,
+				B16652EBD84612751A280FED /* AgentWorkflowEdit.swift in Sources */,
+				BD7BAB1A23C7EA20F51975C8 /* AppStore+Agent.swift in Sources */,
+				0F19C483173FD1A2436E978B /* AppStore+AgentConsent.swift in Sources */,
+				E897082DABEF3B470DA10D82 /* AppStore+AgentFollowUps.swift in Sources */,
+				B0301BEC3433C3E77E78ED0B /* AppStore+AgentMachine.swift in Sources */,
+				AF9553A0FE5807AFCBFDA604 /* AppStore+AgentRemote.swift in Sources */,
+				760A56BD0902148889DA1272 /* AppStore+AgentTools.swift in Sources */,
+				05DB4B558A548182FF3BBE33 /* AppStore+AgentToolsMore.swift in Sources */,
+				097991E876651B83D48443DE /* AppStore+ConnectionHealth.swift in Sources */,
+				FABE56E80430F3A64852946F /* AppStore+ExecutionAndGallery.swift in Sources */,
+				40CD8A7AD1734856DD42CB05 /* AppStore+ExpoImport.swift in Sources */,
+				7773805E0DF6974256222D7D /* AppStore+HaloQueue.swift in Sources */,
+				117FC211C84203DCAD10339D /* AppStore+MediaAndQuickAction.swift in Sources */,
+				1FED898C03EB2BC73939568D /* AppStore+ServerAssets.swift in Sources */,
+				76440BBF2AC1AB44125F1014 /* AppStore+ServerWorkflowSync.swift in Sources */,
+				C71F0C859E1DD052EA5140F1 /* AppStore+Servers.swift in Sources */,
+				8FE71FF23D904F92D70D363C /* AppStore+Workflows.swift in Sources */,
+				0B20EC84ECBC39FFC0AFE3B4 /* AppStore.swift in Sources */,
+				4FA2304D925CBE99185EE0D6 /* AudioPreviewService.swift in Sources */,
+				410763315BA1C787D5D4F843 /* CameraPage.swift in Sources */,
+				C3826265FFBC19F9D4AF8ACA /* ComfyAPIClient+Agent.swift in Sources */,
+				106EB85D22B178D4FFE3B9B5 /* ComfyAPIClient+MediaAndModels.swift in Sources */,
+				BFD9299C3F19626C0D997B1F /* ComfyAPIClient+ServerAssets.swift in Sources */,
+				DB8963E630A78F824E70E8AE /* ComfyAPIClient.swift in Sources */,
+				9A089C3EBCA24A3837899BFB /* ComfyPortalApp.swift in Sources */,
+				31843E4DD9B3D62D2D39C706 /* ComfyPreviewFrame.swift in Sources */,
+				85E9F6B0BA2A583B177851D7 /* ComfyRunFault.swift in Sources */,
+				782D95B8515DAD98054B58BB /* ComfyWorkflowParser.swift in Sources */,
+				E0ADD7C61EBD6883A1DF636A /* ConnectionGuideView.swift in Sources */,
+				FA1EC25E2C88F882C9DD2541 /* EnvironmentVariablesView.swift in Sources */,
+				4B228767812A94398693730E /* ExpoImport.swift in Sources */,
+				FD8E1F63BAAD6D6A1D6ADDFE /* ExpoStorage.swift in Sources */,
+				36499E2847B73CF9F85B1E83 /* GalleryMediaSupport.swift in Sources */,
+				8DB59FD969183D058273B985 /* GalleryWall.swift in Sources */,
+				4F3D409E69439890308EA8AE /* GeneratedLibraryView.swift in Sources */,
+				7939E67CCAA700F5071240A1 /* HiddenWorkflowsView.swift in Sources */,
+				17FFE6371B3A0E7DF6F3117C /* InputViewer.swift in Sources */,
+				CC20A90FDC913E1465E2DD05 /* IntroScene.swift in Sources */,
+				CC4286066F69F1A03AC6564B /* IntroView.swift in Sources */,
+				4659951BD418646261546627 /* JobRecoveryButton.swift in Sources */,
+				C52ADEE113AC03E6DCD45C7C /* KeychainStore.swift in Sources */,
+				4001993E85F3B2C239F06D96 /* KeysTokensSettingsView.swift in Sources */,
+				30B2083FB5B01ADF81736E43 /* LibraryFilters.swift in Sources */,
+				094E4CDE60BE949593E5AD74 /* LibraryPickerSheet.swift in Sources */,
+				BFB7FFA50840AE6311D30813 /* ModelPickerSheet.swift in Sources */,
+				00F0066B0F7E476DFB184FD5 /* NodeBench.swift in Sources */,
+				D2A3387834AEF5B43562696C /* NodeBlocks.swift in Sources */,
+				C9364794BAA8FB78EAB6328D /* NodeCatalog.swift in Sources */,
+				E75E780BFD370EC26D82F988 /* NodeChoiceSheet.swift in Sources */,
+				79093DDE17B04144EB61A508 /* NodeControl.swift in Sources */,
+				196A68C7B16C690A241734B7 /* NodeDesk.swift in Sources */,
+				F394ECF61808518F1DADF942 /* NodeDimensionRules.swift in Sources */,
+				9459F0DC90E203DD73C9B952 /* NodeEntry.swift in Sources */,
+				B139A8CE0F73EB9F6B26BD20 /* NodeFace.swift in Sources */,
+				16D8FCCC9AF892F81DCF78DC /* NodeFiles.swift in Sources */,
+				937586F7330D3B299593EA1A /* NodeIncoming.swift in Sources */,
+				1F8E0C8D6009DD00E5FC0E7B /* NodeLoras.swift in Sources */,
+				E65B35F7254B9088008CFC0F /* NodeMediaHelpers.swift in Sources */,
+				0727F0539D7488168E109021 /* NodeMediaImport.swift in Sources */,
+				13C963DF2F30549FDB90907D /* NodeMediaLoader.swift in Sources */,
+				A62C6238A41804C90A121E0B /* NodeMediaPicker.swift in Sources */,
+				0A25310D66F0B6F2EDCF4BC1 /* NodeMediaPreview.swift in Sources */,
+				1DF0BFE62F2C175F678411B8 /* NodeModelCatalog.swift in Sources */,
+				E25B2301BFE616BE5A0BF9D3 /* NodeMore.swift in Sources */,
+				37300F2B4DDB5E32372ECA29 /* NodeNames.swift in Sources */,
+				5B88705F06FDE1CB3C6AEF07 /* NodePage.swift in Sources */,
+				7C0FC8C5A43AD385B9B08DB9 /* NodePart.swift in Sources */,
+				D67A199664C5A8842C7B1E36 /* NodePrompt.swift in Sources */,
+				9E3BAD369FD43C58B0A9EFD3 /* NodeRow.swift in Sources */,
+				20C1C5A1623AEC142424C367 /* NodeSeedColor.swift in Sources */,
+				F60D57673E53CD5E604D7DF7 /* NodeServerFiles.swift in Sources */,
+				003958D74A7126A97500F8A3 /* NodeSize.swift in Sources */,
+				D68BA544D69807C7536BEB2A /* NodeSummary.swift in Sources */,
+				DBB1C57E1388CDBECBDA4B54 /* NodeTextPage.swift in Sources */,
+				0820B55C88908FA6A3EE0538 /* NodesSheet.swift in Sources */,
+				1FDDB20E591EA59F408AA872 /* NumberCells.swift in Sources */,
+				59FA9CC532B188FD30F13A1E /* NumberControlRules.swift in Sources */,
+				32D41B72AEDDF20F9A137C59 /* NumberDial.swift in Sources */,
+				B2F44784DAFD528AE50A0306 /* NumberRuler.swift in Sources */,
+				FDCC4385D5219167F11ED6E0 /* NumberScale.swift in Sources */,
+				59F6F586260766D703D100C6 /* PlaybackSession.swift in Sources */,
+				2BEB8338F9058F5C6243D88F /* PortalAppInfo.swift in Sources */,
+				054F9106E05939CFCE262732 /* PortalAppShell.swift in Sources */,
+				8861BAEE0AB6E5B6EC4EAC06 /* PortalButtons.swift in Sources */,
+				EAACCA05B5E915EBFB77E83A /* PortalCaret.swift in Sources */,
+				8050FA9EC5007644C750E60B /* PortalChips.swift in Sources */,
+				891D709F44699D3C4B241EBD /* PortalCodeBlock.swift in Sources */,
+				D5C63173D96C62B77EC4BEAC /* PortalCommitButton.swift in Sources */,
+				E64D5A12D67794CB5C242207 /* PortalConnectionStatus.swift in Sources */,
+				985FDC9A3F6E7D3517E355D0 /* PortalCoverKind.swift in Sources */,
+				2C1261E9D5DF22D46F68E262 /* PortalCovers.swift in Sources */,
+				3C05BC94F5BBA8EBAA85D481 /* PortalDefaultCovers.swift in Sources */,
+				EC9E674E73601929043BB4BF /* PortalDock.swift in Sources */,
+				81A48AD3B97FD9A927A89C5E /* PortalDockDrop.swift in Sources */,
+				AF12B9D44B5B84718F62CD5C /* PortalDockForm.swift in Sources */,
+				0F8AB70BDCD229CE7605CEEA /* PortalDockModel.swift in Sources */,
+				51EC99CFC1A830CBE7753569 /* PortalDockTabs.swift in Sources */,
+				55014C39E46A2F4E50E455C7 /* PortalDocuments.swift in Sources */,
+				3B90D4AABB6AE1708C105338 /* PortalEnvironmentVariables.swift in Sources */,
+				B92E21EBFEC8634B3363FEEC /* PortalFileTile.swift in Sources */,
+				A0EB55141F79F99AF5521D0D /* PortalFirstServerView.swift in Sources */,
+				7E7A1B5D69F39A1A3FDDCEEB /* PortalFlight.swift in Sources */,
+				84C43B5755013C958CAFE259 /* PortalForm.swift in Sources */,
+				8123DDA2822A9E6E688D25CB /* PortalGlyph.swift in Sources */,
+				2A379F656ECCF356A87D0D91 /* PortalGlyphPaths.swift in Sources */,
+				5D5824BF5C42F883FDED1EF4 /* PortalHalo.swift in Sources */,
+				D71AC3FD62F0FD553D20DA72 /* PortalIcon.swift in Sources */,
+				2CF5C1D9687359B4B5D0DDD6 /* PortalImageCache.swift in Sources */,
+				74E449FF701BEFBDBF04C0AC /* PortalKeyboard.swift in Sources */,
+				ABB9DE86DA8B1C45220FDBFE /* PortalLift.swift in Sources */,
+				41E50039203CCFF8E153A041 /* PortalLiquidGlass.swift in Sources */,
+				C1BF072D3AF9F9FDCE57E72A /* PortalList.swift in Sources */,
+				2C7CC0FA51CF7CFDC7497770 /* PortalLoraStack.swift in Sources */,
+				222C95CA20CEF0F9FF6C79A5 /* PortalMarkdown.swift in Sources */,
+				18E6C71154C30D8C7F40BD23 /* PortalMediaAndQuickActionModels.swift in Sources */,
+				1B5EEC446735039CB7D45435 /* PortalMediaAspect.swift in Sources */,
+				876906F9260B906B1CBFE035 /* PortalMediaSize.swift in Sources */,
+				565415B57CA1D2C0E41BEE2E /* PortalModels.swift in Sources */,
+				1F00B0E83FDC046E99D61522 /* PortalMotion.swift in Sources */,
+				5AD759BE6F947BCE212D640B /* PortalNodeEngines.swift in Sources */,
+				A0DBEDC1D346C3AB4A1E4832 /* PortalNotices.swift in Sources */,
+				52D4A890D03E253760B63289 /* PortalPage.swift in Sources */,
+				7763D2851A497D0543A7A6ED /* PortalPageDeck.swift in Sources */,
+				181B5368C5E8E0595FC53861 /* PortalPalette.swift in Sources */,
+				E569FAD62D4818299FEC095E /* PortalPan.swift in Sources */,
+				FF7EAC56BFC9DCB4FD7C2EF6 /* PortalPasteButton.swift in Sources */,
+				C5601E30EEB55BCE3868CE46 /* PortalPersistence.swift in Sources */,
+				A261B54F39E200A93E43163C /* PortalPlate.swift in Sources */,
+				C5B008EF40A703EA214C442E /* PortalProgressEngine.swift in Sources */,
+				9D02ABDFC6708CA9DCAB34C8 /* PortalPromptID.swift in Sources */,
+				D59D5CBE84326B8ABC502C61 /* PortalPullToRefresh.swift in Sources */,
+				01E1EB95D68EDD7646AAFE47 /* PortalQueueGlyph.swift in Sources */,
+				1442F34A58D2A5FD8D95B11A /* PortalRemoval.swift in Sources */,
+				DFEDCA4436E5EAA72D3901C1 /* PortalReveal.swift in Sources */,
+				5A32636C49342A65C66F2DB0 /* PortalRunPresentationSupport.swift in Sources */,
+				1D259A937579CBDD226745DD /* PortalScrollRest.swift in Sources */,
+				EAE7DB54DC742916725DA5BF /* PortalSearch.swift in Sources */,
+				D5291937DB408F93BF379D59 /* PortalSelection.swift in Sources */,
+				ABDDFF5030B42B22298D62A7 /* PortalServerMerge.swift in Sources */,
+				724AC1A0B6BC656FCB73FD20 /* PortalServerPulse.swift in Sources */,
+				034E89340B4D432284462768 /* PortalServerRack.swift in Sources */,
+				9876ABD6FA3E4FD80779713B /* PortalSheet.swift in Sources */,
+				717A884B0303F4E35FD8B762 /* PortalShellTab.swift in Sources */,
+				F3D2B75E1502EC3CAC2ABD41 /* PortalSingleConversation.swift in Sources */,
+				6DCAAF40E34149B88E46518A /* PortalSoundStrip.swift in Sources */,
+				8EE0708C4C4F870F958CFB58 /* PortalSpringValue.swift in Sources */,
+				A256A2D6A7960672A1B41C80 /* PortalStart.swift in Sources */,
+				898EBCC5A455F3174D2FB958 /* PortalSwitch.swift in Sources */,
+				3B46C338E217B9D5531C1908 /* PortalSystemBehaviors.swift in Sources */,
+				EA2CB45DE4FE646B52E5898C /* PortalTextView.swift in Sources */,
+				1BB64B8F142E15E89567D252 /* PortalTheme.swift in Sources */,
+				7831FCD0B414F6A4F235B671 /* PortalTopBar.swift in Sources */,
+				97CF2C8E259EACA3E15F1608 /* PortalVideoCover.swift in Sources */,
+				33C6A4985C2E42761F9C6D30 /* PromptField.swift in Sources */,
+				E3F7D159C2C07D750F5BC524 /* PromptKeys.swift in Sources */,
+				75E31F34185A062FC7A49059 /* ProviderDraft.swift in Sources */,
+				5B9A54507F461FD76D6B2F7A /* QueueRows.swift in Sources */,
+				4A040DDA16C317C0F797F959 /* QueueRunHistory.swift in Sources */,
+				0C71BB9D4B42CD1D3F465546 /* QueueSheet.swift in Sources */,
+				5E84AED0BECB324751ED0E90 /* RemoteScripts.swift in Sources */,
+				CC1497AEDAD1B6A187521DF7 /* RemoteShell.swift in Sources */,
+				BB0D4D32EF450474C4F6F9F9 /* RenameFileSheet.swift in Sources */,
+				02AE9593371BF5FD9F6F37D4 /* RootContainerView.swift in Sources */,
+				0275012FE0A60896AC6610AF /* RunDesk.swift in Sources */,
+				D34FD943D553DDC90CAC9504 /* RunEdits.swift in Sources */,
+				3C95AE41E62B94651203347B /* RunGenerateButton.swift in Sources */,
+				9C4643EFA74675B51541CC6B /* RunGeneration.swift in Sources */,
+				A9F62C8394F2D3019FCCABEC /* RunHistoryView.swift in Sources */,
+				73209FA1023669EEA0CF8CCE /* RunNodeDirectory.swift in Sources */,
+				DAC31DB3C203C9E95CA60781 /* RunNotices.swift in Sources */,
+				65C6B7E0F9F5288F145E5B60 /* RunPage.swift in Sources */,
+				8348D2CDBD5DFFAA0CF7FD53 /* RunPinnedNodes.swift in Sources */,
+				ED85D3121D3041D5F67987D6 /* RunProgress.swift in Sources */,
+				848AB8EFCEFF3581D8007326 /* RunProgressBars.swift in Sources */,
+				7CD201550C1C82ED37286D34 /* RunRules.swift in Sources */,
+				7076245FFF11C7772B171298 /* RunStage.swift in Sources */,
+				9F08A8FF3280E3DEF0B85DF3 /* RunStageLayout.swift in Sources */,
+				665B17EB04F6902D01B64996 /* RunStageModel.swift in Sources */,
+				0341930984632E0C22C8F16A /* RunStagePicture.swift in Sources */,
+				9F456FAFC1775664C68CB18C /* SSHKeys.swift in Sources */,
+				BC9F928162BC701DFBC164A5 /* SSHRemoteShell.swift in Sources */,
+				38BD7E6CDA20A648FB3B376E /* ServerFileViewer.swift in Sources */,
+				D3EB52801FDC5B86765A18E5 /* ServerForm.swift in Sources */,
+				86EB768DC741A25A1E3F14B0 /* ServerSchemeResolver.swift in Sources */,
+				4960D6E1DCEB27D344011C39 /* ServerUsage.swift in Sources */,
+				183DC43A4B67153D38E582CF /* ServersSheet.swift in Sources */,
+				472097F9E9328EAC22CC7564 /* SettingsInfoSheet.swift in Sources */,
+				9B144E3842B765A2B429D6EC /* SettingsView.swift in Sources */,
+				AFB9C79417BAA37ABA0E1FEA /* ShareHandoffStore.swift in Sources */,
+				AD5C8996BC15CC46C88193C1 /* SharedFileSheet.swift in Sources */,
+				9735D95849056E598ECA42F4 /* StarterTemplate.swift in Sources */,
+				301499944040DCE89830DB81 /* TilePlaces.swift in Sources */,
+				41C506F894B25C1F8785FAB1 /* Viewer.swift in Sources */,
+				F8B116C92665B768A414D238 /* ViewerCanvas.swift in Sources */,
+				5673A9CA1EA4E6CD7CC6F875 /* ViewerLayout.swift in Sources */,
+				79310BD06CFA02DF650B6602 /* ViewerModel.swift in Sources */,
+				B144DD3F0F90A7CB81794ECC /* ViewerPlayback.swift in Sources */,
+				EFF272D86E64E69031F1CE71 /* WindowsScripts.swift in Sources */,
+				B254A6A3E96C2B7CE2CDA8D4 /* WorkFacts.swift in Sources */,
+				57EC79876A1F1A5391E22919 /* WorkSettingsSheet.swift in Sources */,
+				FC6BF10FAE401BEEE073028E /* WorkViewer.swift in Sources */,
+				5BBF61B3B61793E727AE5E71 /* WorkflowArrivals.swift in Sources */,
+				1AF25D554779F5FB6995B864 /* WorkflowCover.swift in Sources */,
+				0BFE5D10E3DF527888F21F8B /* WorkflowForm.swift in Sources */,
+				705C3EAE15EE30E428D687C5 /* WorkflowHistoryPage.swift in Sources */,
+				ADB8DED01E883274CC38DBEE /* WorkflowHomeContent.swift in Sources */,
+				EC79D5DB2C5846C8A0C0877D /* WorkflowInspection.swift in Sources */,
+				6780AF83E2B4819FF0E7ED4C /* WorkflowLiveBadge.swift in Sources */,
+				2693F54B3DAAB0238FE02633 /* WorkflowMenus.swift in Sources */,
+				FC85354E272BCD8B13801215 /* WorkflowRow.swift in Sources */,
+				FD86B5339EF54CCD6ADF8E59 /* WorkflowsPage.swift in Sources */,
+				F514480B6D0FBD8923F3837D /* WorkspaceAgentView.swift in Sources */,
+				05E079BE3A4E43324DDDA0E6 /* WorkspaceAssetsView.swift in Sources */,
+				A1361E861C7F5E95A2FACAD2 /* WorkspaceLibraryView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ACA6CC59526887E322FDF9E4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				535E1E9AEAF08AE13FCC278B /* ComfyPortalAgentConsentTests.swift in Sources */,
+				99394A91CBEA83CFA491FD04 /* ComfyPortalAgentRemoteTests.swift in Sources */,
+				7F4F0BD98420B0378DDDBE27 /* ComfyPortalAgentToolsTests.swift in Sources */,
+				5FFF1C9A736FB01511F544EA /* ComfyPortalAgentTurnTests.swift in Sources */,
+				20596016DF1B237AD2760754 /* ComfyPortalComposerTests.swift in Sources */,
+				D841245A324C85E0D42DF228 /* ComfyPortalConversationTests.swift in Sources */,
+				F457C1341A89B290EE3F51FE /* ComfyPortalCoreTests.swift in Sources */,
+				1B9CEC4CAA276A7B6903B54D /* ComfyPortalDefaultCoverTests.swift in Sources */,
+				0CE7530FE73EFBB70164ED2F /* ComfyPortalEnvironmentVariablesTests.swift in Sources */,
+				C9EDB7D806BDF6DDF5DBECB6 /* ComfyPortalExpoImportTests.swift in Sources */,
+				4300EFFFE2CAB0C6326CBB05 /* ComfyPortalFormsAndUndoTests.swift in Sources */,
+				B03D21C7EE29F8B430B6EF8B /* ComfyPortalGalleryViewerTests.swift in Sources */,
+				99603FF2CE376EB94AB1D7DF /* ComfyPortalGenerateTests.swift in Sources */,
+				C0FD3330999DD4593AF4428A /* ComfyPortalHaloFoundationTests.swift in Sources */,
+				4C7829456E48BEBA4F3C966C /* ComfyPortalIOSStandardsTests.swift in Sources */,
+				5809648CC17FD05A42DEAEE7 /* ComfyPortalImageCacheTests.swift in Sources */,
+				7A7AF72980D89F902A55A4C3 /* ComfyPortalIntegrationTests.swift in Sources */,
+				E1FAC30D8314296B8004B5A8 /* ComfyPortalIntroTests.swift in Sources */,
+				8AF2350AD34E270359367571 /* ComfyPortalLiftTests.swift in Sources */,
+				F3B98C2ADE156C276FBF5BEE /* ComfyPortalListRowTests.swift in Sources */,
+				CEB56592F5733EA211AE9435 /* ComfyPortalMediaAndQuickActionTests.swift in Sources */,
+				A9692B565553B546F5D77139 /* ComfyPortalMicroPolishTests.swift in Sources */,
+				D4ED6164EBA2FF0C2F5A72D1 /* ComfyPortalNavigationStackTests.swift in Sources */,
+				9887A470B56958B82997737A /* ComfyPortalNodeCatalogTests.swift in Sources */,
+				0A6F5E3A8D5C836F84AB371B /* ComfyPortalNodeControlsTests.swift in Sources */,
+				32F5C4C0F71EE5C661375892 /* ComfyPortalNodeFidelityTests.swift in Sources */,
+				A55DA2F710DA14D51D2C29D7 /* ComfyPortalNodeViewsTests.swift in Sources */,
+				45355B87E9786717E145D340 /* ComfyPortalOverlapTests.swift in Sources */,
+				D05BF67ECA6A8B28021D0172 /* ComfyPortalPageDeckTests.swift in Sources */,
+				A5F6EA1D87C7917FDC51853F /* ComfyPortalProgressFidelityTests.swift in Sources */,
+				C6DA0719E12237E02C81778A /* ComfyPortalPromptIDTests.swift in Sources */,
+				5288F250534AF05479E65C85 /* ComfyPortalRefreshCancellationTests.swift in Sources */,
+				0F9EC85139A6FB8A097629AE /* ComfyPortalRouteAPolishedTests.swift in Sources */,
+				504846F10D90B86D1DE976B4 /* ComfyPortalSecurityAndFlowTests.swift in Sources */,
+				2F01230AF095104A3D066170 /* ComfyPortalServerAssetsTests.swift in Sources */,
+				DE620C53454BB643D4C82B57 /* ComfyPortalServerMergeTests.swift in Sources */,
+				ED14D6CF11D4648173722A0D /* ComfyPortalShellTests.swift in Sources */,
+				F3FB0A86268CAADB9B0AA08D /* ComfyPortalSingleConversationTests.swift in Sources */,
+				7B12FCECFB7005DA2E613D10 /* ComfyPortalTabPerformanceTests.swift in Sources */,
+				C7468EBF4A453F571D2CA778 /* ComfyPortalTextViewSyncTests.swift in Sources */,
+				88997117CA40D61BE76BCA5F /* ComfyPortalVideoCoverTests.swift in Sources */,
+				15D23EA093CE577076BC1827 /* ComfyPortalViewerReturnTests.swift in Sources */,
+				9871D217B0056F70D1712F2F /* ComfyPortalViewerTests.swift in Sources */,
+				1BB8397074B620F06A7799D2 /* ComfyPortalWorkspaceAssetsViewTests.swift in Sources */,
+				4052DBD5D4FEF1F8373462D0 /* LiveServerTests.swift in Sources */,
+				A21429B1D99B02BB7C335F2A /* NestedChoiceTests.swift in Sources */,
+				50770D6883CCB332D4E87BB1 /* RunFaultTests.swift in Sources */,
+				A6BA4A88198D0FD7BB5CF8F1 /* RunResultTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D024D3643A62F30ACBD80177 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				790C478CFE3DCF152A092F3E /* ComfyPortalMainlineUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9C369DFB1A5388F6484587B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C85C0353D5C5FB5F6D4EBA00 /* ShareHandoffStore.swift in Sources */,
+				E6B8169C88DFDB0333AA61A1 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		83AF29AE7D4F5DB4670F8E1F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6143FB8AC993AFFFFEF77644 /* ComfyPortal */;
+			targetProxy = 14F4512DD360B9500DCBE639 /* PBXContainerItemProxy */;
+		};
+		D5282565DFAC08B1E2C4E74F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6143FB8AC993AFFFFEF77644 /* ComfyPortal */;
+			targetProxy = 6F3A79E280F7C6B8754164A3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		109584078C7478755D6CA4B8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 90;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = QUVB58SSQ7;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		11BF8C9641FC4618D47130D7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ComfyPortal.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sillyl12324.comfy-portal";
+				PRODUCT_NAME = ComfyPortal;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		49CED6A9D8CD329EBEE58D94 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sillyl12324.comfy-portal.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ComfyPortal.app/ComfyPortal";
+			};
+			name = Release;
+		};
+		508AA7F38AD913F2B0761C60 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sillyl12324.comfy-portal.expo-sharing-extension";
+				PRODUCT_NAME = ComfyPortalShareExtension;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		76D92406621CE581ED1B9412 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sillyl12324.comfy-portal.tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ComfyPortal.app/ComfyPortal";
+			};
+			name = Debug;
+		};
+		777DDC55CD61FB37A81BCF99 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sillyl12324.comfy-portal.expo-sharing-extension";
+				PRODUCT_NAME = ComfyPortalShareExtension;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7B63DD94D37192C3250A6F01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sillyl12324.comfy-portal.uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ComfyPortal;
+			};
+			name = Debug;
+		};
+		8B69729447A4A03011E51ECF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sillyl12324.comfy-portal.uitests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ComfyPortal;
+			};
+			name = Release;
+		};
+		92A0A82B9D2BF7F6BD6108E0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 90;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = QUVB58SSQ7;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 2.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BF0FD311AD27217B7FC50872 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ComfyPortal.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.sillyl12324.comfy-portal";
+				PRODUCT_NAME = ComfyPortal;
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D06CA28D1FC4F8811C63173 /* Build configuration list for PBXNativeTarget "ComfyPortalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				76D92406621CE581ED1B9412 /* Debug */,
+				49CED6A9D8CD329EBEE58D94 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		498584B01E5151A567246445 /* Build configuration list for PBXNativeTarget "ComfyPortalShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				508AA7F38AD913F2B0761C60 /* Debug */,
+				777DDC55CD61FB37A81BCF99 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9EB971E6676B7F41009717AA /* Build configuration list for PBXNativeTarget "ComfyPortalUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B63DD94D37192C3250A6F01 /* Debug */,
+				8B69729447A4A03011E51ECF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A6592F797957BF80B68ACFC1 /* Build configuration list for PBXNativeTarget "ComfyPortal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				11BF8C9641FC4618D47130D7 /* Debug */,
+				BF0FD311AD27217B7FC50872 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ED9055F5D75D488FE6CAC26E /* Build configuration list for PBXProject "ComfyPortal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				92A0A82B9D2BF7F6BD6108E0 /* Debug */,
+				109584078C7478755D6CA4B8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A0147B1ECDD24A57B84D7041 /* XCRemoteSwiftPackageReference "swift-nio-ssh" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-nio-ssh.git";
+			requirement = {
+				kind = exactVersion;
+				version = 0.15.5;
+			};
+		};
+		E481A191A35073E25D5329AC /* XCRemoteSwiftPackageReference "swift-nio" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-nio.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.106.1;
+			};
+		};
+		EEDBFEE187477FA9F3676CA0 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa.git";
+			requirement = {
+				kind = exactVersion;
+				version = 9.19.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		183C5BB03FA100AE0304A6BF /* SentrySPM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EEDBFEE187477FA9F3676CA0 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = SentrySPM;
+		};
+		37BD5FAFFF41A4A3FB65694A /* NIOSSH */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A0147B1ECDD24A57B84D7041 /* XCRemoteSwiftPackageReference "swift-nio-ssh" */;
+			productName = NIOSSH;
+		};
+		B7687B3965B935D1E09DBA58 /* NIOPosix */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E481A191A35073E25D5329AC /* XCRemoteSwiftPackageReference "swift-nio" */;
+			productName = NIOPosix;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 45048E5EF24B2B07E28F0AF6 /* Project object */;
+}

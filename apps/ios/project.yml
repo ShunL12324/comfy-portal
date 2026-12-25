@@ -1,0 +1,127 @@
+name: ComfyPortal
+options:
+  bundleIdPrefix: com.sillyl12324
+  deploymentTarget:
+    iOS: "26.1"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "90"
+    DEVELOPMENT_TEAM: QUVB58SSQ7
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+packages:
+  Sentry:
+    url: https://github.com/getsentry/sentry-cocoa.git
+    exactVersion: 9.19.0
+  swift-nio-ssh:
+    url: https://github.com/apple/swift-nio-ssh.git
+    exactVersion: 0.15.5
+  swift-nio:
+    url: https://github.com/apple/swift-nio.git
+    exactVersion: 2.106.1
+
+targets:
+  ComfyPortal:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+    dependencies:
+      - package: Sentry
+        product: SentrySPM
+      - package: swift-nio-ssh
+        product: NIOSSH
+      - package: swift-nio
+        product: NIOPosix
+      # 2.0 goes out without sharing into the app: to bring it back, embed the target ComfyPortalShareExtension here.
+    # The same group as the store's 1.1.0. No keychain group: the default one is the application identifier, as it was there.
+    entitlements:
+      path: ComfyPortal.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.sillyl12324.comfy-portal]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sillyl12324.comfy-portal
+        PRODUCT_NAME: ComfyPortal
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_EMIT_LOC_STRINGS: YES
+
+  ComfyPortalShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+      - path: Sources/Core/Storage/ShareHandoffStore.swift
+      - path: Resources/PortalAccent.xcassets
+    entitlements:
+      path: ShareExtension/ShareExtension.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.sillyl12324.comfy-portal]
+    settings:
+      base:
+        # The identifier the Expo app shipped with, so that its App ID and profiles are used on.
+        PRODUCT_BUNDLE_IDENTIFIER: com.sillyl12324.comfy-portal.expo-sharing-extension
+        PRODUCT_NAME: ComfyPortalShareExtension
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        CODE_SIGN_STYLE: Automatic
+        APPLICATION_EXTENSION_API_ONLY: YES
+
+  ComfyPortalTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/ComfyPortalTests
+    dependencies:
+      - target: ComfyPortal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sillyl12324.comfy-portal.tests
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+
+  ComfyPortalUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/ComfyPortalUITests
+    dependencies:
+      - target: ComfyPortal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sillyl12324.comfy-portal.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ComfyPortal
+        CODE_SIGN_STYLE: Automatic
+
+schemes:
+  ComfyPortal:
+    build:
+      targets:
+        ComfyPortal: all
+        ComfyPortalTests: [test]
+    test:
+      targets:
+        - ComfyPortalTests
+  ComfyPortalUI:
+    build:
+      targets:
+        ComfyPortal: all
+        ComfyPortalUITests: [test]
+    test:
+      targets:
+        - ComfyPortalUITests
