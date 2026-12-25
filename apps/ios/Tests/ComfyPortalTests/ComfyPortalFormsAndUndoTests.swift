@@ -415,14 +415,27 @@ final class ComfyPortalFormsAndUndoTests: XCTestCase {
         XCTAssertEqual(PortalCardLimit.height(1600, room: 1106, keyboard: 0, isPhone: false), 1066)
     }
 
-    private func moveKeyboard(to height: CGFloat) {
-        let screen = UIScreen.main.bounds, frame = CGRect(x: 0, y: screen.maxY - height, width: screen.width, height: height)
+    /// iPhone Duo, open: the keyboard belongs to the inner screen. Against the outer one it took 33 points, and the
+    /// button of a sheet lay behind it.
+    func testTheKeyboardIsMeasuredOnTheScreenItIsOn() {
+        let keyboard = CGRect(x: 0, y: 645, width: 669, height: 306)
+        let inner = CGRect(x: 0, y: 0, width: 669, height: 951), outer = CGRect(x: 0, y: 0, width: 466, height: 678)
+        XCTAssertEqual(PortalSheetKeyboard.height(of: keyboard, on: inner, over: inner), 306)
+        XCTAssertEqual(PortalSheetKeyboard.height(of: keyboard, on: outer, over: inner), 33)
+        XCTAssertEqual(PortalSheetKeyboard.height(of: keyboard, on: inner, over: inner.insetBy(dx: 0, dy: 100)), 206, "A window on an iPad")
+        XCTAssertNil(PortalSheetKeyboard.height(of: keyboard.insetBy(dx: 100, dy: 20), on: inner, over: inner), "One that floats")
+        XCTAssertEqual(PortalSheetKeyboard.height(of: keyboard.offsetBy(dx: 0, dy: 306), on: inner, over: inner), 0)
+    }
+
+    private func moveKeyboard(to height: CGFloat) throws {
+        let screen = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.screen }.first)
+        let bounds = screen.bounds, frame = CGRect(x: 0, y: bounds.maxY - height, width: bounds.width, height: height)
         NotificationCenter.default.post(
-            name: UIResponder.keyboardWillChangeFrameNotification, object: nil, userInfo: [UIResponder.keyboardFrameEndUserInfoKey: frame]
+            name: UIResponder.keyboardWillChangeFrameNotification, object: screen, userInfo: [UIResponder.keyboardFrameEndUserInfoKey: frame]
         )
     }
 
-    func testACardThatWaitsForItsPageGoesThereWithTheKeyboard() {
+    func testACardThatWaitsForItsPageGoesThereWithTheKeyboard() throws {
         let keyboard = PortalSheetKeyboard.shared, heights = PortalCardHeights()
         heights.waiting = 300
         XCTAssertNil(heights.waiting, "A sheet without a height of its own does not wait")
@@ -431,11 +444,11 @@ final class ComfyPortalFormsAndUndoTests: XCTestCase {
         XCTAssertEqual(PortalCardHeights.last, 600, "Not before the page has arrived")
         keyboard.expect()
         XCTAssertTrue(keyboard.isWanted && keyboard.isComing)
-        moveKeyboard(to: 336)
+        try moveKeyboard(to: 336)
         XCTAssertFalse(keyboard.isComing)
         XCTAssertNil(heights.waiting)
         XCTAssertEqual(PortalCardHeights.last, 300, "One step for both")
-        moveKeyboard(to: 0)
+        try moveKeyboard(to: 0)
         heights.waiting = 400
         _ = heights.next(420)
         XCTAssertNil(heights.waiting, "The page has another height by the time it arrives")

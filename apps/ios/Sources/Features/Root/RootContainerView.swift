@@ -73,6 +73,9 @@ struct RootContainerView: View {
         .sheet(isPresented: Binding(get: { store.showGuideSheet }, set: { store.showGuideSheet = $0 })) {
             ConnectionGuideSheet { store.showGuideSheet = false }.environmentObject(store)
         }
+        // The room there is, not what the pages take: Run is as wide as it is told here, and would never let go of the
+        // width it had on its side.
+        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
         .onGeometryChange(for: CGSize.self) { $0.size } action: { newSize in
             // Only width changes matter (keyboard-only height changes never rebuild pages).
             guard newSize.width > 10 else { return }

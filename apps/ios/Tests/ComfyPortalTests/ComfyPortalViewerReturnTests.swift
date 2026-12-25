@@ -362,6 +362,58 @@ final class ComfyPortalViewerReturnTests: XCTestCase {
 
     // MARK: Workflows and Run
 
+    /// A large phone on its side has the nodes beside the picture. Upright again the page was as wide as before, with the
+    /// way back beyond the edge. An iPad window gets narrower in the same way, and a phone that folds.
+    func testRunIsAsWideAsTheWindowAfterATurn() throws {
+        _ = use(.workflows)
+        store.workflows = [workflow]
+        store.galleryWorks = [try work(0), try work(1)]
+        window.rootViewController = UIHostingController(
+            rootView: RootContainerView().environmentObject(store).environmentObject(store.agentLive)
+                .environmentObject(store.generationLive).environmentObject(store.connectionLive)
+        )
+        window.makeKeyAndVisible()
+        wait(0.4)
+        store.openWorkflow("wf")
+        for width in [402.0, 956, 440, 750, 382, 867, 382] {
+            window.frame = CGRect(x: 0, y: 0, width: width, height: 700)
+            wait(0.5)
+            let stage = try XCTUnwrap(stage(in: window), "\(width)")
+            let place = stage.convert(stage.bounds, to: window)
+            XCTAssertGreaterThanOrEqual(place.minX, 0, "\(width)")
+            XCTAssertLessThanOrEqual(place.maxX, width, "\(width)")
+        }
+    }
+
+    /// On its side a large phone has little height. The strip that comes with the second result made the page taller than
+    /// the screen, and the title went up by half of that.
+    func testTheStripOfResultsLeavesTheControlsWhereTheyAre() throws {
+        var tops: [CGFloat] = []
+        for count in [1, 3] {
+            _ = use(.workflows)
+            store.workflows = [workflow]
+            store.galleryWorks = try (0..<count).map(work)
+            window.rootViewController = UIHostingController(
+                rootView: RootContainerView().environmentObject(store).environmentObject(store.agentLive)
+                    .environmentObject(store.generationLive).environmentObject(store.connectionLive)
+            )
+            window.makeKeyAndVisible()
+            window.frame = CGRect(x: 0, y: 0, width: 832, height: 380)
+            wait(0.4)
+            store.openWorkflow("wf")
+            wait(0.8)
+            let stage = try XCTUnwrap(stage(in: window))
+            tops.append(stage.convert(stage.bounds, to: window).minY)
+            store.closeRunSession()
+        }
+        XCTAssertEqual(tops[0], tops[1], accuracy: 0.5)
+    }
+
+    private func stage(in view: UIView) -> UIView? {
+        if let anchor = view as? PortalTransitionAnchorView.AnchorUIView, anchor.anchorID == .runStage { return anchor }
+        return view.subviews.lazy.compactMap { self.stage(in: $0) }.first
+    }
+
     /// The picture of a workflow flies to Run and back. Both pages stand where they stay from their first frame.
     func testRunAndTheCoverStandStillWhileThePictureFlies() throws {
         _ = use(.workflows)

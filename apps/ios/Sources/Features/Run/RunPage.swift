@@ -131,7 +131,8 @@ struct RunPage: View {
     private func columns(@ViewBuilder stage: () -> some View, @ViewBuilder nodes: () -> some View) -> some View {
         if isWide {
             HStack(alignment: .top, spacing: 0) {
-                stage().frame(maxHeight: .infinity, alignment: .top)
+                // On a large phone on its side the strip can end below the page. It may not push the controls apart.
+                stage().frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
                 ScrollView {
                     nodes().padding(.trailing, layout.horizontalPadding).padding(.bottom, PortalSpacing.lg)
                 }

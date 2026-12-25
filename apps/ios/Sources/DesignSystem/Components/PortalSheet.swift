@@ -248,14 +248,12 @@ final class PortalSheetKeyboard: NSObject {
     @objc private func ends() { DispatchQueue.main.async { [self] in left() } }
 
     @objc private func moves(_ note: Notification) {
-        guard let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
-        let screen = UIScreen.main.bounds
-        // One that floats covers no edge. One that gets lower stands there still when the sheet asks, so the room
-        // it had is not given out before it has left.
-        guard frame.maxY >= screen.maxY, frame.width >= screen.width else { return }
+        guard let frame = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect,
+              // A phone that folds has two. The main one is the one outside, also while the app is on the other.
+              let screen = note.object as? UIScreen ?? field?.window?.screen else { return }
         // An app on an iPad can have a window that ends above the edge of the screen.
-        let window = field?.window.map { $0.convert($0.bounds, to: $0.screen.coordinateSpace) } ?? screen
-        let height = max(0, min(window.maxY, screen.maxY) - frame.minY)
+        let window = field?.window.map { $0.convert($0.bounds, to: $0.screen.coordinateSpace) }
+        guard let height = Self.height(of: frame, on: screen.bounds, over: window ?? screen.bounds) else { return }
         // What the card already has below its buttons at the bottom of the screen.
         let gap = Self.isPhone ? 30 : field?.window?.safeAreaInsets.bottom ?? 0
         if height > 0, Self.height == 0 { PortalCardHeights.meetKeyboard() }
@@ -265,6 +263,13 @@ final class PortalSheetKeyboard: NSObject {
         room = max(0, height - gap)
         isComing = false
         DispatchQueue.main.async { [self] in rest(animated: false) }
+    }
+
+    /// How much of the window it takes, from below. One that floats covers no edge. One that gets lower stands there
+    /// still when the sheet asks, so the room it had is not given out before it has left.
+    static func height(of keyboard: CGRect, on screen: CGRect, over window: CGRect) -> CGFloat? {
+        guard keyboard.maxY >= screen.maxY, keyboard.width >= screen.width else { return nil }
+        return max(0, min(window.maxY, screen.maxY) - keyboard.minY)
     }
 
     @objc private func stands() { rest(animated: true) }
