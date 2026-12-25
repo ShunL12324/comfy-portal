@@ -1,0 +1,6 @@
+# The site stands on its own. Without this file pnpm would take the folder above for its workspace and install the app instead.
+packages:
+  - '.'
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
