@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Badge from './Badge.astro';
+import '../styles/home.css';
+import { frame, home, outside, parts, to, type Lang } from '../copy/home';
+const { lang } = Astro.props as { lang: Lang };
+const t = home[lang];
+const f = frame[lang];
+---
+<Base lang={lang} title={t.head.title} text={t.head.text} path="/" kind="home">
+  <main id="content" data-stage={to('/stage/')}>
+    <canvas class="stage" aria-hidden="true"></canvas>
+    <p class="hidden">{t.stage}</p>
+
+    <section class="act open" data-act="open">
+      <div class="words">
+        <h1>{parts(t.title).map((p) => <span>{p}</span>)}</h1>
+        <p>{parts(t.lead).map((p) => <span>{p}</span>)}</p>
+        <div class="do">
+          <Badge lang={lang} />
+          <a class="play" href={to(`/film/film-${lang}.mp4`)} data-film><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z" fill="currentColor"></path></svg>{t.watch}</a>
+        </div>
+      </div>
+    </section>
+
+    {(['page', 'shape', 'gallery', 'agent'] as const).map((k) => (
+      <section class:list={['act', k]} data-act={k}>
+        <div class="pin">
+          <div class="words">
+            <h2>{parts(t[k].title).map((p) => <span>{p}</span>)}</h2>
+            <p>{parts(t[k].text).map((p) => <span>{p}</span>)}</p>
+            {'more' in t[k] && <p class="more">{(t[k] as { more: string }).more}</p>}
+          </div>
+          <p class="hidden">{t[k].alt}</p>
+        </div>
+      </section>
+    ))}
+
+    <section class="act connect" data-act="connect">
+      <div class="pin">
+        <div class="words">
+          <h2>{parts(t.connect.title).map((p) => <span>{p}</span>)}</h2>
+          <ol>
+            {t.connect.steps.map((s) => (
+              <li>
+                <h3>{s.name}</h3>
+                <div class="more-of-it"><div>
+                  <p>{s.text}</p>
+                  {s.code && <div class="code"><code>{s.code}</code><button type="button" data-copy={s.code} data-done={f.copied}>{f.copy}</button></div>}
+                </div></div>
+              </li>
+            ))}
+          </ol>
+          <p class="where"><span>{t.connect.where}</span>{t.connect.links.map((l) => <a href={to(l.href)}>{l.name}</a>)}</p>
+        </div>
+        <p class="hidden">{t.connect.alt}</p>
+      </div>
+    </section>
+
+    <div class="solid">
+      <section class="split versions">
+        <h2>{parts(t.versions.title).map((p) => <span>{p}</span>)}</h2>
+        <ul>
+          {t.versions.rows.map((r) => (
+            <li>
+              <b>{r.version}</b>
+              <div><h3>{r.device}</h3><p>{r.text}</p></div>
+              <a href={r.href}>{r.link}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="split questions">
+        <h2>{parts(t.questions.title).map((p) => <span>{p}</span>)}</h2>
+        <div>
+          {t.questions.list.map((q) => <details name="q"><summary>{q.q}</summary><div class="answer"><p>{q.a}</p></div></details>)}
+          <a class="all" href={to(t.questions.href)}>{t.questions.all}</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="act end" data-act="end">
+      <div class="pin">
+        <div class="words">
+          <h2>{parts(t.end.title).map((p) => <span>{p}</span>)}</h2>
+          <Badge lang={lang} />
+          <p class="small">{t.end.need}</p>
+          <p class="small">{t.end.free}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="film" id="film" aria-label={t.watch}>
+    <video controls playsinline preload="none" poster={to('/film/poster.avif')} width="1920" height="1080"><source src={to(`/film/film-${lang}.mp4`)} type="video/mp4" /></video>
+    <form method="dialog"><button aria-label={f.close}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button></form>
+  </dialog>
+  <script>
+    import '../scripts/home';
+  </script>
+</Base>

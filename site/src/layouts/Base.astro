@@ -1,0 +1,63 @@
+---
+import '../styles/base.css';
+import Mark from '../components/Mark.astro';
+import { APP_STORE, frame, outside, to, type Lang } from '../copy/home';
+interface Props {
+  lang: Lang;
+  title: string;
+  text: string;
+  /** The path of this page without the language, such as /guide/local-server. */
+  path: string;
+  kind?: 'home' | 'page';
+}
+const { lang, title, text, path, kind = 'page' } = Astro.props;
+const t = frame[lang];
+const here = lang === 'zh' ? `/zh${path}` : path;
+const there = lang === 'zh' ? path : `/zh${path}`;
+const url = (p: string) => new URL(to(p), Astro.site).href;
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-Hans' : 'en'} class={kind}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={text} />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={text} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={url(here)} />
+    <link rel="alternate" hreflang="en" href={url(path)} />
+    <link rel="alternate" hreflang="zh-Hans" href={url(`/zh${path}`)} />
+    <link rel="icon" href={to('/icon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={to('/fonts/plex-sans-Medium.woff2')} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="top">
+      <a class="name" href={to(lang === 'zh' ? '/zh/' : '/')}><Mark size={22} /><span>Comfy Portal</span></a>
+      <nav>
+        <a href={to(lang === 'zh' ? '/zh/guide/' : '/guide/')} aria-current={path.startsWith('/guide') && path !== '/guide/faq' ? 'page' : undefined}>{t.guide}</a>
+        <a class="wide" href={to(lang === 'zh' ? '/zh/guide/faq' : '/guide/faq')} aria-current={path === '/guide/faq' ? 'page' : undefined}>{t.questions}</a>
+        <a href={to(there)} lang={lang === 'zh' ? 'en' : 'zh-Hans'} hreflang={lang === 'zh' ? 'en' : 'zh-Hans'}>{t.other}</a>
+        <a class="pill" href={APP_STORE}>{t.get}</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="foot">
+      <div class="in">
+        <a class="name" href={to(lang === 'zh' ? '/zh/' : '/')} aria-label="Comfy Portal"><Mark size={30} /></a>
+        {t.columns.map((c) => (
+          <nav aria-label={c.name}>
+            <h2>{c.name}</h2>
+            <ul>{c.links.map((l) => <li><a href={to(l.href)} rel={outside(l.href) ? 'noopener' : undefined}>{l.name}</a></li>)}</ul>
+          </nav>
+        ))}
+        <p>{t.note}<br />© 2026 Lotusfino Inc.</p>
+      </div>
+    </footer>
+  </body>
+</html>

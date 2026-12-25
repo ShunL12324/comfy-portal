@@ -1,0 +1,10 @@
+---
+// The app icon's sign: a disc with four arcs that are open to the right.
+const { size = 22, ink = 'currentColor', cut = 'var(--paper)' } = Astro.props;
+const arcs = [1.595, 2.165, 2.735, 3.305].map((r) => {
+  const a = (35 * Math.PI) / 180;
+  const p = (s: number) => `${(0.08 + r * Math.cos(a)).toFixed(3)} ${(s * r * Math.sin(a)).toFixed(3)}`;
+  return `M${p(-1)}A${r} ${r} 0 1 0 ${p(1)}`;
+});
+---
+<svg width={size} height={size} viewBox="-4.12 -4.12 8.24 8.24" aria-hidden="true"><circle r="4.12" fill={ink}></circle>{arcs.map((d) => <path d={d} fill="none" stroke={cut} stroke-width=".31"></path>)}</svg>

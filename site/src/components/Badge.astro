@@ -1,0 +1,6 @@
+---
+import { APP_STORE, frame, to, type Lang } from '../copy/home';
+const { lang } = Astro.props as { lang: Lang };
+const wide = lang === 'zh' ? 147 : 162;
+---
+<a class="badge" href={APP_STORE}><img src={to(lang === 'zh' ? '/app-store-zh.svg' : '/app-store.svg')} width={wide} height="54" alt={frame[lang].badge} /></a>

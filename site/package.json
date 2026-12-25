@@ -1,0 +1,19 @@
+{
+  "name": "comfy-portal-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "packageManager": "pnpm@10.15.0",
+  "dependencies": {
+    "astro": "6.4.8",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2"
+  }
+}
