@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/lost.css';
+import { to } from '../copy/home';
+// GitHub Pages has one page for every address that leads nowhere, so it speaks both languages.
+const words = [
+  { lang: 'en', title: 'This page isn’t here.', text: 'It may have moved, or there is a typo in the address.', home: 'Go to the start', guide: 'Open the guide', base: '/' },
+  { lang: 'zh-Hans', title: '没有找到这一页。', text: '它可能换了地方，也可能是网址有误。', home: '回到首页', guide: '查看指南', base: '/zh/' },
+];
+const arcs = [3.305, 2.735, 2.165, 1.595].map((r) => {
+  const a = (35 * Math.PI) / 180;
+  const p = (s: number) => `${(0.08 + r * Math.cos(a)).toFixed(3)} ${(s * r * Math.sin(a)).toFixed(3)}`;
+  return `M${p(-1)}A${r} ${r} 0 1 0 ${p(1)}`;
+});
+---
+<Base lang="en" title="Page not found · Comfy Portal" text="This page isn’t here." path="/">
+  <main id="content" class="lost">
+    <svg viewBox="-4.12 -4.12 8.24 8.24" aria-hidden="true"><circle r="4.12" fill="currentColor"></circle>{arcs.map((d, i) => <path d={d} style={`--i:${i};--from:${[-118, 96, -52, 171][i]}deg`}></path>)}</svg>
+    {words.map((w, i) => (
+      <div lang={w.lang} hidden={i > 0}>
+        <h1>{w.title}</h1>
+        <p>{w.text}</p>
+        <p class="ways"><a class="pill big" href={to(w.base)}>{w.home}</a><a class="link" href={to(`${w.base}guide/`)}>{w.guide}</a></p>
+      </div>
+    ))}
+  </main>
+  <script>
+    import '../scripts/copy';
+    if (/\/zh(\/|$)/.test(location.pathname)) {
+      const [en, zh] = document.querySelectorAll<HTMLElement>('.lost > div');
+      en.hidden = true;
+      zh.hidden = false;
+      document.title = '没有找到这一页 · Comfy Portal';
+    }
+  </script>
+</Base>

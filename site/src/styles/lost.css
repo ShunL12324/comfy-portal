@@ -1,0 +1,10 @@
+/* The rings of the sign stand anyhow, and turn into their place. */
+.lost { min-height: calc(100svh - 6rem); padding: calc(var(--top) + 3rem) var(--edge) 5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.lost svg { width: 9.5rem; margin-bottom: 2.5rem; }
+.lost path { fill: none; stroke: var(--paper); stroke-width: 0.31; animation: find 1.7s calc(0.35s + var(--i) * 0.12s) cubic-bezier(0.3, 1.12, 0.35, 1) both; }
+@keyframes find { from { rotate: var(--from); } }
+.lost h1 { font-size: clamp(2.125rem, 4.3vw, 3.25rem); line-height: 1.08; letter-spacing: -0.032em; }
+.lost p { margin-top: 1rem; color: var(--soft); font-size: 1.1875rem; text-wrap: balance; }
+.lost .ways { margin-top: 2rem; display: flex; align-items: center; justify-content: center; gap: 1.75rem; font-size: 1.0625rem; }
+.lost :lang(zh) { font-family: 'Plex SC Marks', Plex, 'Plex SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; }
+.lost :lang(zh) h1 { letter-spacing: -0.01em; }

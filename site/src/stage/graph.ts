@@ -352,9 +352,11 @@ export class Graph {
       u.light.value = v.show * (0.36 + 0.64 * lit + 0.6 * flash);
       u.ring.value = ring;
       u.blank.value = blank;
-      u.gone.value = gone;
+      // They come out of the dark as light, not as black plates.
+      const there = smooth(seg(v.show, 0, 0.55));
+      u.gone.value = 1 - (1 - gone) * there;
       g.visible = gone < 1;
-      p.body.visible = blank < 0.5 && gone < 0.5;
+      p.body.visible = blank < 0.5 && gone < 0.5 && there > 0.98;
       for (const d of p.dots) d.material.uniforms.light.value = v.show * (1 - blank) * (1 - smooth(seg(v.cut, 0.6, 1)) * (pinned ? 1 : 0));
       g.updateMatrixWorld(true);
     }

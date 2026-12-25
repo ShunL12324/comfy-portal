@@ -8,8 +8,6 @@
 .guide p { color: var(--soft); font-size: 1.1875rem; line-height: 1.55; letter-spacing: -0.006em; text-wrap: pretty; }
 .guide p b, .cases b { color: var(--ink); font-weight: 500; white-space: nowrap; }
 .guide p code, .guide small code { font-size: 0.875em; color: var(--ink); background: rgb(255 255 255 / 0.08); border-radius: 6px; padding: 0.12em 0.4em; white-space: nowrap; }
-.link { color: var(--ink); text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 0.28em; transition: text-decoration-color 0.2s; }
-.link:hover { text-decoration-color: var(--signal); }
 .lead .link { white-space: nowrap; }
 :lang(zh) .guide p { text-wrap: balance; }
 
@@ -107,8 +105,6 @@ html:not(.js) .switch, html:not(.js) .field { display: none; }
 .next { min-height: 100svh; padding: 8rem 0 9rem; display: flex; flex-direction: column; justify-content: center; }
 .guide .next h2 { font-size: clamp(2.5rem, 4.3vw, 3.875rem); line-height: 1.04; }
 .next p { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
-.next .pill { background: var(--ink); color: #0a0a0b; font-weight: 500; font-size: 1.0625rem; padding: 0.72rem 1.5rem; border-radius: 99px; transition: background 0.2s; }
-.next .pill:hover { background: #fff; }
 .next .link { font-size: 1.0625rem; }
 
 /* The phone without the stage: a flat one, with the same screens. */
