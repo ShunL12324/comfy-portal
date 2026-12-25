@@ -4,7 +4,7 @@ import io, os, sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
-HOST = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4321/comfy-portal'
+HOST = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4321'
 OUT = f'{os.path.dirname(os.path.abspath(__file__))}/../public'
 # Seen small, so there is only the title, and it is large.
 LOOK = """.top, .open .do, .open .words p, astro-dev-toolbar { display: none !important }

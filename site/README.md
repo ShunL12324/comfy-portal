@@ -1,10 +1,10 @@
 # The website
 
-<https://shunl12324.github.io/comfy-portal>, in English and Chinese. Built with [Astro](https://astro.build) and [three.js](https://threejs.org). A push to `main` publishes it (`.github/workflows/deploy-docs.yml`).
+<https://comfyportal.com>, in English and Chinese. Built with [Astro](https://astro.build) and [three.js](https://threejs.org). A push to `main` publishes it (`.github/workflows/deploy-docs.yml`).
 
 ```bash
 pnpm install
-pnpm dev                                  # http://localhost:4321/comfy-portal
+pnpm dev                                  # http://localhost:4321
 pnpm build && python3 scripts/check.py    # links, anchors, addresses, the words of the legal pages
 ```
 

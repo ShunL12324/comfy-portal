@@ -4,7 +4,7 @@ import os, re, sys
 from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlparse
-HERE = os.path.dirname(os.path.abspath(__file__)); DIST = os.path.join(HERE, '../dist'); DOCS = os.path.join(HERE, '../../docs'); BASE = '/comfy-portal'
+HERE = os.path.dirname(os.path.abspath(__file__)); DIST = os.path.join(HERE, '../dist'); DOCS = os.path.join(HERE, '../../docs'); SITE = 'https://comfyportal.com'
 NEEDED = [f'{l}{p}' for l in ('', 'zh/') for p in ('', 'privacy', 'terms', 'guide/', 'guide/local-server', 'guide/remote-server', 'guide/remote-server-runpod', 'guide/workflow-json', 'guide/faq', 'privacy/', 'terms/')]
 class Page(HTMLParser):
     def __init__(s): super().__init__(); s.links, s.ids, s.old, s.words, s.deep, s.skip = [], [], '', [], 0, 0
@@ -36,19 +36,24 @@ links = 0
 for name, p in sorted(pages.items()):
     twice = {i for i in p.ids if p.ids.count(i) > 1}
     if twice: wrong.append(f'{name}: the same id twice: {twice}')
-    here = f'{BASE}/{name}'.replace('index.html', '').replace('.html', '')
+    here = f'/{name}'.replace('index.html', '').replace('.html', '')
     for tag, kind, href in p.links:
-        links += 1; u = urlparse(urljoin('https://site' + here, unescape(href)))
-        if u.scheme in ('mailto', 'data') or u.netloc != 'site': continue
+        links += 1; u = urlparse(urljoin(SITE + here, unescape(href)))
+        if u.scheme in ('mailto', 'data') or f'{u.scheme}://{u.netloc}' != SITE: continue
         if kind == 'data-stage': continue
-        if not u.path.startswith(BASE + '/'): wrong.append(f'{name}: {href} leaves the site'); continue
-        f = there(unquote(u.path[len(BASE) + 1:]))
+        f = there(unquote(u.path))
         if not f: wrong.append(f'{name}: {href} leads nowhere'); continue
         if u.fragment and f in pages and unquote(u.fragment) not in pages[f].ids: wrong.append(f'{name}: {href} names a place that is not there')
     for new in re.findall(r'": ?"([^"]+)"', p.old):
         if new not in p.ids: wrong.append(f'{name}: an old name leads to {new}, which is not there')
 for n in NEEDED:
     if not there(n): wrong.append(f'{n} is missing')
+# The former address may stand nowhere, and the map for search engines names every page once.
+for d, _, fs in os.walk(DIST):
+    for f in fs:
+        if f.endswith(('.html', '.css', '.js', '.xml', '.txt', '.svg')) and re.search(r'shunl12324\.github\.io|["\'(=]/comfy-portal/', open(os.path.join(d, f), encoding='utf-8').read()): wrong.append(f'{f} holds the former address of the site')
+named = re.findall(r'<loc>([^<]+)</loc>', open(f'{DIST}/sitemap.xml', encoding='utf-8').read())
+if sorted(there(unquote(a[len(SITE):])) or a for a in named) != sorted(p for p in pages if p != '404.html'): wrong.append(f'sitemap.xml names other pages than there are: {named}')
 def plain(md):
     md = re.sub(r'^---\n[\s\S]*?\n---\n', '', md); md = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', md); md = re.sub(r'^\s*- |^#+ ', '', md, flags=re.M); return re.sub(r'\*+', '', md)
 for n in ('privacy', 'terms', 'zh/privacy', 'zh/terms'):

@@ -1,13 +1,13 @@
-@font-face { font-family: Plex; src: url('/comfy-portal/fonts/plex-sans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Plex; src: url('/comfy-portal/fonts/plex-sans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
-@font-face { font-family: Plex; src: url('/comfy-portal/fonts/plex-sans-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-@font-face { font-family: Plex Mono; src: url('/comfy-portal/fonts/plex-mono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Plex SC; src: url('/comfy-portal/fonts/plex-sc-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+2000-206F, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF; }
-@font-face { font-family: Plex SC; src: url('/comfy-portal/fonts/plex-sc-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+2000-206F, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF; }
+@font-face { font-family: Plex; src: url('/fonts/plex-sans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Plex; src: url('/fonts/plex-sans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Plex; src: url('/fonts/plex-sans-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Plex Mono; src: url('/fonts/plex-mono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Plex SC; src: url('/fonts/plex-sc-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+2000-206F, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF; }
+@font-face { font-family: Plex SC; src: url('/fonts/plex-sc-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+2000-206F, U+3000-303F, U+4E00-9FFF, U+FF00-FFEF; }
 
 /* Chinese quotation marks and dashes are as wide as a character, so they must not come from the Latin font. */
-@font-face { font-family: Plex SC Marks; src: url('/comfy-portal/fonts/plex-sc-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+2014, U+2018-201D, U+2026; }
-@font-face { font-family: Plex SC Marks; src: url('/comfy-portal/fonts/plex-sc-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+2014, U+2018-201D, U+2026; }
+@font-face { font-family: Plex SC Marks; src: url('/fonts/plex-sc-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+2014, U+2018-201D, U+2026; }
+@font-face { font-family: Plex SC Marks; src: url('/fonts/plex-sc-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; unicode-range: U+2014, U+2018-201D, U+2026; }
 
 :root {
   --paper: #0a0a0b;

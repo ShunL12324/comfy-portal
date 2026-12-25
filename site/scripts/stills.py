@@ -5,7 +5,7 @@ import io, os, subprocess, sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
-HOST = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4321/comfy-portal'
+HOST = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4321'
 OUT = f'{os.path.dirname(os.path.abspath(__file__))}/../public/stage'
 # The point of the score at which an act has settled, and how long it takes to get there.
 ACTS = {'open': (0.5, 400), 'page': (2.7, 900), 'shape': (4.9, 1200), 'gallery': (6.5, 1200), 'end': (9, 1500)}

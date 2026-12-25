@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://shunl12324.github.io/comfy-portal/#film"><img src="repo-assets/readme/film.webp" width="100%" alt="The app icon opens into rings of light, a portrait takes shape out of noise, and pictures gather around it. Opens the film."></a>
+  <a href="https://comfyportal.com/#film"><img src="repo-assets/readme/film.webp" width="100%" alt="The app icon opens into rings of light, a portrait takes shape out of noise, and pictures gather around it. Opens the film."></a>
   <h1>Comfy Portal</h1>
   <p><b>ComfyUI on iPhone and iPad</b></p>
   <p>
@@ -7,9 +7,9 @@
     <br><sub>Version 2.0 is coming soon. The App Store has 1.1.0 today.</sub>
   </p>
   <p>
-    <a href="https://shunl12324.github.io/comfy-portal/#film">Watch the film</a> ·
-    <a href="https://shunl12324.github.io/comfy-portal/">Website</a> ·
-    <a href="https://shunl12324.github.io/comfy-portal/guide/">Guide</a> ·
+    <a href="https://comfyportal.com/#film">Watch the film</a> ·
+    <a href="https://comfyportal.com/">Website</a> ·
+    <a href="https://comfyportal.com/guide/">Guide</a> ·
     <a href="README.zh.md">简体中文</a>
   </p>
 </div>
@@ -55,7 +55,7 @@ Comfy Portal 2.0 is a new native app for iPhone and iPad, with a new design in l
 | iPhone and iPad, iOS 15.1 or later | 1.1.0, the current app | [App Store](https://apps.apple.com/us/app/comfy-portal/id6741044736) |
 | Android | 1.1.0, the current app | [APK on Releases](https://github.com/ShunL12324/comfy-portal/releases/tag/release-v1.1.0) |
 
-Version 1.1.0 has a different design and different features from those shown here, and [adds a server a little differently](https://shunl12324.github.io/comfy-portal/guide/faq#version-1-1-0). See [Releases](https://github.com/ShunL12324/comfy-portal/releases) for what changed in each version.
+Version 1.1.0 has a different design and different features from those shown here, and [adds a server a little differently](https://comfyportal.com/guide/faq#version-1-1-0). See [Releases](https://github.com/ShunL12324/comfy-portal/releases) for what changed in each version.
 
 ## Connect a server
 
@@ -66,7 +66,7 @@ Version 1.1.0 has a different design and different features from those shown her
 2. **Add its address.** In the app, tap Add Server and enter the address, for example `192.168.1.20:8188`.
 3. **Bring your workflows.** Import one from a file or the clipboard, or start from a template.
 
-There is a guide for each place: [at home](https://shunl12324.github.io/comfy-portal/guide/local-server), [on your own host](https://shunl12324.github.io/comfy-portal/guide/remote-server) and [on RunPod](https://shunl12324.github.io/comfy-portal/guide/remote-server-runpod).
+There is a guide for each place: [at home](https://comfyportal.com/guide/local-server), [on your own host](https://comfyportal.com/guide/remote-server) and [on RunPod](https://comfyportal.com/guide/remote-server-runpod).
 
 ### Sync the workflows on your server
 
@@ -74,7 +74,7 @@ Install [Comfy Portal Endpoint](https://github.com/ShunL12324/comfy-portal-endpo
 
 ## Questions
 
-Start with the [FAQ](https://shunl12324.github.io/comfy-portal/guide/faq). To report a problem or suggest something, [open an issue](https://github.com/ShunL12324/comfy-portal/issues) or write to liushun0574@gmail.com.
+Start with the [FAQ](https://comfyportal.com/guide/faq). To report a problem or suggest something, [open an issue](https://github.com/ShunL12324/comfy-portal/issues) or write to liushun0574@gmail.com.
 
 ## Development
 
@@ -106,4 +106,4 @@ npx expo run:android
 
 Free for personal and educational use. Commercial use needs a separate license. See [LICENSE](LICENSE).
 
-Comfy Portal is an independent app. It is not affiliated with ComfyUI. [Privacy](https://shunl12324.github.io/comfy-portal/privacy) · [Terms](https://shunl12324.github.io/comfy-portal/terms)
+Comfy Portal is an independent app. It is not affiliated with ComfyUI. [Privacy](https://comfyportal.com/privacy) · [Terms](https://comfyportal.com/terms)

@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://shunl12324.github.io/comfy-portal/zh/#film"><img src="repo-assets/readme/film.webp" width="100%" alt="App 图标化为一圈圈光环，肖像从噪点中成形，作品环绕在它四周。点按可观看影片。"></a>
+  <a href="https://comfyportal.com/zh/#film"><img src="repo-assets/readme/film.webp" width="100%" alt="App 图标化为一圈圈光环，肖像从噪点中成形，作品环绕在它四周。点按可观看影片。"></a>
   <h1>Comfy Portal</h1>
   <p><b>ComfyUI，尽在 iPhone 与 iPad</b></p>
   <p>
@@ -7,9 +7,9 @@
     <br><sub>2.0 即将推出，App Store 目前提供 1.1.0。</sub>
   </p>
   <p>
-    <a href="https://shunl12324.github.io/comfy-portal/zh/#film">观看影片</a> ·
-    <a href="https://shunl12324.github.io/comfy-portal/zh/">官网</a> ·
-    <a href="https://shunl12324.github.io/comfy-portal/zh/guide/">指南</a> ·
+    <a href="https://comfyportal.com/zh/#film">观看影片</a> ·
+    <a href="https://comfyportal.com/zh/">官网</a> ·
+    <a href="https://comfyportal.com/zh/guide/">指南</a> ·
     <a href="README.md">English</a>
   </p>
 </div>
@@ -55,7 +55,7 @@ Comfy Portal 2.0，为 iPhone 与 iPad 全新原生打造。全新设计，浅�
 | iOS 15.1 及更高版本的 iPhone 与 iPad | 1.1.0，目前的 App | [App Store](https://apps.apple.com/us/app/comfy-portal/id6741044736) |
 | Android | 1.1.0，目前的 App | [Releases 中的 APK](https://github.com/ShunL12324/comfy-portal/releases/tag/release-v1.1.0) |
 
-1.1.0 的设计与功能，和此处所示有所不同，[添加服务器的步骤](<https://shunl12324.github.io/comfy-portal/zh/guide/faq#_1-1-0-版>)也略有差别。各版本的更新内容，请见 [Releases](https://github.com/ShunL12324/comfy-portal/releases)。
+1.1.0 的设计与功能，和此处所示有所不同，[添加服务器的步骤](<https://comfyportal.com/zh/guide/faq#_1-1-0-版>)也略有差别。各版本的更新内容，请见 [Releases](https://github.com/ShunL12324/comfy-portal/releases)。
 
 ## 连上你的服务器
 
@@ -66,7 +66,7 @@ Comfy Portal 2.0，为 iPhone 与 iPad 全新原生打造。全新设计，浅�
 2. **填写地址。** 在 App 中轻点 Add Server，填入地址，例如 `192.168.1.20:8188`。
 3. **带上工作流。** 从文件或剪贴板导入，也可从模板开始。
 
-详细步骤，请见对应指南：[在家中](https://shunl12324.github.io/comfy-portal/zh/guide/local-server)、[在自己的主机上](https://shunl12324.github.io/comfy-portal/zh/guide/remote-server)、[在 RunPod 上](https://shunl12324.github.io/comfy-portal/zh/guide/remote-server-runpod)。
+详细步骤，请见对应指南：[在家中](https://comfyportal.com/zh/guide/local-server)、[在自己的主机上](https://comfyportal.com/zh/guide/remote-server)、[在 RunPod 上](https://comfyportal.com/zh/guide/remote-server-runpod)。
 
 ### 同步服务器上的工作流
 
@@ -74,7 +74,7 @@ Comfy Portal 2.0，为 iPhone 与 iPad 全新原生打造。全新设计，浅�
 
 ## 疑问与反馈
 
-请先查看[常见问题](https://shunl12324.github.io/comfy-portal/zh/guide/faq)。如需反馈问题或提出建议，欢迎[提交 Issue](https://github.com/ShunL12324/comfy-portal/issues)，或写信至 liushun0574@gmail.com。
+请先查看[常见问题](https://comfyportal.com/zh/guide/faq)。如需反馈问题或提出建议，欢迎[提交 Issue](https://github.com/ShunL12324/comfy-portal/issues)，或写信至 liushun0574@gmail.com。
 
 ## 开发
 
@@ -106,4 +106,4 @@ npx expo run:android
 
 个人与教育用途免费。商业用途需另行取得许可，详见 [LICENSE](LICENSE)。
 
-Comfy Portal 是独立开发的 App，与 ComfyUI 官方无关联。[隐私政策](https://shunl12324.github.io/comfy-portal/zh/privacy) · [服务条款](https://shunl12324.github.io/comfy-portal/zh/terms)
+Comfy Portal 是独立开发的 App，与 ComfyUI 官方无关联。[隐私政策](https://comfyportal.com/zh/privacy) · [服务条款](https://comfyportal.com/zh/terms)
