@@ -100,7 +100,6 @@ function follow() {
   let now = parts[0];
   for (const p of parts) if (p.getBoundingClientRect().top + parseFloat(getComputedStyle(p).paddingTop) < line) now = p;
   if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) now = parts[parts.length - 1];
-  parts.forEach((p) => p.classList.toggle('on', parts.indexOf(p) <= parts.indexOf(now)));
   if (now.dataset.scene === part) return;
   part = now.dataset.scene!;
   play();

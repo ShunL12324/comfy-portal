@@ -27,7 +27,7 @@ export function set(s: Setting): Moment {
     works: { turn: 0, light: 0, reach: 1 },
     rails: 1,
     phone: { at: [0, 1.62, 0.63], turn: -9 + s.px * 1.2, tilt: -1.4, light: up },
-    screen: { a: s.screen, b: null, mix: 0 },
+    screen: { a: s.screen, b: null, mix: 0, light: 1 },
     graph: { grow: 0, leave: 0, land: 0, shown: 0 },
     print: { on: 'phone', seen: 0, form: 0, lit: 0, flare: 0, wide: 0 },
     pad: { at: [0, 0, 0], turn: 0, works: 0, light: 0, first: 0 },

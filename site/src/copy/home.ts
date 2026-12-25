@@ -63,7 +63,7 @@ export const home = {
     },
     end: {
       title: 'Your server |is waiting.',
-      need: 'Requires iOS 26.1 or iPadOS 26.1, and your own ComfyUI server.',
+      need: 'Requires iOS 26.1 or iPadOS 26.1 or later, |and your own ComfyUI server.',
       older: { text: 'On an earlier iOS, or on Android?', link: 'Version 1.1.0', href: '/guide/faq#version-1-1-0' },
     },
   },
@@ -75,12 +75,12 @@ export const home = {
     stage: '一部 iPhone 立在一排作品前面，屏幕上是 Comfy Portal 的图库。',
     page: {
       title: '整个工作流，|一页掌握。',
-      text: '常用的参数固定在眼前，其余的收起来。提示词、模型、种子、图片，各有顺手的控件。',
+      text: '常用的参数固定在眼前，其余的收起来。|提示词、模型、种子、图片，各有顺手的控件。',
       alt: '一个小小的工作流浮在暗处，连线收进手机，其中三个节点落到 App 的一页里：提示词、采样器和 LoRA。',
     },
     shape: {
       title: '看它，|渐渐成形。',
-      text: '运行到哪一步，一目了然。服务器开启预览后，还能看着画面成形。离开 App 也无妨，回来时，结果已在等你。',
+      text: '运行到哪一步，一目了然。|服务器开启预览后，还能看着画面成形。|离开 App 也无妨，回来时，结果已在等你。',
       alt: '噪点铺满窗口，渐渐变成一位女性的侧脸，一线暖光沿着她的脸庞落下。',
     },
     gallery: {
@@ -124,7 +124,7 @@ export const home = {
     },
     end: {
       title: '你的服务器，|在等你。',
-      need: '需要 iOS 26.1 或 iPadOS 26.1 及更高版本，以及你自己的 ComfyUI 服务器。App 界面目前为英文。',
+      need: '需要 iOS 26.1 或 iPadOS 26.1 及更高版本，|以及你自己的 ComfyUI 服务器。|App 界面目前为英文。',
       older: { text: '使用较早版本的 iOS，或 Android？', link: '1.1.0 版', href: '/zh/guide/faq#_1-1-0-版' },
     },
   },

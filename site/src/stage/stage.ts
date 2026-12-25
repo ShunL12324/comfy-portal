@@ -44,7 +44,7 @@ export interface Moment {
   rails: number;
   phone: { at: Place; turn: number; tilt: number; light: number };
   /** The phone's screen shows `a`, or `b` on top of it by `mix`. */
-  screen: { a: Texture | null; b: Texture | null; mix: number };
+  screen: { a: Texture | null; b: Texture | null; mix: number; light: number };
   graph: { grow: number; leave: number; land: number; shown: number };
   /** The portrait: on the phone's preview, or in its place on the iPad. */
   print: { on: 'phone' | 'pad'; seen: number; form: number; lit: number; flare: number; wide: number };
@@ -69,6 +69,8 @@ export interface Pictures {
 }
 
 const GROUND = '#0a0a0b';
+/** The height of the bar at the top of the window. */
+export const BAR = 56;
 
 /** One point of the phone's screen in units of the stage, and the screen's size. */
 export const POINT = (3 / 150) * (66.6 / 402);
@@ -97,7 +99,7 @@ const SHINES = 1;
 
 export class Stage {
   readonly renderer: WebGLRenderer;
-  readonly camera = new PerspectiveCamera(30, 1, 0.05, 160);
+  readonly camera = new PerspectiveCamera(30, 1, 1, 100);
   private readonly scene = new Scene();
   private readonly glow: Glow;
   private readonly rails: MeshStandardMaterial;
@@ -246,7 +248,8 @@ export class Stage {
     if (!this.graph) return;
     this.look(camera);
     const p = new Vector3();
-    this.graph.layout(upright, { width: this.width, height: this.height }, (x, y) => {
+    const roof = this.project([0, 1.62 + SCREEN.height / 2 + EDGE, 0.63])[1];
+    this.graph.layout(upright, { width: this.width, height: this.height }, [BAR / this.height, roof / this.height], (x, y) => {
       p.set(x * 2 - 1, 1 - y * 2, 0.5).unproject(this.camera).sub(this.camera.position);
       return p.multiplyScalar((0.8 - this.camera.position.z) / p.z).add(this.camera.position).clone();
     });
@@ -285,6 +288,8 @@ export class Stage {
           float paper = white > 0. ? smoothstep(white, white - .12, length(vWorld.xz)) : 0.;
           gl_FragColor = mix(vec4(tone + sheen, a), vec4(vec3(.80, .80, .806) * light, 1.), paper);
           #include <colorspace_fragment>
+          // Between two of the darkest greys there is no step to be seen.
+          gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.;
         }`,
       uniforms: { color: { value: new Color(GROUND).multiplyScalar(0.75) }, back: { value: new Color(GROUND) }, reach: { value: reach }, opacity: { value: opacity }, light: { value: 1 }, white: { value: 0 } },
       transparent: true,
@@ -308,7 +313,8 @@ export class Stage {
     c.lookAt(...to);
     c.fov = (2 * Math.atan(high / 2 / d) * 180) / Math.PI;
     c.aspect = this.width / this.height;
-    c.near = Math.min(0.05, d / 8);
+    c.near = d / 10;
+    c.far = d * 3 + 60;
     c.updateProjectionMatrix();
     // The middle of the picture may stand beside the middle of the window.
     c.projectionMatrix.elements[8] -= x * 2;
@@ -347,7 +353,7 @@ export class Stage {
     u.mixed.value = m.screen.b ? m.screen.mix : 0;
     const film = (t: Texture | null) => ((t as VideoTexture | null)?.isVideoTexture ? 1 : 0);
     u.film.value.set(film(u.a.value), film(u.b.value));
-    u.light.value = m.phone.light * m.light;
+    u.light.value = m.phone.light * m.screen.light * m.light;
 
     if (this.graph && this.print && this.pad) {
       this.graph.update({ ...m.graph, shown: m.graph.shown * m.light }, (x, y, lift, out) => out.set((x - 201) * POINT, (437 - y) * POINT, 0.0066 + lift).applyMatrix4(p.matrixWorld), p.quaternion);

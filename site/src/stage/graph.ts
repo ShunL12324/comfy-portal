@@ -6,39 +6,44 @@ type Name = keyof typeof faces;
 type Face = { ratio: number; uv: number[]; at?: number[] };
 const face = (n: Name) => faces[n] as Face;
 
-/** Where the nodes float before they settle: the middle of each, in windows from the top left, and when its turn comes (0…1). */
+/**
+ * Where the nodes float before they settle: the middle of each, in windows from the top left, and when its turn comes (0…1).
+ * In an upright window they stand above the phone, and `y` counts from the bar at the top (0) to the phone (1).
+ */
 interface Plan {
   at: Partial<Record<Name, [x: number, y: number, when: number]>>;
   links: [from: Name, port: number, to: Name | 'phone', port: number][];
-  /** The width of a node, of the window's width and at most of its height. */
+  /** The width of a node, of the window's width and at most of its height (upright: of the room above the phone). */
   size: [number, number];
+  /** The three that are pinned to the page, in the order in which they settle: none crosses the way of another. */
+  lands: Name[];
 }
 const wide: Plan = {
-  at: { checkpoint: [0.12, 0.42, 0], lora: [0.319, 0.236, 0.28], prompt: [0.319, 0.42, 0.33], negative: [0.319, 0.584, 0.38], latent: [0.319, 0.732, 0.43], sampler: [0.518, 0.484, 0.68] },
+  at: { checkpoint: [0.12, 0.4, 0], prompt: [0.319, 0.245, 0.28], negative: [0.319, 0.402, 0.33], lora: [0.319, 0.573, 0.38], latent: [0.319, 0.744, 0.43], sampler: [0.518, 0.484, 0.68] },
   links: [
-    ['checkpoint', 0.5, 'lora', 0.5],
     ['checkpoint', 0.5, 'prompt', 0.5],
     ['checkpoint', 0.5, 'negative', 0.5],
-    ['lora', 0.5, 'sampler', 0.24],
-    ['prompt', 0.5, 'sampler', 0.41],
-    ['negative', 0.5, 'sampler', 0.59],
+    ['checkpoint', 0.5, 'lora', 0.5],
+    ['prompt', 0.5, 'sampler', 0.24],
+    ['negative', 0.5, 'sampler', 0.41],
+    ['lora', 0.5, 'sampler', 0.59],
     ['latent', 0.5, 'sampler', 0.76],
     ['sampler', 0.5, 'phone', 0],
   ],
   size: [0.15, 0.27],
+  lands: ['prompt', 'sampler', 'lora'],
 };
+/** Above an upright phone there is room for one node and the three that belong on the page. */
 const tall: Plan = {
-  at: { checkpoint: [0.265, 0.135, 0], latent: [0.265, 0.3, 0.2], lora: [0.735, 0.125, 0.4], prompt: [0.735, 0.222, 0.5], sampler: [0.735, 0.315, 0.62] },
+  at: { checkpoint: [0.265, 0.445, 0], prompt: [0.735, 0.165, 0.4], sampler: [0.735, 0.445, 0.5], lora: [0.735, 0.745, 0.6] },
   links: [
-    ['checkpoint', 0.5, 'lora', 0.5],
     ['checkpoint', 0.5, 'prompt', 0.5],
-    ['latent', 0.5, 'sampler', 0.5],
-    ['checkpoint', 0.5, 'sampler', 0.3],
+    ['checkpoint', 0.5, 'sampler', 0.5],
+    ['checkpoint', 0.5, 'lora', 0.5],
   ],
-  size: [0.4, 0.27],
+  size: [0.4, 0.56],
+  lands: ['lora', 'sampler', 'prompt'],
 };
-/** The three that are pinned to the page land from the top down. */
-const LANDS: Name[] = ['prompt', 'sampler', 'lora'];
 
 const faceVertex = /* glsl */ `
   varying vec2 vUv; varying vec2 vPoint; uniform vec2 size;
@@ -112,16 +117,17 @@ export class Graph {
     private readonly wideAs: number,
   ) {}
 
-  /** Puts the nodes where the window has room for them; `spot` turns a place in the window into one on the stage. */
-  layout(upright: boolean, window: { width: number; height: number }, spot: (x: number, y: number) => Vector3) {
+  /** Puts the nodes where the window has room for them; `spot` turns a place in the window into one on the stage, `room` is what lies above the phone. */
+  layout(upright: boolean, window: { width: number; height: number }, room: [from: number, to: number], spot: (x: number, y: number) => Vector3) {
     const plan = upright ? tall : wide;
     if (plan !== this.plan || !this.nodes.length) this.build((this.plan = plan));
     const across = spot(1, 0.5).distanceTo(spot(0, 0.5));
-    const down = spot(0.5, 1).distanceTo(spot(0.5, 0));
+    const [from, to] = upright ? room : [0, 1];
+    const down = spot(0.5, to).distanceTo(spot(0.5, from));
     this.size = Math.min(plan.size[0] * across, plan.size[1] * down) / this.wideAs;
     for (const n of this.nodes) {
       const [x, y] = plan.at[n.name]!;
-      n.home.copy(spot(x, y));
+      n.home.copy(spot(x, lerp(from, to, y)));
     }
     this.threads.material.uniforms.window.value = [window.width, window.height];
   }
@@ -189,7 +195,7 @@ export class Graph {
     this.group.visible = v.grow > 0.001 && v.shown > 0.001;
     if (!this.group.visible) return;
     for (const n of this.nodes) {
-      const order = LANDS.indexOf(n.name);
+      const order = this.plan.lands.indexOf(n.name);
       const seen = smooth(seg(v.grow, n.when, n.when + 0.3));
       const u = n.mesh.material.uniforms;
       let gone = 0;

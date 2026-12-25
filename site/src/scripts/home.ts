@@ -13,7 +13,7 @@ const play = () => root.classList.contains('play');
 
 /** The acts: where each stands on the score, and when its words are there (see score.ts). */
 const SCORE: Record<Act, { time: [number, number]; said: [number, number] }> = {
-  open: { time: [0, 1], said: [-1, 0.34] },
+  open: { time: [0.5, 1], said: [-1, 0.66] },
   page: { time: [1, 3], said: [2.46, 3] },
   shape: { time: [3, 5], said: [4.55, 5] },
   gallery: { time: [5, 7], said: [5.86, 6.9] },
@@ -46,17 +46,19 @@ if (location.hash === '#film') openFilm();
 let places: { from: number; to: number }[] = [];
 let view = innerHeight;
 let edge = { top: 0, bottom: 0 };
+let text = { top: 0, bottom: 0 };
 let spoken: Pick<Look, 'words' | 'last'> = { words: { open: 0, page: 0, gallery: 0 }, last: 0 };
 /** Text that passes under the bar at the top needs a ground there; the stage does not. */
 function bar() {
   const y = scrollY;
-  root.classList.toggle('over', play() ? (y > edge.top - 56 && y < edge.bottom - 24) || y > places[places.length - 1].to + view * 0.6 : y > view * 0.2);
+  root.classList.toggle('over', play() ? (y > text.top - 56 && y < text.bottom) || y > places[places.length - 1].to + view * 0.6 : y > view * 0.2);
 }
 function measure() {
   view = canvas.clientHeight || innerHeight;
   const y = scrollY;
   const r = solid.getBoundingClientRect();
   edge = { top: r.top + y, bottom: r.bottom + y };
+  text = { top: solid.firstElementChild!.getBoundingClientRect().top + y, bottom: solid.lastElementChild!.getBoundingClientRect().bottom + y };
   places = acts.map(({ el }, i) => {
     const top = el.getBoundingClientRect().top + y;
     if (i === acts.length - 1) return { from: top - view * 0.7, to: top + el.offsetHeight - view };
@@ -131,11 +133,16 @@ async function live() {
       this.video.currentTime = 0;
       this.video.play().catch(() => {});
     },
+    /** It has come to where the page of the run stands. */
+    get over() {
+      return !!this.began && this.video.currentTime > 2.9;
+    },
     get picture() {
       return this.began && this.video.readyState >= 2 && this.video.currentTime > 0 ? this.map : this.still;
     },
   };
   let bare: import('three').Texture | null = null;
+  let open: import('three').Texture | null = null;
 
   const stage: Stage = new Stage(canvas, { works, screen: gallery });
   const look: Look = { upright: false, width: 1, height: 1, ...spoken, time: 0, px: 0, py: 0, opening: 0 };
@@ -163,7 +170,7 @@ async function live() {
   // If the first picture has already stood in for the stage, the stage takes over from it as it is.
   const cover = acts[0].el.querySelector<HTMLElement>('.view')!;
   const shown = +getComputedStyle(cover).opacity;
-  if (t > 0.6 || shown > 0) look.opening = 1;
+  if (t > 0.62 || shown > 0) look.opening = 1;
   const pointer = { x: 0, y: 0 };
   addEventListener('pointermove', (e) => e.pointerType === 'mouse' && Object.assign(pointer, { x: (e.clientX / innerWidth) * 2 - 1, y: 1 - (e.clientY / view) * 2 }));
   document.addEventListener('pointerleave', () => Object.assign(pointer, { x: 0, y: 0 }));
@@ -172,6 +179,8 @@ async function live() {
   let slow = 0;
   let count = 0;
   let words = 0;
+  let turned = t > 3 ? 1 : 0;
+  let dip = false;
   function tick(now: number) {
     requestAnimationFrame(tick);
     const gone = now - before;
@@ -186,7 +195,7 @@ async function live() {
     // A jump over several acts goes through the dark instead of rushing through all of them.
     const far = Math.abs(goal - t) > 1.6;
     shade += ((far ? 0 : 1) - shade) * (1 - Math.exp(-dt / 0.08));
-    if (far && shade < 0.04) t = goal - Math.sign(goal - t) * 0.06;
+    if (far && shade < 0.04) turned = (t = goal - Math.sign(goal - t) * 0.06) > 3 ? 1 : 0;
     if (!far) t += (goal - t) * (1 - Math.exp(-dt / 0.13));
     if (Math.abs(goal - t) < 0.0002) t = goal;
     speak(far ? -9 : t);
@@ -200,8 +209,11 @@ async function live() {
     const said = acts[1].words.classList.contains('on');
     words = said ? words + dt : t > 3 && t < 3.7 ? words : 0;
     run.play(words > 1.3);
-    const screens: Screens = { gallery, bare, run: run.picture };
-    const m = compose(stage.furnished ? t : Math.min(t, 1.05), look, screens);
+    const want = t > 3 ? 1 : 0;
+    if (turned === 1 - want) dip = !run.over;
+    turned = clamp(turned + (want ? dt : -dt) / (t > 3.2 ? 0.25 : 0.8));
+    const screens: Screens = { gallery, bare, run: run.picture, open, turned, dip };
+    const m = compose(stage.furnished ? t : Math.min(t, 1.24), look, screens);
     m.light *= smooth(shade);
     stage.draw(m);
 
@@ -224,10 +236,11 @@ async function live() {
   // The rest of the scenery follows once the first picture stands.
   await sleep(look.opening < 1 ? 900 : 0);
   const small = innerWidth * devicePixelRatio < 1400;
-  const names = ['nodes', small ? 'portrait-small' : 'portrait', 'pad', 'pad-empty', 'cards', 'run', 'run-bare'];
-  const [nodes, portrait, pad, empty, cards, still, page] = await Promise.all(names.map((n) => picture(`${files}${n}.avif`)));
+  const names = ['nodes', small ? 'portrait-small' : 'portrait', 'pad', 'pad-empty', 'cards', 'run', 'run-bare', 'run-open'];
+  const [nodes, portrait, pad, empty, cards, still, page, running] = await Promise.all(names.map((n) => picture(`${files}${n}.avif`)));
   run.still = still;
   bare = page;
+  open = running;
   stage.furnish({ nodes, portrait, pad, empty, cards });
   if (import.meta.env.DEV) {
     const seek = (at: number) => {

@@ -1,8 +1,5 @@
 ---
-// The title of a step. Its number stands in the arc of the app's sign, which is drawn when the step begins.
+// The title of a step, with its number above it.
 const { n, title } = Astro.props as { n: number; title: string };
-const r = 19;
-const a = (35 * Math.PI) / 180;
-const p = (s: number) => `${(r * Math.cos(a)).toFixed(2)} ${(s * r * Math.sin(a)).toFixed(2)}`;
 ---
-<h2><svg class="ring" viewBox="-22 -22 44 44" width="44" height="44" aria-hidden="true"><path d={`M${p(-1)}A${r} ${r} 0 1 0 ${p(1)}`}></path><path class="lit" d={`M${p(-1)}A${r} ${r} 0 1 0 ${p(1)}`} pathLength="1"></path><text y="5.5" text-anchor="middle">{n}</text></svg><span>{title}</span></h2>
+<h2><span class="n">{n}</span>{title}</h2>

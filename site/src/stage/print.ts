@@ -33,7 +33,10 @@ const fragmentShader = /* glsl */ `
     float lod = 6.4 * pow(rough, .7); vec2 stray = vec2(fine, coarse) * exp2(lod) * .0005;
     vec2 calm = clamp(uv, vec2(.03, .02), vec2(.97, .98)); vec3 c = look(clamp(uv + stray, 0., 1.), lod);
     float over = smoothstep(-.10, .0, d) * open;
-    if (over > .001) { vec3 room = look(calm, 5.5); float fall = exp(-pow(max(d, 0.) * 1.35, 1.6)); c = mix(c, mix(vec3(.0031), room, fall), over); }
+    if (over > .001) { vec3 room = look(calm, 5.5) * smoothstep(-.60, -.42, at.y); float fall = exp(-pow(max(d, 0.) * 1.35, 1.6)); c = mix(c, mix(vec3(.0031), room, fall), over); }
+
+    // In an upright window she ends in the dark.
+    c = mix(c, vec3(.0038), smoothstep(-.33, -.50, at.y) * open);
 
     // Without its light the picture is grey. The one line of warm light then runs down her face, and the colour comes with it.
     float warm = (c.r - c.b) / (c.r + .0015); float line = smoothstep(.74, .92, warm) * smoothstep(.012, .06, c.r) * smoothstep(.40, .56, uv.x);

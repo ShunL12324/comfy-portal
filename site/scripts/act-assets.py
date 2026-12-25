@@ -71,7 +71,9 @@ def clip():
         for n, (d, i) in enumerate(frames): Image.fromarray(np.clip(frame(d, i), 0, 255).astype(np.uint8)).save(f'{t}/{n:04d}.png')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', f'{t}/%04d.png', '-vf', 'scale=804:1748:flags=lanczos,setparams=color_trc=bt709:color_primaries=bt709:colorspace=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '26', '-g', '30',
                         '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', '-an', f'{OUT}/run.mp4'], check=True)
-    print(kb('run.mp4'), len(frames), 'frames')
+    # Where the recording ends: for the phone when the page goes on before that.
+    Image.fromarray(np.clip(frame(*frames[-1]), 0, 255).astype(np.uint8)).resize((804, 1748), Image.LANCZOS).save(f'{OUT}/run-open.avif', quality=60, speed=4)
+    print(kb('run.mp4'), len(frames), 'frames', kb('run-open.avif'))
 
 
 def gallery():
