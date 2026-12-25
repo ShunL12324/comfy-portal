@@ -62,7 +62,11 @@ const { agent } = t;
           </ol>
           <p class="small"><Rich text={agent.more} /></p>
         </div>
-        <div class="frame"><img src={to('/stage/night-street.avif')} width="960" height="1440" alt={agent.alt} loading="lazy" decoding="async" /></div>
+        <div class="frame">
+          <img class="broken" src={to('/stage/night-street-broken.avif')} width="640" height="960" alt="" loading="lazy" decoding="async" />
+          <p class="state" aria-hidden="true">{agent.failed}</p>
+          <img class="whole" src={to('/stage/night-street.avif')} width="960" height="1440" alt={agent.alt} loading="lazy" decoding="async" />
+        </div>
       </section>
 
       <section class="connect">

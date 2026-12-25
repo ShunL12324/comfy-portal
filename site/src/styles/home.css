@@ -85,19 +85,24 @@ html:not(.play) .solid::before, html:not(.play) .solid::after { display: none; }
 .talk .reply { margin-top: 1.375rem; text-wrap: pretty; }
 .reply code { white-space: nowrap; }
 .solid .small { margin-top: 2.5rem; font-size: 0.9375rem; color: var(--faint); }
-.frame { width: min(27rem, 34vw, 52svh); aspect-ratio: 2 / 3; border-radius: 1.75rem; overflow: clip; background: #0e0e10; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
-.frame img { width: 100%; height: 100%; object-fit: cover; }
-/* Question, two looks, the change, the answer; then the picture that had failed. */
+.frame { position: relative; width: min(27rem, 34vw, 52svh); aspect-ratio: 2 / 3; border-radius: 1.75rem; overflow: clip; background: #0e0e10; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.solid .state { position: absolute; left: 1.5rem; bottom: 1.25rem; display: flex; align-items: center; gap: 0.55rem; font-size: 0.9375rem; color: var(--soft); }
+.state::before { content: ''; width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: #ff7467; }
+/* Question, two looks, the change, the answer; then the picture of the run that had broken off. */
 .play .talk li { transition: opacity 0.9s, translate 1.2s var(--settle); }
-.play .frame img { transition: opacity 2.4s cubic-bezier(0.3, 0.1, 0.3, 1), filter 2.8s cubic-bezier(0.3, 0.1, 0.3, 1), scale 3.2s var(--settle); }
+.play .frame .whole { transition: opacity 2.4s cubic-bezier(0.3, 0.1, 0.3, 1), filter 2.8s cubic-bezier(0.3, 0.1, 0.3, 1), scale 3.2s var(--settle); }
+.play .state { transition: opacity 0.7s; }
 .play .story:not(.run) .talk li { opacity: 0; translate: 0 0.75rem; }
-.play .story:not(.run) .frame img { opacity: 0; filter: blur(28px); scale: 1.05; }
+.play .story:not(.run) .whole { opacity: 0; filter: blur(28px); scale: 1.05; }
+.play .run .state { opacity: 0; }
 .play .run .talk li { transition-delay: calc(var(--at, 0) * 1s); }
 .talk li:nth-child(2) { --at: 1; }
 .talk li:nth-child(3) { --at: 1.6; }
 .talk li:nth-child(4) { --at: 2.5; }
 .talk li:nth-child(5) { --at: 3.7; }
-.play .run .frame img { transition-delay: 4.7s; }
+.play .run .state { transition-delay: 3.7s; }
+.play .run .whole { transition-delay: 4.7s; }
 
 .connect ol { counter-reset: n; margin-top: 3.75rem; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 0 4rem; }
 .connect li { counter-increment: n; border-top: 1px solid var(--line); padding-top: 1.125rem; }

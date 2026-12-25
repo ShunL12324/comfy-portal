@@ -65,14 +65,47 @@ def drawn():
     return out
 
 
+# Where a finger touches the recording (as in the App Store preview): seconds of the recording, points of the screen.
+HAND = [
+    [(2.53, 52, 440), (2.60, 60, 440), (2.70, 71, 440), (2.80, 82, 440), (2.90, 92, 440), (2.97, 100, 440), (3.17, 111, 440), (3.40, 122, 440), (3.46, 124, 440)],
+    'way',
+    [(4.50, 240, 824), (4.60, 240, 824)],
+]
+
+
+def hand():
+    """The ways of the finger; where it moves the page, it goes with the page (list 1 of the recording's ways) and lifts after 300 points."""
+    r = json.load(open(f'{F}/store-run.way.json'))[1]; go = [v - r['way'][0] for v in r['way']]
+    a = max(j for j in range(len(go)) if all(abs(v) < 1 for v in go[:j + 1])); b = next(j for j in range(len(go)) if abs(go[j]) >= 300 or j == len(go) - 1)
+    return [[((r['first'] + j) / 30, 200, 330 - go[j]) for j in range(a, b + 1)] if w == 'way' else w for w in HAND]
+
+
+YY, XX = np.mgrid[0:H, 0:W].astype(np.float32); PT = W / 402
+soft = lambda x: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, x)))
+
+
+def touched(a, t, ways):
+    """The mark of a finger: a pale disc with a fine edge."""
+    a = a.copy()
+    for w in ways:
+        t0, t1 = w[0][0], w[-1][0]; go = min(soft((t - t0 + .22) / .14), 1 - soft((t - t1 - .04) / .22))
+        if go <= 0: continue
+        down = soft((t - t0 + .07) / .07) * (1 - soft((t - t1) / .1)); u = min(t1, max(t0, t)); x, y = (float(np.interp(u, [q[0] for q in w], [q[k] for q in w])) * PT for k in (1, 2)); r = (27 - 4 * down) * PT
+        d = np.hypot(XX - x, YY - y); a *= 1 - (np.exp(-np.maximum(0, d - r + 2) / 6) * .34 * go)[..., None]
+        m = ((np.clip((r - d) / 1.6 + .5, 0, 1) * (.26 + .16 * down) + np.clip(1 - np.abs(d - r + 2) / 2.2, 0, 1) * .30) * go)[..., None]; a = a * (1 - m) + 255 * m
+    return a
+
+
 def clip():
+    ways = hand()
     with tempfile.TemporaryDirectory() as t:
-        frames = [('store-run', i) for i in range(FIRST, 159)] + [('store-gen', i) for i in range(1, 31)]
-        for n, (d, i) in enumerate(frames): Image.fromarray(np.clip(frame(d, i), 0, 255).astype(np.uint8)).save(f'{t}/{n:04d}.png')
+        # The page rests for a moment until the finger is there.
+        frames = [('store-run', FIRST, i) for i in range(FIRST - 9, FIRST)] + [('store-run', i, i) for i in range(FIRST, 159)] + [('store-gen', i, 0) for i in range(1, 31)]
+        for n, (d, i, at) in enumerate(frames): Image.fromarray(np.clip(touched(frame(d, i), (at - 1) / 30, ways) if at else frame(d, i), 0, 255).astype(np.uint8)).save(f'{t}/{n:04d}.png')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', f'{t}/%04d.png', '-vf', 'scale=804:1748:flags=lanczos,setparams=color_trc=bt709:color_primaries=bt709:colorspace=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '26', '-g', '30',
                         '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', '-an', f'{OUT}/run.mp4'], check=True)
     # Where the recording ends: for the phone when the page goes on before that.
-    Image.fromarray(np.clip(frame(*frames[-1]), 0, 255).astype(np.uint8)).resize((804, 1748), Image.LANCZOS).save(f'{OUT}/run-open.avif', quality=60, speed=4)
+    Image.fromarray(np.clip(frame(*frames[-1][:2]), 0, 255).astype(np.uint8)).resize((804, 1748), Image.LANCZOS).save(f'{OUT}/run-open.avif', quality=60, speed=4)
     print(kb('run.mp4'), len(frames), 'frames', kb('run-open.avif'))
 
 
@@ -111,6 +144,11 @@ def gallery():
 
 def story():
     im = Image.open(f'{FILM}/art/alley.jpg').convert('RGB'); im.resize((960, 1440), Image.LANCZOS).save(f'{OUT}/night-street.avif', quality=62, speed=4); print(kb('night-street.avif'))
+    # The run that broke off: an early step of the same picture, all colour and grain.
+    w, h, cell = 640, 960, 4; far = np.asarray(im.resize((w // 8, h // 8), Image.LANCZOS).filter(ImageFilter.GaussianBlur(5.5)).resize((w, h), Image.BICUBIC)).astype(np.float32) / 255; rng = np.random.default_rng(7)
+    grain = np.kron(rng.normal(0, 1, (h // cell, w // cell)), np.ones((cell, cell))); tone = np.kron(rng.normal(0, 1, (h // cell, w // cell, 3)), np.ones((cell, cell, 1)))
+    lum = far.mean(2, keepdims=True); a = (far * .8 + lum * .2) * .40 + .030; a = a * (1 + grain[..., None] * .34 + tone * .10) + grain[..., None] * .012
+    Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).save(f'{OUT}/night-street-broken.avif', quality=48, speed=4); print(kb('night-street-broken.avif'))
 
 
 for w in sys.argv[1:] or ('page', 'clip', 'gallery', 'story'): globals()[w]()

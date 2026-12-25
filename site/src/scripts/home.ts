@@ -137,7 +137,7 @@ async function live() {
     },
     /** It has come to where the page of the run stands. */
     get over() {
-      return !!this.began && this.video.currentTime > 2.9;
+      return !!this.began && this.video.currentTime > 3.2;
     },
     get picture() {
       return this.began && this.video.readyState >= 2 && this.video.currentTime > 0 ? this.map : this.still;
