@@ -40,7 +40,7 @@
 .open .words p { margin-top: 1.625rem; }
 .words p > span:not(.w) { display: inline-block; white-space: pre-wrap; }
 .do { margin-top: 2rem; display: flex; align-items: center; gap: 1.75rem; }
-.watch { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 500; color: var(--ink); padding: 0.6rem 0; }
+.watch { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 500; color: var(--ink); padding: 0.6rem 0.5rem; margin-inline: -0.5rem; }
 .watch svg { color: var(--soft); transition: translate 0.4s var(--settle), color 0.3s; }
 .watch:hover svg { translate: 0.12rem 0; color: var(--ink); }
 
@@ -133,6 +133,8 @@ details[open]::details-content { block-size: auto; opacity: 1; }
 
 .film { position: fixed; inset: 0; margin: auto; width: min(100vw - 2rem, 80rem, (100svh - 7rem) * 16 / 9); max-width: none; max-height: none; border: 0; padding: 0; background: none; overflow: visible; opacity: 0; transform: scale(0.97); transition: opacity 0.35s, transform 0.6s var(--settle), overlay 0.6s allow-discrete, display 0.6s allow-discrete; }
 .film[open] { opacity: 1; transform: none; }
+/* Opened by its address, the window itself has the focus: it needs no ring. */
+.film:focus-visible { outline: none; }
 @starting-style { .film[open] { opacity: 0; transform: scale(0.97); } }
 .film video { width: 100%; border-radius: 18px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 40px 120px rgb(0 0 0 / 0.8); }
 .film::backdrop { background: rgb(0 0 0 / 0.86); backdrop-filter: blur(18px); }

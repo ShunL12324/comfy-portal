@@ -16,5 +16,5 @@ const id = kind === 'ip' ? 'address' : kind;
 <div class:list={['field', { long: kind === 'pod' }]} data-field={kind} data-example={example} data-tail={tail}>
   <label for={id}>{label}</label>
   <div class="line"><input id={id} type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder={example} aria-describedby={`${id}-hint`} /><span class="tail" aria-hidden="true">{tail}</span></div>
-  <p id={`${id}-hint`} data-wrong={wrong}><Rich text={hint} /></p>
+  <p id={`${id}-hint`} data-wrong={wrong} aria-live="polite"><Rich text={hint} /></p>
 </div>

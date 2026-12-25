@@ -64,6 +64,9 @@ html:lang(zh) { line-break: strict; font-family: 'Plex SC Marks', Plex, 'Plex SC
 /* Nothing moves from the browser's own colours to these while the page is being built. */
 html:not(.ready) *, html:not(.ready) ::before, html:not(.ready) ::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+/* On their own, because a browser that does not know this part of a folded text drops the whole rule. */
+html:not(.ready) ::details-content { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { ::details-content { transition-duration: 0.01ms !important; } }
 
 .link { color: var(--ink); text-decoration: underline; text-decoration-color: rgb(var(--veil) / 0.3); text-underline-offset: 0.28em; transition: text-decoration-color 0.2s; }
 .link:hover { text-decoration-color: var(--signal); }

@@ -51,6 +51,7 @@
 .js .way > .about h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .about h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
 .js .way > .about + .step { padding-top: 7rem; }
+html:not(.js) .way + .way { padding-top: 7rem; }
 
 /* Steps inside a part. */
 .list { counter-reset: n; margin-top: 2rem; border-top: 1px solid var(--line); }
@@ -110,7 +111,7 @@ html:not(.js) .choice { display: none; }
 :checked + .track { background: var(--ink); }
 :checked + .track::after { translate: 1rem 0; background: var(--paper); }
 .switch :focus-visible + .track { outline: 2px solid var(--signal); outline-offset: 3px; }
-html:not(.js) .switch, html:not(.js) .field { display: none; }
+html:not(.js) :is(.switch, .field, [data-copy]) { display: none; }
 
 .field { margin-top: 2.75rem; }
 .field label { font-size: 1rem; font-weight: 500; color: var(--soft); }

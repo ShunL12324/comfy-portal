@@ -10,8 +10,10 @@ follow();
 /** A link to a question opens its answer. */
 function reach() {
   const { goal, moved } = reached();
-  if (goal instanceof HTMLDetailsElement) goal.open = true;
-  if (moved) goal?.scrollIntoView({ behavior: 'instant' });
+  const folded = goal instanceof HTMLDetailsElement && !goal.open;
+  if (folded) goal.open = true;
+  // The open answer makes the page longer, so the browser may not have come far enough.
+  if (moved || folded) goal?.scrollIntoView({ behavior: 'instant' });
 }
 addEventListener('hashchange', reach);
 reach();

@@ -2,6 +2,7 @@
 import Items from './Items.astro';
 import Rich from './Rich.astro';
 import Text from './Text.astro';
+import Words from './Words.astro';
 import type { Lang } from '../copy/home';
 import { legal, read, type Block } from '../copy/legal';
 import { slug } from '../copy/slug';
@@ -28,8 +29,8 @@ const sections = parts.map((p) => ({ ...p, id: name(p.title), blocks: p.blocks.m
   </Fragment>
   {sections.map((s) => (
     <section class="group">
-      <h2 id={s.id}>{s.title}</h2>
-      <div class="prose">{s.blocks.map((b) => (b.kind === 'ul' ? <Items list={b.list} /> : b.kind === 'h3' ? <h3 id={(b as { id?: string }).id}>{b.text}</h3> : <p><Rich text={b.text} /></p>))}</div>
+      <h2 id={s.id}><Words text={s.title} /></h2>
+      <div class="prose">{s.blocks.map((b) => (b.kind === 'ul' ? <Items list={b.list} /> : b.kind === 'h3' ? <h3 id={(b as { id?: string }).id}><Words text={b.text} /></h3> : <p><Rich text={b.text} /></p>))}</div>
     </section>
   ))}
 </Text>

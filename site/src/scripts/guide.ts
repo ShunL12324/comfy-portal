@@ -121,8 +121,9 @@ const fields = all('.field').map((box) => {
     test(use.full, f.known);
     // Something is only wrong once the reader has gone on.
     const wrong = !!text && !f.known && document.activeElement !== input;
-    hint.replaceChildren(...(wrong ? [box.dataset.wrong!] : rule));
+    if (wrong !== hint.classList.contains('wrong')) hint.replaceChildren(...(wrong ? [hint.dataset.wrong!] : rule));
     hint.classList.toggle('wrong', wrong);
+    input.ariaInvalid = `${wrong}`;
   };
   input.addEventListener('input', () => (take(), enter()));
   input.addEventListener('focus', () => (take(), enter()));
@@ -281,5 +282,22 @@ if (main.dataset.small && !roomy.matches && !inside) scenes.push(main.dataset.sm
   },
   () => {},
 );
-// The window can become a small or a roomy one later.
-roomy.addEventListener('change', () => location.reload());
+// Turning the device can make the window a roomy or a small one: then the page starts again, with everything as it was left.
+const inputs = all<HTMLInputElement>('input');
+try {
+  const left: (string | boolean)[] = JSON.parse(sessionStorage.getItem('cp-left') ?? '[]');
+  sessionStorage.removeItem('cp-left');
+  if (left.length === inputs.length)
+    inputs.forEach((i, n) => {
+      if (i.type === 'text') i.value = left[n] as string;
+      else if (left[n] !== i.checked && (left[n] || i.type === 'checkbox')) i.click();
+    });
+  for (const f of fields) f.take();
+  enter();
+  roomy.addEventListener('change', () => {
+    sessionStorage.setItem('cp-left', JSON.stringify(inputs.map((i) => (i.type === 'text' ? i.value : i.checked))));
+    location.reload();
+  });
+} catch {
+  roomy.addEventListener('change', () => location.reload());
+}

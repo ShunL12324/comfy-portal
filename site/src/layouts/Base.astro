@@ -29,10 +29,18 @@ const url = (p: string) => new URL(to(p), Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={text} />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Comfy Portal" />
+    <meta property="og:url" content={url(here)} />
+    <meta property="og:image" content={url(`/share-${lang}.jpg`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={url(here)} />
     <link rel="alternate" hreflang="en" href={url(path)} />
     <link rel="alternate" hreflang="zh-Hans" href={url(`/zh${path}`)} />
+    <link rel="icon" href={to('/icon-48.png')} sizes="48x48" type="image/png" />
     <link rel="icon" href={to('/icon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={to('/icon-180.png')} />
     {['sans-Medium', 'sans-Regular', ...(lang === 'zh' ? ['sc-Medium', 'sc-Regular'] : [])].map((f) => <link rel="preload" href={to(`/fonts/plex-${f}.woff2`)} as="font" type="font/woff2" crossorigin />)}
     <noscript><style is:inline>.top { --ground: 1; }</style></noscript>
     {kind === 'page' && (

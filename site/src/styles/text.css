@@ -10,7 +10,7 @@
 .text :is(h1, h2, h3) { font-weight: 400; }
 .text h1 { font-size: clamp(3.25rem, 5.4vw, 4.875rem); line-height: 1.02; letter-spacing: -0.042em; }
 .text h1 span { display: inline-block; white-space: pre-wrap; }
-:lang(zh) :is(h1, h2, h3) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
+:lang(zh) :is(h1, h2) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
 .text :is(p, li) { color: var(--soft); line-height: 1.6; text-wrap: pretty; }
 .text :is(p, li) b { color: var(--ink); font-weight: 500; }
 .text :is(p, li) code { color: var(--ink); background: rgb(var(--veil) / 0.08); border-radius: 6px; padding: 0.12em 0.4em; font-size: 0.875em; white-space: nowrap; }
@@ -33,6 +33,9 @@
 .answer { padding: 0 3rem 1.875rem 0; }
 .prose { padding: 1.5rem 0 0.5rem; border-top: 1px solid var(--line); }
 .prose h3 { font-size: 1.125rem; font-weight: 500; line-height: 1.5; margin-top: 2.25rem; }
+:lang(zh) :is(.prose, summary) h3 { letter-spacing: 0; }
+/* "本地网络：" and a space: together they would leave a hole. */
+:lang(zh) .prose li > b:first-child { font-feature-settings: 'halt'; }
 .prose > h3:first-child { margin-top: 0; }
 .prose > h3 + * { margin-top: 0.625rem; }
 :is(.answer, .prose) :is(p, li) { font-size: 1.125rem; }

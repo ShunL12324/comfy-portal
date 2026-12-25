@@ -2,6 +2,7 @@
 import Lines from './Lines.astro';
 import Rich from './Rich.astro';
 import Text from './Text.astro';
+import Words from './Words.astro';
 import type { Lang } from '../copy/home';
 import { faq } from '../copy/faq';
 import { slug } from '../copy/slug';
@@ -12,11 +13,11 @@ const t = faq[lang];
   <h1 slot="title"><Lines text={t.title} /></h1>
   {t.groups.map((g) => (
     <section class="group" id={slug(g.name)}>
-      <h2>{g.name}</h2>
+      <h2><Words text={g.name} /></h2>
       <div>
         {g.list.map((q) => (
           <details id={slug(q.q)}>
-            <summary><h3>{q.q}</h3></summary>
+            <summary><h3><Words text={q.q} /></h3></summary>
             <div class="answer">{q.a.map((a) => (typeof a === 'string' ? <p><Rich text={a} /></p> : <ul>{a.map((l) => <li><Rich text={l} /></li>)}</ul>))}</div>
           </details>
         ))}
@@ -24,7 +25,7 @@ const t = faq[lang];
     </section>
   ))}
   <section class="group" id={slug(t.more.title)}>
-    <h2>{t.more.title}</h2>
+    <h2><Words text={t.more.title} /></h2>
     <p class="more"><Rich text={t.more.text} /></p>
   </section>
 </Text>
