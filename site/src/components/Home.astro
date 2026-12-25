@@ -17,8 +17,10 @@ const { agent } = t;
 ---
 <Base lang={lang} title={t.head.title} text={t.head.text} path="/" kind="home">
   <script is:inline slot="head">
-    // Without scripts, or with reduced motion, every act is a picture and the page does not move.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('play');
+    // Without scripts, with reduced motion, or in an old browser, every act is a picture and the page does not move.
+    if (CSS.supports('height: 1svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('play');
+    // The same if the script does not get through (copy.ts ends this wait).
+    late = setTimeout(() => (document.documentElement.classList.remove('play'), document.querySelector('.top').style.setProperty('--ground', 1)), 9000);
   </script>
   <main id="page-content" data-stage={to('/stage/')}>
     <canvas class="stage" aria-hidden="true"></canvas>

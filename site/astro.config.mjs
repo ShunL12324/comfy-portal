@@ -22,11 +22,14 @@ const slashes = {
   },
 };
 
+// Version 1.1.0 opens the guides in its own window, on iOS 15, too. Astro itself builds for the newest browsers only.
+const older = { name: 'older-browsers', configEnvironment: (name) => (name === 'client' ? { build: { target: 'safari15' } } : undefined) };
+
 export default defineConfig({
   site: 'https://shunl12324.github.io',
   base: '/comfy-portal',
   build: { format: 'preserve', assets: 'assets', inlineStylesheets: 'never' },
   devToolbar: { enabled: false },
   integrations: [slashes],
-  vite: { build: { chunkSizeWarningLimit: 900 } },
+  vite: { build: { chunkSizeWarningLimit: 900 }, plugins: [older] },
 });

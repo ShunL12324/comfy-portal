@@ -85,7 +85,8 @@ function toScore(y: number) {
   return 0;
 }
 function toPage(t: number) {
-  const i = Math.max(0, acts.findLastIndex(({ time }) => t >= time[0]));
+  let i = acts.length - 1;
+  while (i > 0 && t < acts[i].time[0]) i--;
   return lerp(places[i].from, places[i].to, seg(t, ...acts[i].time));
 }
 

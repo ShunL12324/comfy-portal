@@ -1,5 +1,7 @@
 // Once the page has stood in the window as it is meant to look, colours and sizes may move.
 requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+// The script is here: the page can count on it.
+clearTimeout((window as { late?: number }).late);
 
 /** The buttons beside commands copy what stands next to them. */
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {

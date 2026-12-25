@@ -282,7 +282,10 @@ main.classList.add('led');
 const scenes = roomy.matches ? parts.flatMap((p) => [p.dataset.phone, p.dataset.https].filter(Boolean) as Scene[]) : [];
 if (fields.length && roomy.matches) scenes.push('form');
 if (main.dataset.small && !roomy.matches && !inside) scenes.push(main.dataset.small as Scene, ...adding.map((p) => p.dataset.phone as Scene));
-(scenes.length ? screen.load(files, scenes) : Promise.reject('no phone')).then(
+const phone = scenes.length ? screen.load(files, scenes) : Promise.reject('no phone');
+// A browser that can't read its pictures shows no empty phone.
+if (scenes.length && !roomy.matches) phone.catch(() => $('.side')?.remove());
+phone.then(
   async () => {
     // The page begins with its first scene in place.
     screen.settle();

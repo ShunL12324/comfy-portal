@@ -33,6 +33,8 @@ const names = old[lang === 'zh' ? `/zh${path}` : path];
   <script is:inline slot="head">
     document.documentElement.classList.add('js');
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('play');
+    // If the script does not get through, the page is the one without scripts (copy.ts ends this wait).
+    late = setTimeout(() => (document.documentElement.classList.remove('js', 'play'), document.querySelector('.top').style.setProperty('--ground', 1)), 9000);
   </script>
   <main id="page-content" class="guide" data-stage={to('/stage/')} data-small={small} data-old={names && JSON.stringify(names)}>
     <canvas class="scene" aria-hidden="true"></canvas>
@@ -42,7 +44,7 @@ const names = old[lang === 'zh' ? `/zh${path}` : path];
       <p class="lead"><Rich text={lead} /></p>
       {soon && !OUT && <p class="soon"><Rich text={soon} /></p>}
       <slot name="intro" />
-      {glance && <div class="glance" aria-hidden="true"><div class="device"><img src={to('/stage/guide-start.avif')} width="804" height="1748" alt="" /></div></div>}
+      {glance && <div class="glance" aria-hidden="true"><div class="device"><img src={to('/stage/guide-start.avif')} width="804" height="1748" alt="" onerror="this.closest('.glance').remove()" /></div></div>}
     </header>
     <slot />
     {next && (
