@@ -5,6 +5,7 @@ import Command from './Command.astro';
 import Lines from './Lines.astro';
 import Rich from './Rich.astro';
 import Still from './Still.astro';
+import Words from './Words.astro';
 import '../styles/home.css';
 import { frame, home, to, type Lang } from '../copy/home';
 import { OUT, release } from '../copy/release';
@@ -88,7 +89,7 @@ const { agent } = t;
       <section class="questions">
         <h2><Lines text={t.questions.title} /></h2>
         <div>
-          {t.questions.list.map((q) => <details name="q"><summary>{q.q}</summary><div class="answer"><p><Rich text={q.a} /></p></div></details>)}
+          {t.questions.list.map((q) => <details name="q"><summary><Words text={q.q} /></summary><div class="answer"><p><Rich text={q.a} /></p></div></details>)}
           <a class="link all" href={to(t.questions.href)}>{t.questions.all}</a>
         </div>
       </section>
@@ -99,7 +100,7 @@ const { agent } = t;
       <div class="words">
         <h2><Lines text={t.end.title} /></h2>
         <Badge lang={lang} />
-        <div class="small"><p><Lines text={t.end.need} /></p><p>{t.end.older.text} <a class="link" href={to(t.end.older.href)}>{t.end.older.link}</a></p></div>
+        <div class="small"><p><Lines text={t.end.need} /></p><p><span>{t.end.older.text}</span> <a class="link" href={to(t.end.older.href)}>{t.end.older.link}</a></p></div>
       </div>
     </section>
   </main>

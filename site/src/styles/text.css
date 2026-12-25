@@ -23,7 +23,7 @@
 .group details:last-of-type { border-bottom: 1px solid var(--line); }
 .group summary { list-style: none; cursor: pointer; padding: 1.4375rem 3rem 1.4375rem 0; position: relative; }
 .group summary::-webkit-details-marker { display: none; }
-.group summary h3 { font-size: 1.1875rem; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; text-wrap: pretty; }
+.group summary h3 { font-size: 1.1875rem; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
 .group summary::before, .group summary::after { content: ''; position: absolute; right: 0.375rem; top: 50%; width: 0.8125rem; height: 1px; background: var(--faint); transition: transform 0.5s var(--settle), background 0.2s; }
 .group summary::after { transform: rotate(90deg); }
 .group summary:hover::before, .group summary:hover::after { background: var(--ink); }

@@ -30,7 +30,7 @@ export const home = {
     },
     agent: {
       title: 'Something fails? |Ask the agent.',
-      text: 'It finds out why, changes the workflow and runs it again. You can undo the edits it makes.',
+      text: 'It finds out why, changes the workflow and runs it again. You can undo its edits.',
       more: 'Agent works with the AI provider you choose, using your own API key.',
       you: 'Why did Night Street fail?',
       failed: 'Failed',
