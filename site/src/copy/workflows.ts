@@ -1,4 +1,4 @@
-// How a workflow comes into the app. The facts are those of docs/guide/workflow-json.md; `code` and **names on a screen** are marked.
+// How a workflow comes into the app. `code` and **names on a screen** are marked.
 import { ENDPOINT } from './home';
 const clone = `cd ComfyUI/custom_nodes\ngit clone ${ENDPOINT}`;
 

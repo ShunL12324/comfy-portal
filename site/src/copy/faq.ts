@@ -1,4 +1,4 @@
-// Questions and answers. The facts are those of docs/guide/faq.md. An answer is made of paragraphs, and of lists where there is an array.
+// Questions and answers. An answer is made of paragraphs, and of lists where there is an array.
 import { ENDPOINT, REPO } from './home';
 import { OUT, release } from './release';
 const APK = `${REPO}/releases/tag/release-v1.1.0`;

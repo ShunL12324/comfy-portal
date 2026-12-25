@@ -1,5 +1,5 @@
 import { OUT } from './release';
-// The first page of the guide: where ComfyUI runs, and what comes after. The facts are those of docs/guide/index.md.
+// The first page of the guide: where ComfyUI runs, and what comes after.
 export const start = {
   en: {
     head: { title: 'Set up Comfy Portal', text: 'Comfy Portal runs your workflows on a ComfyUI server of your own. Choose where ComfyUI runs, and connect in a few steps.' },

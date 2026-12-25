@@ -1,4 +1,4 @@
-// The guide for a server away from home. The facts are those of docs/guide/remote-server.md; `code` and **names in the app** are marked.
+// The guide for a server away from home. `code` and **names in the app** are marked.
 import { START } from './home';
 import { shared } from './guide';
 export const TAILNET = '100.101.102.103';

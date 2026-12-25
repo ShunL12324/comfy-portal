@@ -1,4 +1,4 @@
-// The guide for ComfyUI on a rented GPU. The facts are those of docs/guide/remote-server-runpod.md; `code` and **names on a screen** are marked.
+// The guide for ComfyUI on a rented GPU. `code` and **names on a screen** are marked.
 import { shared } from './guide';
 export const POD = 'abc123xyz';
 export const TAIL = '-8188.proxy.runpod.net';
