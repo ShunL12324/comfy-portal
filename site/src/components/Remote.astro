@@ -68,7 +68,7 @@ const [before, after] = file.split('YOUR_TOKEN');
     <section class="step" data-part="find" data-phone="start" data-row="cloud">
       <Step n={3} level={3} title={b.caddy.title} />
       <p><Rich text={b.caddy.text} /></p>
-      <Block lang={lang}><b data-host>{domain}</b>{before}<b>YOUR_TOKEN</b>{after}</Block>
+      <Block lang={lang} name="Caddyfile"><b data-host>{domain}</b>{before}<b>YOUR_TOKEN</b>{after}</Block>
       <Field kind="domain" example={DOMAIN} label={b.caddy.label} hint={b.caddy.hint} wrong={b.caddy.wrong} />
       <p class="also"><Rich text={b.caddy.other} /></p>
     </section>

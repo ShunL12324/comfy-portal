@@ -25,4 +25,5 @@ html.embed, html.embed:lang(zh) { font-family: Plex, -apple-system, 'PingFang SC
 .embed .rows { margin-top: 20px; }
 .embed :is(.code.large code, .block code, .guide .answer) { font-size: 13px; line-height: 20px; }
 .embed :is(.fields, .cases) > div { grid-template-columns: 1fr; gap: 4px; }
+.embed :is(.fields, .cases) dt { font-size: 15px; line-height: 20px; }
 .embed .link { text-underline-offset: 2px; }

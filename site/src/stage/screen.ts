@@ -6,7 +6,7 @@ const HIGH = 874;
 
 /* The Add Server sheet. Its upper edge in each picture, the place of its button below that edge, and what lies under the button. */
 const EDGE = { form: 386 / 3, failed: 1017 / 3, token: 1025 / 3 };
-const BUTTON = { form: 360, token: 1126 / 3, refused: 1302 / 3, failed: 1310 / 3 };
+const BUTTON = { form: 360, token: 384, refused: 1302 / 3, failed: 1310 / 3 };
 const TALL = 149 / 3;
 const FOOT = 121 / 3;
 const END = 2597 / 3;
@@ -236,13 +236,13 @@ export class Screen {
     const h = lerp(PLUS.r * 2, MENU.h, open);
     const r = lerp(PLUS.r, MENU.r, clamp(open));
     const there = smooth(seg(open, 0, 0.3));
-    // The upper rim of the button would look out above the menu.
+    // The button is gone while its menu is open; the page behind it lies in the lower part of the picture.
     c.save();
     c.beginPath();
-    c.rect(338, 52, 60, 14);
+    c.arc(PLUS.x, PLUS.y, PLUS.r + 1.6, 0, 7);
     c.clip();
     c.globalAlpha = there;
-    c.drawImage(p.menu!, 0, 0, WIDE, HIGH);
+    c.drawImage(p.menu!, 0, 800, 120, 120, 1002 / 3, 50, 60, 60);
     c.restore();
     c.save();
     c.beginPath();

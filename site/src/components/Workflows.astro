@@ -25,7 +25,7 @@ const ways = [t.sync, t.file, t.template].map((w) => ({ name: w.name, href: `#${
           {t.sync.ways.map((w) => (
             <div data-for="way" data-value={w.id}>
               <p><Rich text={w.text} /></p>
-              {w.code.includes('\n') ? <Block lang={lang} text={w.code} /> : <Command lang={lang} text={w.code} class="large" />}
+              {w.code.includes('\n') ? <Block lang={lang} name={t.sync.terminal} text={w.code} /> : <Command lang={lang} text={w.code} class="large" />}
             </div>
           ))}
         </div>

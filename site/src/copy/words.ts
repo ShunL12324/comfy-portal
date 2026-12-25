@@ -4,17 +4,20 @@ const TERMS = /(路由器|服务器|服务商|工作流|浏览器|剪贴板|二�
 /** Small words that lean on the one before them: 预览后, 工作流里. */
 const LEANS = /^[后前里中内外上下时的了着过]$/;
 /** Small words that belong to the one after them: 请编辑, 并检查. */
-const LEADS = /^[请将从在并让把由为再也还可被向以与和或及]$/;
+const LEADS = /^[请将从在并让把由为再也还可被向以与和或及带]$/;
 const HAN = /[\u4e00-\u9fff]/;
 
 /** Chinese text in pieces: words of more than one character are `whole`, a line must not break inside them. */
 export function words(text: string) {
   if (!HAN.test(text)) return [{ text, whole: false }];
+  text = text.replace(/^ (?=[后前里中内外上下时的])/, '\u00a0');
   const list: { text: string; whole: boolean }[] = [];
   const add = (piece: string, whole: boolean) => {
     const last = list[list.length - 1];
     if (last?.whole && LEADS.test(last.text) && whole) return void (last.text += piece);
     if (LEADS.test(piece)) return void list.push({ text: piece, whole: true });
+    // "App 里" stays together, too.
+    if (LEANS.test(piece) && last && !last.whole && / $/.test(last.text)) return void (last.text = `${last.text.slice(0, -1)}\u00a0${piece}`);
     if ((last?.whole && LEANS.test(piece)) || (!whole && last && !last.whole)) last.text += piece;
     else list.push({ text: piece, whole });
   };

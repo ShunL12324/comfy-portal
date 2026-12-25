@@ -1,10 +1,13 @@
-name: Deploy Docs
+name: Deploy Website
 
+# The website lives in site/. Privacy and terms are read from docs/*.md, which the app bundles, too.
 on:
   push:
     branches: [main]
     paths:
-      - 'docs/**'
+      - 'site/**'
+      - 'docs/*.md'
+      - 'docs/zh/*.md'
       - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
 
@@ -20,38 +23,40 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
+      # The version of pnpm stands in site/package.json.
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10
+          package_json_file: site/package.json
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: pnpm
+          cache-dependency-path: site/pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Enable Base URL for Production
-        # Uncomment the base config line for production build
-        run: |
-          sed -i "s|// base: '/comfy-portal/',|base: '/comfy-portal/',|g" docs/.vitepress/config.mts
+      - name: Build the website
+        run: pnpm build
 
-      - name: Build docs
-        run: pnpm run docs:build
+      # Links, anchors, the addresses the app opens, and the words of the legal pages.
+      - name: Check the website
+        run: python3 scripts/check.py
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/.vitepress/dist
+          path: site/dist
 
   deploy:
     environment:

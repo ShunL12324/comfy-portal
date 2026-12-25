@@ -44,6 +44,8 @@
 
 /* Two ways to the same goal: only one of them is shown. */
 .intro .choice { margin-top: 2.25rem; }
+/* A page that begins with a list needs the room below. */
+.intro:has(.rows) { padding-top: clamp(6.5rem, 15.5svh, 9rem); }
 .way > .about { padding-top: 2rem; }
 .way { scroll-margin-top: 8.5rem; }
 .js .way > .about h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -88,11 +90,12 @@ html:not(.js) .choice { display: none; }
 .code.large { margin-top: 0.875rem; border-radius: 16px; padding: 0.875rem 0.875rem 0.875rem 1.25rem; background: var(--box); }
 .code.large code { font-size: 1rem; line-height: 1.6; color: var(--ink); }
 .code i { font-style: normal; }
-.code.block { position: relative; display: block; padding: 1.125rem 1.25rem 1.25rem; }
-.block pre { overflow-x: auto; scrollbar-width: none; tab-size: 2; }
+.code.block { flex-wrap: wrap; padding: 0.875rem 0.875rem 1.25rem 1.25rem; }
+.guide .block > p { font-size: 0.875rem; color: var(--faint); }
+.block pre { flex: 0 0 100%; overflow-x: auto; scrollbar-width: none; tab-size: 2; padding-right: 2rem; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); mask: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
 .block code { font-size: 0.9375rem; color: var(--soft); overflow-wrap: normal; }
 .block code b { font-weight: 400; color: var(--ink); }
-.block button { position: absolute; right: 0.875rem; top: 0.875rem; }
+.block code { display: inline-block; min-width: 100%; }
 .panels > div > .code:first-child { margin-top: 0; }
 .extra:not([hidden]) { animation: join 0.5s var(--settle); }
 @keyframes join { from { opacity: 0; translate: -0.6rem 0; } }
@@ -182,7 +185,7 @@ html:not(.js) .side { display: none; }
   .glance { display: grid; position: relative; height: 23rem; padding-top: 3.25rem; margin: 0 calc(-1 * var(--edge)); }
 }
 @media (max-width: 40rem) {
-  :lang(zh) .guide h1 { font-size: min(3.25rem, 13.2vw); }
+  .guide h1 { font-size: min(3.25rem, 13.2vw); }
   .guide p { font-size: 1.0625rem; }
   .guide .lead { font-size: 1.125rem; margin-top: 1.25rem; }
   .intro { padding-top: 6.5rem; }
@@ -193,6 +196,7 @@ html:not(.js) .side { display: none; }
   .choice label { flex: 1 1 auto; text-align: center; }
   .choice span { padding-inline: 0.375rem; font-size: min(0.9375rem, 3.9vw); }
   .code.large { padding: 0.75rem 0.75rem 0.75rem 1rem; }
+  .code.block { padding-bottom: 1rem; }
   .code.large code, .guide .answer { font-size: 0.8125rem; }
   .guide .answer { margin-left: 1rem; }
   .fields > div, .cases > div { grid-template-columns: 1fr; gap: 0.375rem; }

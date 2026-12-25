@@ -16,6 +16,7 @@ export const workflows = {
       text: `This is the easiest way when you have many workflows. It needs the [Comfy Portal Endpoint](${ENDPOINT}) extension on the server.`,
       install: 'Install the extension.',
       choice: 'How you install the extension',
+      terminal: 'Terminal',
       ways: [
         { id: 'manager', name: 'In ComfyUI Manager', text: 'Search for this and install it:', code: 'comfy-portal-endpoint' },
         { id: 'git', name: 'With Git', text: 'Run this in the folder that ComfyUI is in:', code: clone },
@@ -59,6 +60,7 @@ export const workflows = {
       text: `工作流较多时，这是最省事的方式。服务器上需安装 [Comfy Portal Endpoint](${ENDPOINT}) 扩展。`,
       install: '安装扩展。',
       choice: '扩展的安装方式',
+      terminal: '终端',
       ways: [
         { id: 'manager', name: '在 ComfyUI Manager 中', text: '搜索下面的名称并安装：', code: 'comfy-portal-endpoint' },
         { id: 'git', name: '使用 Git', text: '在 ComfyUI 所在的目录中运行：', code: clone },
