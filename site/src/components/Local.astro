@@ -42,7 +42,8 @@ const full = `${EXAMPLE}:${PORT}`;
       {t.find.systems.map((x) => (
         <div data-for="system" data-value={x.id}>
           <Command lang={lang} text={x.code} class="large" />
-          <p class="answer"><span>{x.before}</span><b data-host>{EXAMPLE}</b></p>
+          {/* Windows prints a row of dots before the address. In a narrow window the row is shorter, so that the line stays whole. */}
+          <p class="answer">{x.before.split('|').map((part, i) => part && <span class:list={{ dots: i === 1 }}>{part}</span>)}<b data-host>{EXAMPLE}</b></p>
         </div>
       ))}
     </div>

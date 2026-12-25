@@ -25,7 +25,7 @@ export const local = {
       text: 'Run this on the computer that ComfyUI runs on:',
       choice: 'System of the computer',
       systems: [
-        { id: 'windows', name: 'Windows', code: 'ipconfig', before: 'IPv4 Address. . . . . . . . . . . : ' },
+        { id: 'windows', name: 'Windows', code: 'ipconfig', before: 'IPv4 Address|. . . . . . . . . . .| : ' },
         { id: 'mac', name: 'macOS', code: 'ipconfig getifaddr en0', before: '' },
         { id: 'linux', name: 'Linux', code: 'hostname -I', before: '' },
       ],
@@ -79,7 +79,7 @@ export const local = {
       text: '在运行 ComfyUI 的电脑上，运行：',
       choice: '电脑的系统',
       systems: [
-        { id: 'windows', name: 'Windows', code: 'ipconfig', before: 'IPv4 地址 . . . . . . . . . . . . : ' },
+        { id: 'windows', name: 'Windows', code: 'ipconfig', before: 'IPv4 地址 |. . . . . . . . . . . .| : ' },
         { id: 'mac', name: 'macOS', code: 'ipconfig getifaddr en0', before: '' },
         { id: 'linux', name: 'Linux', code: 'hostname -I', before: '' },
       ],

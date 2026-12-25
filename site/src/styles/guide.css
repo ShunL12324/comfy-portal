@@ -105,7 +105,9 @@ html:not(.js) .choice { display: none; }
 .panels > div > .code:first-child { margin-top: 0; }
 .extra:not([hidden]) { animation: join 0.5s var(--settle); }
 @keyframes join { from { opacity: 0; translate: -0.6rem 0; } }
-.guide .answer { margin: 0.875rem 0 0 1.25rem; font: 400 1rem/1.6 'Plex Mono', ui-monospace, monospace; letter-spacing: 0; color: var(--faint); white-space: pre-wrap; }
+.guide .answer { display: flex; margin: 0.875rem 0 0 1.25rem; font: 400 1rem/1.6 'Plex Mono', ui-monospace, monospace; letter-spacing: 0; color: var(--faint); }
+.guide .answer > * { flex: none; white-space: pre; }
+.guide .answer .dots { flex: 0 1 auto; overflow: hidden; }
 .guide .answer b { font-weight: 400; color: var(--ink); }
 
 .switch { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; cursor: pointer; width: fit-content; position: relative; font-size: 1.0625rem; }
