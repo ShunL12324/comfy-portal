@@ -1,9 +1,7 @@
 name: Deploy to TestFlight
 
+# Only by hand: this builds the old Expo app and uploads it to the App Store entry that version 2.0 (apps/ios) uses now.
 on:
-  push:
-    tags:
-      - 'release-*'
   workflow_dispatch:
     inputs:
       distribute_external:
