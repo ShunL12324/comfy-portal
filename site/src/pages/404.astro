@@ -14,7 +14,7 @@ const arcs = [3.305, 2.735, 2.165, 1.595].map((r) => {
 });
 ---
 <Base lang="en" title="Page not found · Comfy Portal" text="This page isn’t here." path="/">
-  <main id="content" class="lost">
+  <main id="page-content" class="lost">
     <svg viewBox="-4.12 -4.12 8.24 8.24" aria-hidden="true"><circle r="4.12" fill="currentColor"></circle>{arcs.map((d, i) => <path d={d} style={`--i:${i};--from:${[-118, 96, -52, 171][i]}deg`}></path>)}</svg>
     {words.map((w, i) => (
       <div lang={w.lang} hidden={i > 0}>

@@ -1,0 +1,35 @@
+---
+import Items from './Items.astro';
+import Rich from './Rich.astro';
+import Text from './Text.astro';
+import type { Lang } from '../copy/home';
+import { legal, read, type Block } from '../copy/legal';
+import { slug } from '../copy/slug';
+const { lang, page } = Astro.props as { lang: Lang; page: 'privacy' | 'terms' };
+const t = legal[lang];
+const { title, date, lead, parts } = read(t[page].source);
+const folder = lang === 'zh' ? '/zh/' : '/';
+// The addresses of the headings are those of the site before: a name that is there twice gets a number.
+const taken = new Map<string, number>();
+const name = (text: string) => {
+  const id = slug(text);
+  const n = taken.get(id) ?? 0;
+  taken.set(id, n + 1);
+  return n ? `${id}-${n}` : id;
+};
+name(title);
+const sections = parts.map((p) => ({ ...p, id: name(p.title), blocks: p.blocks.map((b: Block) => (b.kind === 'h3' ? { ...b, id: name(b.text) } : b)) }));
+---
+<Text lang={lang} path={`/${page}`} head={{ title: `${t[page].name} · Comfy Portal`, text: t[page].text }} places={(['privacy', 'terms'] as const).map((p) => ({ name: t[p].name, href: `${folder}${p}` }))} where={`${t.privacy.name}, ${t.terms.name}`} class="legal">
+  <Fragment slot="title">
+    <h1 id={slug(title)}>{title}</h1>
+    <p class="date">{date}</p>
+    {lead.map((b) => b.kind === 'p' && <p class="lead"><Rich text={b.text} /></p>)}
+  </Fragment>
+  {sections.map((s) => (
+    <section class="group">
+      <h2 id={s.id}>{s.title}</h2>
+      <div class="prose">{s.blocks.map((b) => (b.kind === 'ul' ? <Items list={b.list} /> : b.kind === 'h3' ? <h3 id={(b as { id?: string }).id}>{b.text}</h3> : <p><Rich text={b.text} /></p>))}</div>
+    </section>
+  ))}
+</Text>

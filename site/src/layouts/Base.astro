@@ -1,5 +1,6 @@
 ---
 import '../styles/base.css';
+import '../styles/embed.css';
 import Mark from '../components/Mark.astro';
 import { APP_STORE, frame, outside, to, type Lang } from '../copy/home';
 interface Props {
@@ -34,10 +35,21 @@ const url = (p: string) => new URL(to(p), Astro.site).href;
     <link rel="icon" href={to('/icon.svg')} type="image/svg+xml" />
     {['sans-Medium', 'sans-Regular', ...(lang === 'zh' ? ['sc-Medium', 'sc-Regular'] : [])].map((f) => <link rel="preload" href={to(`/fonts/plex-${f}.woff2`)} as="font" type="font/woff2" crossorigin />)}
     <noscript><style is:inline>.top { --ground: 1; }</style></noscript>
+    {kind === 'page' && (
+      <script is:inline>
+        // Inside the app's own window the page comes without this frame. The mark lasts for the session, so links stay inside, too.
+        try {
+          const asked = new URLSearchParams(location.search);
+          if (asked.get('embed') === '1') sessionStorage.setItem('cp-embed', '1');
+          if (/^(dark|light)$/.test(asked.get('theme'))) sessionStorage.setItem('cp-embed-theme', asked.get('theme'));
+          if (sessionStorage.getItem('cp-embed') === '1') document.documentElement.classList.add('embed', sessionStorage.getItem('cp-embed-theme') || 'dark');
+        } catch {}
+      </script>
+    )}
     <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#content">{t.skip}</a>
+    <a class="skip" href="#page-content">{t.skip}</a>
     <header class="top">
       <a class="name" href={to(lang === 'zh' ? '/zh/' : '/')}><Mark size={22} /><span>Comfy Portal</span></a>
       <nav>

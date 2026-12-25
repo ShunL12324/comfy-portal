@@ -1,0 +1,54 @@
+---
+// The frame of a guide: the words on the left, the phone on the stage beside them, and where to go next.
+import Base from '../layouts/Base.astro';
+import Lines from './Lines.astro';
+import Rich from './Rich.astro';
+import '../styles/guide.css';
+import { to, type Lang } from '../copy/home';
+import { old } from '../copy/old';
+interface Props {
+  lang: Lang;
+  path: string;
+  head: { title: string; text: string };
+  title: string;
+  lead: string;
+  /** What the row above the title is for, and its links. */
+  where?: string;
+  places?: readonly { name: string; href: string }[];
+  /** The scenes of the phone on this page: the one in the beginning, the row it points at, and the one for a small window. */
+  scene?: string;
+  row?: string;
+  small?: string;
+  /** In a small window: a picture of the first scene under the title. */
+  glance?: boolean;
+  next?: { title: string; links: readonly { name: string; href: string }[] };
+}
+const { lang, path, head, title, lead, where, places, scene = 'start', row, small, glance, next } = Astro.props;
+const names = old[lang === 'zh' ? `/zh${path}` : path];
+---
+<Base lang={lang} title={head.title} text={head.text} path={path}>
+  <script is:inline slot="head">
+    document.documentElement.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('play');
+  </script>
+  <main id="page-content" class="guide" data-stage={to('/stage/')} data-small={small} data-old={names && JSON.stringify(names)}>
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <header class="intro" data-part="intro" data-phone={scene} data-row={row}>
+      {places && <nav class="places" aria-label={where}>{places.map((p) => <a href={p.href.startsWith('#') ? p.href : to(p.href)} aria-current={p.href.endsWith(path) ? 'page' : undefined}>{p.name}</a>)}</nav>}
+      <h1><Lines text={title} /></h1>
+      <p class="lead"><Rich text={lead} /></p>
+      <slot name="intro" />
+      {glance && <div class="glance" aria-hidden="true"><div class="device"><img src={to('/stage/guide-start.avif')} width="804" height="1748" alt="" /></div></div>}
+    </header>
+    <slot />
+    {next && (
+      <section class="next" data-part="next" data-phone="home">
+        <h2><Lines text={next.title} /></h2>
+        <p><a class="pill big" href={to(next.links[0].href)}>{next.links[0].name}</a><a class="link" href={to(next.links[1].href)}>{next.links[1].name}</a></p>
+      </section>
+    )}
+  </main>
+  <script>
+    import '../scripts/guide';
+  </script>
+</Base>

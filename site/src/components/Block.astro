@@ -1,0 +1,7 @@
+---
+import { frame, type Lang } from '../copy/home';
+// Several lines of a file or of commands, with a button that copies them as they are. Parts in the slot can be marked.
+const { lang, text } = Astro.props as { lang: Lang; text?: string };
+const f = frame[lang];
+---
+<div class="code large block"><pre tabindex="0"><code>{text ?? <slot />}</code></pre><button type="button" data-copy data-done={f.copied}>{f.copy}</button></div>

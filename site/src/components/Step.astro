@@ -1,5 +1,7 @@
 ---
 // The title of a step, with its number above it.
-const { n, title } = Astro.props as { n: number; title: string };
+interface Props { n?: number; title: string; level?: 2 | 3 }
+const { n, title, level = 2 } = Astro.props;
+const H = `h${level}` as 'h2';
 ---
-<h2><span class="n">{n}</span>{title}</h2>
+<H class="title">{n && <span class="n">{n}</span>}{title}</H>

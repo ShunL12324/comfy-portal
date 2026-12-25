@@ -8,7 +8,7 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   let back = 0;
   b.addEventListener('click', async () => {
     const parts = [...from.querySelectorAll<HTMLElement>('span:not([hidden])')];
-    const text = parts.length ? parts.map((p) => p.textContent).join(' ') : from.textContent!.trim();
+    const text = parts.length && !from.closest('pre') ? parts.map((p) => p.textContent).join(' ') : from.textContent!.trim();
     try {
       await navigator.clipboard.writeText(text);
     } catch {

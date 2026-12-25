@@ -1,0 +1,51 @@
+---
+import Aside from './Aside.astro';
+import Cases from './Cases.astro';
+import Field from './Field.astro';
+import Fields from './Fields.astro';
+import Guide from './Guide.astro';
+import Rich from './Rich.astro';
+import Step from './Step.astro';
+import type { Lang } from '../copy/home';
+import { shared } from '../copy/guide';
+import { POD, runpod, TAIL } from '../copy/runpod';
+const { lang } = Astro.props as { lang: Lang };
+const t = runpod[lang];
+const s = shared[lang];
+---
+<Guide lang={lang} path="/guide/remote-server-runpod" head={t.head} title={t.title} lead={t.lead} where={s.where} places={s.places} small="token" glance next={s.next}>
+  <section class="step" data-part="deploy" data-phone="start" data-row="cloud" id={t.deploy.id}>
+    <Step n={1} title={t.deploy.title} />
+    <p><Rich text={t.deploy.text} /></p>
+    <p><Rich text={t.deploy.then} /></p>
+    <Aside title={t.deploy.other.title} text={t.deploy.other.text} />
+  </section>
+
+  <section class="step" data-part="find" data-phone="start" data-row="cloud" id={t.copy.id}>
+    <Step n={2} title={t.copy.title} />
+    <p><Rich text={t.copy.text} /></p>
+    <p><Rich text={t.copy.then} /></p>
+    <Field kind="pod" example={POD} tail={TAIL} label={t.copy.label} hint={t.copy.hint} wrong={t.copy.wrong} />
+  </section>
+
+  <section class="step" data-part="add" data-phone="token" id={t.add.id}>
+    <Step n={3} title={t.add.title} />
+    <p><Rich text={t.add.text} /></p>
+    <Fields lang={lang} address={`https://${POD}${TAIL}`} list={t.add.fields} />
+    <p><Rich text={t.add.then} /></p>
+  </section>
+
+  <aside class="side low"><div class="device" role="img" aria-label={t.add.alt}></div></aside>
+
+  <section class="step" data-part="done" data-phone="home">
+    <h2 class="title">{t.done.title}</h2>
+    <p><Rich text={t.done.text} /></p>
+    <p><Rich text={t.done.more} /></p>
+  </section>
+
+  <section class="trouble" data-part="trouble" data-phone="refused" id={t.trouble.id}>
+    <h2 class="title">{t.trouble.title}</h2>
+    <p><Rich text={t.trouble.text} /></p>
+    <Cases list={t.trouble.cases} />
+  </section>
+</Guide>

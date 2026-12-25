@@ -48,7 +48,7 @@ export const home = {
       where: 'Step by step',
       links: [
         { name: 'At home', href: '/guide/local-server' },
-        { name: 'On your own host', href: '/guide/remote-server' },
+        { name: 'From anywhere', href: '/guide/remote-server' },
         { name: 'On RunPod', href: '/guide/remote-server-runpod' },
       ],
     },
@@ -109,9 +109,9 @@ export const home = {
       ],
       where: '分步指南',
       links: [
-        { name: '在家中', href: '/zh/guide/local-server' },
-        { name: '在自己的主机上', href: '/zh/guide/remote-server' },
-        { name: '在 RunPod 上', href: '/zh/guide/remote-server-runpod' },
+        { name: '在家连接', href: '/zh/guide/local-server' },
+        { name: '随处连接', href: '/zh/guide/remote-server' },
+        { name: '连接 RunPod', href: '/zh/guide/remote-server-runpod' },
       ],
     },
     questions: {
@@ -144,7 +144,7 @@ export const frame = {
     copy: 'Copy',
     copied: 'Copied',
     columns: [
-      { name: 'Set up', links: [{ name: 'At home', href: '/guide/local-server' }, { name: 'On your own host', href: '/guide/remote-server' }, { name: 'On RunPod', href: '/guide/remote-server-runpod' }, { name: 'Add workflows', href: '/guide/workflow-json' }] },
+      { name: 'Set up', links: [{ name: 'At home', href: '/guide/local-server' }, { name: 'From anywhere', href: '/guide/remote-server' }, { name: 'On RunPod', href: '/guide/remote-server-runpod' }, { name: 'Add workflows', href: '/guide/workflow-json' }] },
       { name: 'Help', links: [{ name: 'Questions and answers', href: '/guide/faq' }, { name: 'Report a problem', href: `${REPO}/issues` }] },
       { name: 'App', links: [{ name: 'App Store', href: APP_STORE }, { name: 'GitHub', href: REPO }, { name: 'Endpoint extension', href: ENDPOINT }] },
       { name: 'Legal', links: [{ name: 'Privacy Policy', href: '/privacy' }, { name: 'Terms of Service', href: '/terms' }] },
@@ -162,7 +162,7 @@ export const frame = {
     copy: '拷贝',
     copied: '已拷贝',
     columns: [
-      { name: '设置', links: [{ name: '在家中', href: '/zh/guide/local-server' }, { name: '在自己的主机上', href: '/zh/guide/remote-server' }, { name: '在 RunPod 上', href: '/zh/guide/remote-server-runpod' }, { name: '添加工作流', href: '/zh/guide/workflow-json' }] },
+      { name: '设置', links: [{ name: '在家连接', href: '/zh/guide/local-server' }, { name: '随处连接', href: '/zh/guide/remote-server' }, { name: '连接 RunPod', href: '/zh/guide/remote-server-runpod' }, { name: '添加工作流', href: '/zh/guide/workflow-json' }] },
       { name: '帮助', links: [{ name: '常见问题', href: '/zh/guide/faq' }, { name: '反馈问题', href: `${REPO}/issues` }] },
       { name: 'App', links: [{ name: 'App Store', href: APP_STORE }, { name: 'GitHub', href: REPO }, { name: 'Endpoint 扩展', href: ENDPOINT }] },
       { name: '条款', links: [{ name: '隐私政策', href: '/zh/privacy' }, { name: '服务条款', href: '/zh/terms' }] },

@@ -1,0 +1,22 @@
+---
+// The frame of the pages that are only text: questions and answers, privacy, terms.
+import Base from '../layouts/Base.astro';
+import '../styles/text.css';
+import { to, type Lang } from '../copy/home';
+import { old } from '../copy/old';
+interface Props { lang: Lang; path: string; head: { title: string; text: string }; where?: string; places?: { name: string; href: string }[]; class?: string }
+const { lang, path, head, where, places, class: name } = Astro.props;
+const names = old[lang === 'zh' ? `/zh${path}` : path];
+---
+<Base lang={lang} title={head.title} text={head.text} path={path}>
+  <main id="page-content" class:list={['text', name]} data-old={names && JSON.stringify(names)}>
+    <header class="head">
+      {places && <nav class="places" aria-label={where}>{places.map((p) => <a href={p.href.startsWith('#') ? p.href : to(p.href)} aria-current={p.href.endsWith(path) ? 'page' : undefined}>{p.name}</a>)}</nav>}
+      <slot name="title" />
+    </header>
+    <slot />
+  </main>
+  <script>
+    import '../scripts/text';
+  </script>
+</Base>

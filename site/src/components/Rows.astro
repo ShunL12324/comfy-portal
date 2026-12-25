@@ -1,0 +1,11 @@
+---
+import { to } from '../copy/home';
+// Ways to go on, one under the other. The phone lays a light on the row of the app that belongs to it.
+interface Props { list: readonly { row: string; name: string; text: string; href: string }[] }
+const { list } = Astro.props;
+---
+<ul class="rows">
+  {list.map((l) => (
+    <li><a href={to(l.href)} data-row={l.row}><span>{l.name}</span><small>{l.text}</small><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5 14 10l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li>
+  ))}
+</ul>

@@ -1,0 +1,19 @@
+---
+import Guide from './Guide.astro';
+import Lines from './Lines.astro';
+import Rich from './Rich.astro';
+import Rows from './Rows.astro';
+import type { Lang } from '../copy/home';
+import { start } from '../copy/start';
+const { lang } = Astro.props as { lang: Lang };
+const t = start[lang];
+---
+<Guide lang={lang} path="/guide/" head={t.head} title={t.title} lead={t.lead}>
+  <Rows slot="intro" list={t.places} />
+  <aside class="side none"><div class="device" aria-hidden="true"></div></aside>
+  <section class="next then" data-part="then" data-phone="menu">
+    <h2><Lines text={t.then.title} /></h2>
+    <Rows list={t.then.ways} />
+    <p class="note"><Rich text={t.note} /></p>
+  </section>
+</Guide>

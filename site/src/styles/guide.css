@@ -7,7 +7,7 @@
 .guide > :not(.scene, .side) { position: relative; z-index: 1; width: min(36rem, 100% - 2 * var(--edge)); margin-left: var(--edge); }
 .guide p { color: var(--soft); font-size: 1.1875rem; line-height: 1.55; letter-spacing: -0.006em; text-wrap: pretty; }
 .guide p b, .cases b { color: var(--ink); font-weight: 500; white-space: nowrap; }
-.guide p code, .guide small code { font-size: 0.875em; color: var(--ink); background: rgb(255 255 255 / 0.08); border-radius: 6px; padding: 0.12em 0.4em; white-space: nowrap; }
+.guide :is(p, small, .fields span) code { font-size: 0.875em; color: var(--ink); background: rgb(var(--veil) / 0.08); border-radius: 6px; padding: 0.12em 0.4em; white-space: nowrap; }
 .lead .link { white-space: nowrap; }
 :lang(zh) .guide p { text-wrap: balance; }
 
@@ -16,20 +16,63 @@
 .places a { transition: color 0.2s; }
 .places a:hover { color: var(--soft); }
 .places a[aria-current] { color: var(--ink); }
-.guide :is(h1, h2) { font-weight: 400; }
+.guide :is(h1, h2, h3) { font-weight: 400; }
 .guide h1 { font-size: clamp(3.25rem, 5.4vw, 4.875rem); line-height: 1.02; letter-spacing: -0.042em; }
-.guide h1 span, .guide h2 .stop, .next h2 span { display: inline-block; white-space: pre-wrap; }
-:lang(zh) :is(h1, h2) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
+.guide h1 span, .next h2 span { display: inline-block; white-space: pre-wrap; }
+:lang(zh) :is(h1, h2, h3) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
 :lang(zh) :is(h1, h2) .stop:not(:last-child) { margin-right: 0.14em; }
 .guide .lead { margin-top: 1.625rem; font-size: 1.25rem; line-height: 1.5; }
 
-.step, .trouble { padding-top: 9.5rem; }
-.guide h2 { font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -0.03em; }
+.step, .trouble { padding-top: 9.5rem; scroll-margin-top: calc(-9.5rem + var(--top) + 2.5rem); }
+.guide .title { font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -0.03em; }
 .n { display: block; font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0; color: var(--faint); font-variant-numeric: tabular-nums; margin-bottom: 0.875rem; }
-.step h2 + p, .trouble h2 + p { margin-top: 1.25rem; }
+.title + p { margin-top: 1.25rem; }
+.guide p + p { margin-top: 1rem; }
+.title ~ p + :is(.code, .fields) { margin-top: 1.5rem; }
 
-.choice { position: relative; border: 0; padding: 3px; margin: 1.875rem 0 0; display: inline-flex; max-width: 100%; background: rgb(28 28 31 / 0.86); border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); }
-.choice::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--wide, 0); translate: var(--at, 0) 0; background: rgb(255 255 255 / 0.15); border-radius: 99px; transition: translate 0.42s var(--settle), width 0.42s var(--settle); }
+/* The first page: where to go, as a list of large lines. */
+.rows { margin-top: 2.75rem; border-top: 1px solid var(--line); }
+.rows a { position: relative; display: block; padding: 1.0625rem 3rem 1.1875rem 0; border-bottom: 1px solid var(--line); transition: opacity 0.35s; }
+.rows span { display: block; font-size: 1.4375rem; line-height: 1.35; letter-spacing: -0.018em; }
+.rows small { display: block; margin-top: 0.125rem; font-size: 1rem; line-height: 1.5; color: var(--faint); }
+.rows svg { position: absolute; right: 0.25rem; top: 50%; margin-top: -0.625rem; width: 1.25rem; height: 1.25rem; color: var(--faint); transition: translate 0.5s var(--settle), color 0.35s; }
+@media (hover: hover) {
+  .rows:hover a:not(:hover) { opacity: 0.45; }
+  .rows a:hover svg { translate: 0.3rem 0; color: var(--ink); }
+}
+.guide .note { margin-top: 2.25rem; font-size: 1rem; line-height: 1.55; color: var(--faint); }
+
+/* Two ways to the same goal: only one of them is shown. */
+.intro .choice { margin-top: 2.25rem; }
+.way > .about { padding-top: 2rem; }
+.way { scroll-margin-top: 8.5rem; }
+.js .way > .about h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.about h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.js .way > .about + .step { padding-top: 7rem; }
+
+/* Steps inside a part. */
+.list { counter-reset: n; margin-top: 2rem; border-top: 1px solid var(--line); }
+.list > li { counter-increment: n; position: relative; padding: 1.25rem 0 1.375rem 2.75rem; border-bottom: 1px solid var(--line); }
+.list > li::before { content: counter(n); position: absolute; left: 0; top: 1.25rem; font-size: 1.0625rem; line-height: 1.75; color: var(--faint); font-variant-numeric: tabular-nums; }
+.guide .list p { font-size: 1.125rem; }
+.list .choice { margin-top: 1rem; }
+.list .panels { margin-top: 1.125rem; }
+.also { margin-top: 2.25rem; }
+
+/* For the few who need it. */
+.aside { margin-top: 1.75rem; border-block: 1px solid var(--line); interpolate-size: allow-keywords; }
+.aside summary { list-style: none; cursor: pointer; font-size: 1.0625rem; font-weight: 500; padding: 1.0625rem 2.5rem 1.0625rem 0; position: relative; }
+.aside summary::-webkit-details-marker { display: none; }
+.aside summary::before, .aside summary::after { content: ''; position: absolute; right: 0.375rem; top: 50%; width: 0.8125rem; height: 1px; background: var(--faint); transition: transform 0.5s var(--settle), background 0.2s; }
+.aside summary::after { transform: rotate(90deg); }
+.aside summary:hover::before, .aside summary:hover::after { background: var(--ink); }
+.aside[open] summary::after { transform: rotate(0deg); }
+.aside::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.55s var(--settle), opacity 0.4s, content-visibility 0.55s allow-discrete; }
+.aside[open]::details-content { block-size: auto; opacity: 1; }
+.guide .aside p { font-size: 1.0625rem; padding-bottom: 1.375rem; }
+
+.choice { position: relative; border: 0; padding: 3px; margin: 1.875rem 0 0; display: inline-flex; max-width: 100%; background: var(--box); border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); }
+.choice::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--wide, 0); translate: var(--at, 0) 0; background: rgb(var(--veil) / 0.15); border-radius: 99px; transition: translate 0.42s var(--settle), width 0.42s var(--settle); }
 .choice label { position: relative; cursor: pointer; }
 .choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .choice span { display: block; padding: 0.44rem 1.125rem; border-radius: 99px; font-size: 1rem; font-weight: 500; color: var(--faint); transition: color 0.25s; white-space: nowrap; }
@@ -42,8 +85,14 @@ html:not(.js) .choice { display: none; }
 .panels > div + div { margin-top: 1.5rem; }
 .js .panels > div { margin-top: 0; }
 .panels > [hidden] { display: none; }
-.code.large { margin-top: 0.875rem; border-radius: 16px; padding: 0.875rem 0.875rem 0.875rem 1.25rem; background: rgb(24 24 27 / 0.88); }
+.code.large { margin-top: 0.875rem; border-radius: 16px; padding: 0.875rem 0.875rem 0.875rem 1.25rem; background: var(--box); }
 .code.large code { font-size: 1rem; line-height: 1.6; color: var(--ink); }
+.code i { font-style: normal; }
+.code.block { position: relative; display: block; padding: 1.125rem 1.25rem 1.25rem; }
+.block pre { overflow-x: auto; scrollbar-width: none; tab-size: 2; }
+.block code { font-size: 0.9375rem; color: var(--soft); overflow-wrap: normal; }
+.block code b { font-weight: 400; color: var(--ink); }
+.block button { position: absolute; right: 0.875rem; top: 0.875rem; }
 .panels > div > .code:first-child { margin-top: 0; }
 .extra:not([hidden]) { animation: join 0.5s var(--settle); }
 @keyframes join { from { opacity: 0; translate: -0.6rem 0; } }
@@ -53,7 +102,7 @@ html:not(.js) .choice { display: none; }
 .switch { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; cursor: pointer; width: fit-content; position: relative; font-size: 1.0625rem; }
 .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .switch small { display: block; font: 400 0.8125rem/1.5 'Plex Mono', ui-monospace, monospace; color: var(--faint); }
-.track { flex: none; width: 3.25rem; height: 1.9rem; border-radius: 99px; background: rgb(255 255 255 / 0.16); transition: background 0.3s; position: relative; }
+.track { flex: none; width: 3.25rem; height: 1.9rem; border-radius: 99px; background: rgb(var(--veil) / 0.16); transition: background 0.3s; position: relative; }
 .track::after { content: ''; position: absolute; top: 0.15rem; left: 0.15rem; width: 1.95rem; height: 1.6rem; border-radius: 99px; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.35); transition: translate 0.4s var(--settle), background 0.3s; }
 :checked + .track { background: var(--ink); }
 :checked + .track::after { translate: 1rem 0; background: var(--paper); }
@@ -62,12 +111,14 @@ html:not(.js) .switch, html:not(.js) .field { display: none; }
 
 .field { margin-top: 2.75rem; }
 .field label { font-size: 1rem; font-weight: 500; color: var(--soft); }
-.line { display: flex; align-items: baseline; margin-top: 0.375rem; border-bottom: 1px solid rgb(255 255 255 / 0.2); transition: border-color 0.25s; }
+.line { display: flex; align-items: baseline; margin-top: 0.375rem; border-bottom: 1px solid rgb(var(--veil) / 0.2); transition: border-color 0.25s; }
 .line:focus-within { border-color: var(--ink); }
 .line input { flex: 0 1 auto; field-sizing: content; min-width: 2ch; max-width: 100%; background: none; border: 0; outline: 0; padding: 0.35rem 0 0.6rem; color: var(--ink); caret-color: var(--signal); font: 400 clamp(1.875rem, 3.2vw, 2.5rem)/1.2 Plex, sans-serif; letter-spacing: -0.02em; border-radius: 0; }
-.line input::placeholder { color: rgb(255 255 255 / 0.26); opacity: 1; }
-.port { font-size: clamp(1.875rem, 3.2vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.2; color: rgb(255 255 255 / 0.26); flex: 1; cursor: text; }
+.line input::placeholder { color: rgb(var(--veil) / 0.26); opacity: 1; }
+.tail { font-size: clamp(1.875rem, 3.2vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.2; color: rgb(var(--veil) / 0.26); flex: 1; cursor: text; white-space: nowrap; }
+.long :is(input, .tail) { font-size: clamp(1.125rem, 2.1vw, 1.6875rem); }
 .guide .field p { margin-top: 0.875rem; font-size: 1rem; line-height: 1.5; color: var(--faint); transition: color 0.25s; }
+.guide .field p.wrong { color: var(--ink); }
 
 .fields { margin: 2rem 0 1.75rem; border-top: 1px solid var(--line); }
 .fields > div { display: grid; grid-template-columns: 11rem 1fr; align-items: baseline; gap: 0 1rem; padding: 1.125rem 0; border-bottom: 1px solid var(--line); }
@@ -98,7 +149,7 @@ html:not(.js) .switch, html:not(.js) .field { display: none; }
 
 .next { min-height: 100svh; padding: 8rem 0 9rem; display: flex; flex-direction: column; justify-content: center; }
 .guide .next h2 { font-size: clamp(2.5rem, 4.3vw, 3.875rem); line-height: 1.04; }
-.next p { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+.next h2 + p { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
 .next .link { font-size: 1.0625rem; }
 
 /* The phone without the stage: a flat one, with the same screens. */
@@ -113,26 +164,34 @@ html:not(.js) .side { display: none; }
   .side { position: fixed; top: 0; right: var(--edge); bottom: 0; width: 26rem; align-items: center; padding: var(--top) 0 0; }
   .side .device { width: min(19rem, 38svh); }
   .play .side { display: none; }
+  /* One thing at a time: what is not being read stands back. */
+  .play :is([data-part], [data-with]) { transition: opacity 0.7s cubic-bezier(0.3, 0.1, 0.3, 1); }
+  .play .led :is([data-part], [data-with]):not(.now, :hover, :focus-within) { opacity: 0.3; }
+  /* The title and the choice belong to the way that is chosen, so a link to it shows them, too. */
+  .way { scroll-margin-top: 100svh; }
   .play:not(.live).flat .side { display: grid; }
 }
 @media (max-width: 61.99rem), (max-aspect-ratio: 4 / 5) {
-  .scene { display: none; }
+  .scene, .side.none { display: none; }
   .guide > :not(.scene, .side) { margin-inline: auto; }
   .next { min-height: 0; padding: 9rem 0; }
   /* Its lower part is only keys: it fades into the page. */
   .side, .glance { overflow: clip; height: 27rem; -webkit-mask: linear-gradient(#000 62%, transparent 96%); mask: linear-gradient(#000 62%, transparent 96%); }
+  /* Where the sheet stands on the lower edge of the screen, the upper part fades. */
+  .side.low { align-content: end; height: 31rem; padding: 0 0 1rem; -webkit-mask: linear-gradient(transparent 6%, #000 38%); mask: linear-gradient(transparent 6%, #000 38%); }
   .glance { display: grid; position: relative; height: 23rem; padding-top: 3.25rem; margin: 0 calc(-1 * var(--edge)); }
 }
 @media (max-width: 40rem) {
+  :lang(zh) .guide h1 { font-size: min(3.25rem, 13.2vw); }
   .guide p { font-size: 1.0625rem; }
   .guide .lead { font-size: 1.125rem; margin-top: 1.25rem; }
   .intro { padding-top: 6.5rem; }
   .places { margin-bottom: 1.625rem; font-size: 0.9375rem; gap: 0.3rem 1.125rem; }
-  .step, .trouble { padding-top: 6.5rem; }
-  .glance + .step, .intro + .step { padding-top: 2.5rem; }
+  .step, .trouble { padding-top: 6.5rem; scroll-margin-top: calc(-6.5rem + var(--top) + 1.5rem); }
+  .intro + .step { padding-top: 2.5rem; }
   .choice { display: flex; }
   .choice label { flex: 1 1 auto; text-align: center; }
-  .choice span { padding-inline: 0.5rem; font-size: 0.9375rem; }
+  .choice span { padding-inline: 0.375rem; font-size: min(0.9375rem, 3.9vw); }
   .code.large { padding: 0.75rem 0.75rem 0.75rem 1rem; }
   .code.large code, .guide .answer { font-size: 0.8125rem; }
   .guide .answer { margin-left: 1rem; }

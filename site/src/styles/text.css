@@ -1,0 +1,60 @@
+/* The pages that are only text. */
+.text { width: calc(100% - 2 * var(--edge)); margin-inline: auto; padding-bottom: 11rem; }
+.head { padding-top: clamp(8rem, 21svh, 12rem); padding-bottom: 6.5rem; }
+.places { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; font-size: 1rem; color: var(--faint); margin-bottom: 2.25rem; }
+.places a { transition: color 0.2s; }
+.places a:hover { color: var(--soft); }
+.places a[aria-current] { color: var(--ink); }
+.head .date { margin-top: 1.375rem; font-size: 1rem; color: var(--faint); }
+.head .lead { margin-top: 2rem; max-width: 44rem; font-size: 1.25rem; line-height: 1.55; }
+.text :is(h1, h2, h3) { font-weight: 400; }
+.text h1 { font-size: clamp(3.25rem, 5.4vw, 4.875rem); line-height: 1.02; letter-spacing: -0.042em; }
+.text h1 span { display: inline-block; white-space: pre-wrap; }
+:lang(zh) :is(h1, h2, h3) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
+.text :is(p, li) { color: var(--soft); line-height: 1.6; text-wrap: pretty; }
+.text :is(p, li) b { color: var(--ink); font-weight: 500; }
+.text :is(p, li) code { color: var(--ink); background: rgb(var(--veil) / 0.08); border-radius: 6px; padding: 0.12em 0.4em; font-size: 0.875em; white-space: nowrap; }
+
+/* A topic on the left, its questions on the right. */
+.group { display: grid; grid-template-columns: 5fr 7fr; gap: 1.5rem 3rem; align-items: start; }
+.group + .group { margin-top: 6.5rem; }
+.group > h2 { font-size: 1.75rem; line-height: 1.25; letter-spacing: -0.024em; padding-top: 1.3125rem; position: sticky; top: calc(var(--top) + 0.5rem); }
+.group details { border-top: 1px solid var(--line); interpolate-size: allow-keywords; }
+.group details:last-of-type { border-bottom: 1px solid var(--line); }
+.group summary { list-style: none; cursor: pointer; padding: 1.4375rem 3rem 1.4375rem 0; position: relative; }
+.group summary::-webkit-details-marker { display: none; }
+.group summary h3 { font-size: 1.1875rem; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; text-wrap: pretty; }
+.group summary::before, .group summary::after { content: ''; position: absolute; right: 0.375rem; top: 50%; width: 0.8125rem; height: 1px; background: var(--faint); transition: transform 0.5s var(--settle), background 0.2s; }
+.group summary::after { transform: rotate(90deg); }
+.group summary:hover::before, .group summary:hover::after { background: var(--ink); }
+.group details[open] summary::after { transform: rotate(0deg); }
+.group details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.55s var(--settle), opacity 0.4s, content-visibility 0.55s allow-discrete; }
+.group details[open]::details-content { block-size: auto; opacity: 1; }
+.answer { padding: 0 3rem 1.875rem 0; }
+.prose { padding: 1.5rem 0 0.5rem; border-top: 1px solid var(--line); }
+.prose h3 { font-size: 1.125rem; font-weight: 500; line-height: 1.5; margin-top: 2.25rem; }
+.prose > h3:first-child { margin-top: 0; }
+.prose > h3 + * { margin-top: 0.625rem; }
+:is(.answer, .prose) :is(p, li) { font-size: 1.125rem; }
+:is(.answer, .prose) > * + :is(p, ul) { margin-top: 0.875rem; }
+:is(.answer, .prose) li { position: relative; padding-left: 1.1rem; }
+:is(.answer, .prose) li + li, .prose li ul { margin-top: 0.5rem; }
+:is(.answer, .prose) li::before { content: ''; position: absolute; left: 0.1rem; top: 0.72em; width: 0.25rem; height: 0.25rem; border-radius: 50%; background: var(--faint); }
+.group .more { font-size: 1.1875rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 40rem) {
+  .text { padding-bottom: 7rem; }
+  .head { padding-top: 6.5rem; padding-bottom: 4rem; }
+  .places { margin-bottom: 1.625rem; font-size: 0.9375rem; gap: 0.3rem 1.125rem; }
+  .group { grid-template-columns: 1fr; gap: 1rem; }
+  .group + .group { margin-top: 4.5rem; }
+  .group > h2 { position: static; padding-top: 0; }
+  .group summary { padding-block: 1.1875rem; }
+  .group summary h3 { font-size: 1.0625rem; }
+  .answer { padding-right: 0; }
+  :is(.answer, .prose) :is(p, li), .prose h3 { font-size: 1.0625rem; }
+  .prose { padding-top: 1.25rem; }
+  .head .date { margin-top: 1rem; font-size: 0.9375rem; }
+  .head .lead { margin-top: 1.5rem; font-size: 1.125rem; }
+  .group .more { font-size: 1.0625rem; }
+}

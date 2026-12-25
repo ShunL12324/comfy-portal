@@ -1,0 +1,6 @@
+---
+import Rich from './Rich.astro';
+import type { Item } from '../copy/legal';
+const { list } = Astro.props as { list: Item[] };
+---
+<ul>{list.map((i) => <li><Rich text={i.text} />{i.list.length > 0 && <Astro.self list={i.list} />}</li>)}</ul>

@@ -1,114 +1,206 @@
 import './copy';
 import { clamp, seg } from '../stage/motion';
-import { Screen, type Scene } from '../stage/screen';
+import { Screen, type Row, type Scene } from '../stage/screen';
 import { ground } from './bar';
 import { qr } from './qr';
+import { reached } from './reach';
 
 const root = document.documentElement;
 const main = document.querySelector<HTMLElement>('main')!;
-const $ = <T extends Element = HTMLElement>(q: string) => main.querySelector<T>(q)!;
-const all = <T extends Element = HTMLElement>(q: string) => [...main.querySelectorAll<T>(q)];
-const { stage: files, example, port } = main.dataset as { stage: string; example: string; port: string };
+const $ = <T extends Element = HTMLElement>(q: string) => main.querySelector<T>(q);
+const all = <T extends Element = HTMLElement>(q: string, from: Element = main) => [...from.querySelectorAll<T>(q)];
+const files = main.dataset.stage!;
 const calm = !root.classList.contains('play');
-const roomy = matchMedia('(min-width: 62rem) and (min-aspect-ratio: 4 / 5)');
-const parts = all('[data-scene]');
-const field = $<HTMLInputElement>('#address');
+const inside = root.classList.contains('embed');
+const roomy = matchMedia(inside ? 'not all' : '(min-width: 62rem) and (min-aspect-ratio: 4 / 5)');
+const parts = all('[data-part]');
+const there = (e: Element) => !e.closest('[hidden]');
+const screen = new Screen();
+const glide = { duration: 420, easing: 'cubic-bezier(.22,.9,.24,1)' };
 
 /* The choices: the mark slides to the chosen name, and what belongs to it takes the place of the one before. */
+const choices = new Map<string, (value: string, move?: boolean) => void>();
 for (const c of all<HTMLFieldSetElement>('[data-choice]')) {
   const name = c.dataset.choice!;
-  const box = c.parentElement!.querySelector<HTMLElement>('.panels')!;
-  const panels = [...box.children] as HTMLElement[];
+  const panels = all(`[data-for="${name}"]`);
+  const box = panels[0].parentElement!;
+  // Whole parts of the page only fade; what is small enough to be seen at once also changes its height.
+  const small = box.classList.contains('panels');
   const mark = () => {
     const on = c.querySelector<HTMLElement>(':checked')!.parentElement!;
     c.style.setProperty('--at', `${on.offsetLeft}px`);
     c.style.setProperty('--wide', `${on.offsetWidth}px`);
   };
-  const show = (value: string, move: boolean) => {
+  const show = (value: string, move = false) => {
+    c.querySelector<HTMLInputElement>(`[value="${value}"]`)!.checked = true;
     const before = box.offsetHeight;
     for (const p of panels) p.hidden = p.dataset.value !== value;
     mark();
     if (!move || calm) return;
-    const next = panels.find((p) => !p.hidden)!;
-    next.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.9,.24,1)' });
-    box.animate([{ height: `${before}px` }, { height: `${box.offsetHeight}px` }], { duration: 420, easing: 'cubic-bezier(.22,.9,.24,1)' });
+    panels.find((p) => !p.hidden)!.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], glide);
+    if (small) box.animate([{ height: `${before}px` }, { height: `${box.offsetHeight}px` }], glide);
   };
-  c.addEventListener('change', (e) => show((e.target as HTMLInputElement).value, true));
-  if (name === 'system') {
-    const guess = /mac/i.test(navigator.platform) && navigator.maxTouchPoints < 2 ? 'mac' : /linux/i.test(navigator.platform) && !/android/i.test(navigator.userAgent) ? 'linux' : 'windows';
-    c.querySelector<HTMLInputElement>(`[value=${guess}]`)!.checked = true;
-  }
-  show(c.querySelector<HTMLInputElement>(':checked')!.value, false);
+  choices.set(name, show);
+  c.addEventListener('change', (e) => {
+    show((e.target as HTMLInputElement).value, true);
+    if (small) return;
+    // Each way has an address of its own.
+    history.replaceState(null, '', `#${panels.find((p) => !p.hidden)!.id}`);
+    again();
+  });
+  let first = c.querySelector<HTMLInputElement>(':checked')!.value;
+  if (name === 'system') first = /mac/i.test(navigator.platform) && navigator.maxTouchPoints < 2 ? 'mac' : /linux/i.test(navigator.platform) && !/android/i.test(navigator.userAgent) ? 'linux' : 'windows';
+  show(first);
   document.fonts.ready.then(mark);
   new ResizeObserver(mark).observe(c);
 }
-$('[data-preview]').addEventListener('change', (e) => {
+$('[data-preview]')?.addEventListener('change', (e) => {
   for (const x of all('.extra')) x.hidden = !(e.target as HTMLInputElement).checked;
 });
 
-/* The address: once it is entered, it stands wherever it is needed. */
-const hint = $('#address-hint');
-const rule = [...hint.childNodes];
-const screen = new Screen();
-function read(text: string) {
-  const m = text.trim().match(/^(?:https?:\/\/)?([a-z0-9.-]+)(?::(\d{0,5}))?(?:\/.*)?$/i);
-  if (!m) return { host: '', port, whole: false, wrong: text.trim().length > 0 };
-  const digits = /^[\d.]+$/.test(m[1]);
-  const whole = digits ? /^(\d{1,3})(\.\d{1,3}){3}$/.test(m[1]) && m[1].split('.').every((n) => +n < 256) : /[a-z]/i.test(m[1]) && !/[.-]$/.test(m[1]);
-  return { host: m[1], port: m[2] || port, whole, wrong: false };
+/** A link into a part that is not shown, or folded, brings it out. */
+function reach(jump: boolean) {
+  const { goal, moved } = reached();
+  if (!goal) return;
+  const way = goal.closest<HTMLElement>('[data-for][hidden]');
+  if (way) choices.get(way.dataset.for!)?.(way.dataset.value!);
+  if (way || moved || jump) goal.scrollIntoView({ behavior: 'instant' });
 }
-function draw(host: string, at: string) {
-  const full = `${host}:${at}`;
-  for (const e of all('[data-host]')) e.textContent = host;
-  for (const e of all('[data-address]')) e.textContent = full;
-  for (const e of all<HTMLAnchorElement>('[data-url]')) (e.href = e.textContent = `http://${full}`), e.removeAttribute('aria-disabled');
-  const code = $<SVGElement>('.qr');
-  const rows = qr(`http://${full}`);
+reach(false);
+addEventListener('hashchange', () => (reach(true), again()));
+function again() {
+  now = null;
+  follow();
+  enter();
+}
+
+/* The address: once it is entered, it stands wherever it is needed. */
+interface Address {
+  /** the reader's part of it */
+  host: string;
+  /** as it is entered in the app */
+  full: string;
+  /** all of it is there */
+  whole: boolean;
+}
+const read: Record<string, (text: string, tail: string) => Address | null> = {
+  ip(text, tail) {
+    const m = text.match(/^(?:https?:\/\/)?([a-z0-9.-]+)(?::(\d{0,5}))?(?:\/.*)?$/i);
+    if (!m) return null;
+    const whole = /^[\d.]+$/.test(m[1]) ? /^(\d{1,3})(\.\d{1,3}){3}$/.test(m[1]) && m[1].split('.').every((n) => +n < 256) : /[a-z]/i.test(m[1]) && !/[.-]$/.test(m[1]);
+    return { host: m[1], full: m[1] + (m[2] ? `:${m[2]}` : tail), whole };
+  },
+  domain(text) {
+    const m = text.match(/^(?:https?:\/\/)?([a-z0-9.-]+(?::\d{0,5})?)\/?$/i);
+    return m && { host: m[1], full: m[1], whole: /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z][a-z0-9-]*[a-z0-9](:\d{2,5})?$/i.test(m[1]) };
+  },
+  pod(text, tail) {
+    const m = text.match(/^(?:https?:\/\/)?([a-z0-9]+)(-\d{1,5}\.proxy\.runpod\.net)?(?:\/.*)?$/i);
+    if (!m) return /^https?:?\/?\/?$|^(https?:\/\/)?[a-z0-9]+-[a-z0-9.]*$/i.test(text) ? { host: '', full: text, whole: false } : null;
+    return { host: m[1], full: `https://${m[1]}${m[2] ?? tail}`, whole: m[1].length > 6 };
+  },
+};
+const fields = all('.field').map((box) => {
+  const input = box.querySelector('input')!;
+  const tail = box.querySelector<HTMLElement>('.tail')!;
+  const hint = box.querySelector<HTMLElement>('p')!;
+  const rule = [...hint.childNodes];
+  const kind = box.dataset.field!;
+  const example = read[kind](box.dataset.example!, box.dataset.tail!)!;
+  const scope = box.closest<HTMLElement>('.way') ?? main;
+  const f = { box, input, scope, known: false, shown: example.full };
+  const take = () => {
+    const text = input.value.trim();
+    const a = text ? read[kind](text, box.dataset.tail!) : null;
+    f.known = !!a?.whole;
+    const use = f.known ? a! : example;
+    f.shown = !text ? example.full : f.known ? a!.full : (a?.host || a?.full || text);
+    tail.hidden = text !== '' && (kind === 'ip' ? /:/.test(text.replace(/^https?:/, '')) : /[^a-z0-9]/i.test(text));
+    for (const e of all('[data-host]', scope)) e.textContent = use.host;
+    for (const e of all('[data-address]', scope)) e.textContent = use.full;
+    test(use.full, f.known);
+    // Something is only wrong once the reader has gone on.
+    const wrong = !!text && !f.known && document.activeElement !== input;
+    hint.replaceChildren(...(wrong ? [box.dataset.wrong!] : rule));
+    hint.classList.toggle('wrong', wrong);
+  };
+  input.addEventListener('input', () => (take(), enter()));
+  input.addEventListener('focus', () => (take(), enter()));
+  input.addEventListener('blur', () => {
+    // Of a pasted address the page keeps the part that is the reader's.
+    const a = read[kind](input.value.trim(), box.dataset.tail!);
+    if (kind === 'pod' && a?.whole && a.full.endsWith(box.dataset.tail!)) input.value = a.host;
+    take();
+    enter();
+  });
+  input.addEventListener('keydown', (e) => e.key === 'Enter' && input.blur());
+  tail.addEventListener('pointerdown', (e) => (e.preventDefault(), input.focus()));
+  return { ...f, take, get known() { return f.known; }, get shown() { return f.shown; } };
+});
+/** The address as a link and as a code for the camera. */
+function test(full: string, known: boolean) {
+  const box = $('.test');
+  if (!box) return;
+  box.classList.toggle('unknown', !known);
+  const url = `http://${full}`;
+  const link = box.querySelector<HTMLAnchorElement>('[data-url]')!;
+  link.href = link.textContent = url;
+  const code = box.querySelector<SVGElement>('.qr')!;
+  const rows = qr(url);
   code.setAttribute('viewBox', `0 0 ${rows.length} ${rows.length}`);
   code.setAttribute('aria-label', code.getAttribute('aria-label')!.replace(/\S+$/, full));
   code.firstElementChild!.setAttribute('d', rows.map((row, y) => row.map((v, x) => (v ? `M${x} ${y}h1v1h-1z` : '')).join('')).join(''));
 }
-let known = false;
+/** The phone shows what is being typed, letter by letter. */
 function enter() {
-  const now = read(field.value);
-  $('.test').classList.toggle('unknown', !now.whole);
-  $('.port').hidden = /:/.test(field.value.replace(/^https?:/, ''));
-  known = now.whole;
-  draw(now.whole ? now.host : example, now.whole ? now.port : port);
-  // The phone shows what is being typed, letter by letter.
-  screen.write(!field.value.trim() ? `${example}:${port}` : now.whole ? `${now.host}:${now.port}` : now.host);
-  hint.replaceChildren(...(now.wrong ? [hint.dataset.wrong!] : rule));
-  hint.classList.toggle('wrong', now.wrong);
+  const f = fields.find((f) => there(f.box));
+  if (f) screen.write(f.shown);
   play();
 }
-field.addEventListener('input', enter);
-field.addEventListener('focus', () => play());
-field.addEventListener('blur', () => play());
-field.addEventListener('keydown', (e) => e.key === 'Enter' && field.blur());
-$('.port').addEventListener('pointerdown', (e) => (e.preventDefault(), field.focus()));
 
 /* Which part is being read decides what the phone and the stage show. */
-let part = 'intro';
+let now: HTMLElement | null = null;
+let hinted: Row | null = null;
 function play() {
-  const typing = part === 'find' && (known || document.activeElement === field);
-  const scene: Scene = !roomy.matches ? 'form' : part === 'add' || typing ? 'form' : part === 'trouble' ? 'failed' : part === 'next' ? 'done' : 'start';
+  if (!now) return;
+  const f = fields.find((f) => now!.contains(f.box));
+  const typing = f && (f.known || document.activeElement === f.input);
+  const small = main.dataset.small as Scene | undefined;
+  // On the page with two ways the same part can stand for another scene.
+  const way = $<HTMLInputElement>('[data-choice=server] :checked')?.value;
+  const scene = !roomy.matches ? (small ?? 'start') : typing ? 'form' : ((now.dataset[way ?? ''] ?? now.dataset.phone) as Scene);
+  const mine = now.dataset.row ?? all(`[data-with=${now.dataset.part}]`).find(there)?.dataset.row;
+  const row = !roomy.matches ? (small === 'menu' ? 'sync' : null) : typing ? null : (hinted ?? (mine as Row | undefined) ?? null);
   screen.show(scene);
+  screen.point(row);
   if (calm) screen.settle();
 }
 function follow() {
   ground(seg(scrollY, 8, 48));
   const line = innerHeight * 0.56;
-  let now = parts[0];
-  for (const p of parts) if (p.getBoundingClientRect().top + parseFloat(getComputedStyle(p).paddingTop) < line) now = p;
-  if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) now = parts[parts.length - 1];
-  if (now.dataset.scene === part) return;
-  part = now.dataset.scene!;
+  const list = parts.filter(there);
+  let next = list[0];
+  for (const p of list) if (p.getBoundingClientRect().top + parseFloat(getComputedStyle(p).paddingTop) < line) next = p;
+  if (scrollY + innerHeight > root.scrollHeight - 80) next = list[list.length - 1];
+  if (next === now) return;
+  now = next;
+  for (const p of parts) p.classList.toggle('now', p === now);
+  for (const e of all('[data-with]')) e.classList.toggle('now', e.dataset.with === now.dataset.part);
   play();
 }
 addEventListener('scroll', follow, { passive: true });
+// A row on the page that is touched is lit on the phone, too.
+for (const a of all<HTMLAnchorElement>('.rows a')) {
+  const on = () => ((hinted = a.dataset.row as Row), play());
+  const off = () => ((hinted = null), play());
+  a.addEventListener('pointerenter', on);
+  a.addEventListener('pointerleave', off);
+  a.addEventListener('focus', on);
+  a.addEventListener('blur', off);
+}
 
 /* Without the stage the phone is flat. In a small window it starts when it comes into view. */
-const device = $('.side .device');
+const device = $('.side .device')!;
 let seen = false;
 function flat() {
   device.append(screen.canvas);
@@ -133,7 +225,7 @@ async function live() {
   screen.step(0);
   const map = new CanvasTexture(screen.canvas);
   Object.assign(map, { flipY: false, colorSpace: SRGBColorSpace, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, anisotropy: 8 });
-  const canvas = $<HTMLCanvasElement>('.scene');
+  const canvas = $<HTMLCanvasElement>('.scene')!;
   const stage = new Stage(canvas, { works: null, screen: map });
   let ratio = Math.min(devicePixelRatio, 2);
   const fit = () => stage.resize(canvas.clientWidth || innerWidth, canvas.clientHeight || innerHeight, ratio);
@@ -173,12 +265,21 @@ async function live() {
   if (import.meta.env.MODE !== 'production') Object.assign(window, { stage, setting: s, phone: screen });
 }
 
-enter();
+for (const f of fields) f.take();
 follow();
-screen.load(files).then(async () => {
-  if (calm) screen.settle();
-  if (calm || !roomy.matches) flat();
-  else await live().catch((e) => (console.warn(e), flat()));
-  // The window can become a small or a roomy one later.
-  roomy.addEventListener('change', () => location.reload());
-});
+enter();
+main.classList.add('led');
+const scenes = roomy.matches ? parts.flatMap((p) => [p.dataset.phone, p.dataset.https].filter(Boolean) as Scene[]) : [];
+if (fields.length && roomy.matches) scenes.push('form');
+if (main.dataset.small && !roomy.matches && !inside) scenes.push(main.dataset.small as Scene);
+(scenes.length ? screen.load(files, scenes) : Promise.reject('no phone')).then(
+  async () => {
+    // The page begins with its first scene in place.
+    screen.settle();
+    if (calm || !roomy.matches) flat();
+    else await live().catch((e) => (console.warn(e), flat()));
+  },
+  () => {},
+);
+// The window can become a small or a roomy one later.
+roomy.addEventListener('change', () => location.reload());

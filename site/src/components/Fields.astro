@@ -1,0 +1,16 @@
+---
+import { frame, type Lang } from '../copy/home';
+import Rich from './Rich.astro';
+// What goes into the fields of the app's Add Server page. A field without a value takes the address.
+interface Props { lang: Lang; address: string; list: readonly { name: string; value?: string; note?: string }[] }
+const { lang, address, list } = Astro.props;
+const f = frame[lang];
+---
+<dl class="fields">
+  {list.map((x) => (
+    <div>
+      <dt lang="en">{x.name}</dt>
+      <dd>{x.value ? <span><Rich text={x.value} /></span> : <div class="code large"><code data-address>{address}</code><button type="button" data-copy data-done={f.copied}>{f.copy}</button></div>}{x.note && <small><Rich text={x.note} /></small>}</dd>
+    </div>
+  ))}
+</dl>

@@ -1,0 +1,50 @@
+---
+import Aside from './Aside.astro';
+import Block from './Block.astro';
+import Choice from './Choice.astro';
+import Command from './Command.astro';
+import Guide from './Guide.astro';
+import Rich from './Rich.astro';
+import type { Lang } from '../copy/home';
+import { workflows } from '../copy/workflows';
+const { lang } = Astro.props as { lang: Lang };
+const t = workflows[lang];
+const ways = [t.sync, t.file, t.template].map((w) => ({ name: w.name, href: `#${w.id}` }));
+---
+<Guide lang={lang} path="/guide/workflow-json" head={t.head} title={t.title} lead={t.lead} where={t.where} places={ways} scene="home" row="plus" small="menu" next={t.next}>
+  <aside class="side"><div class="device" role="img" aria-label={t.alt}></div></aside>
+
+  <section class="step" data-part="sync" data-phone="menu" data-row="sync" id={t.sync.id}>
+    <h2 class="title">{t.sync.title}</h2>
+    <p><Rich text={t.sync.text} /></p>
+    <ol class="list">
+      <li>
+        <p><Rich text={t.sync.install} /></p>
+        <Choice name="way" label={t.sync.choice} options={t.sync.ways} />
+        <div class="panels">
+          {t.sync.ways.map((w) => (
+            <div data-for="way" data-value={w.id}>
+              <p><Rich text={w.text} /></p>
+              {w.code.includes('\n') ? <Block lang={lang} text={w.code} /> : <Command lang={lang} text={w.code} class="large" />}
+            </div>
+          ))}
+        </div>
+      </li>
+      <li><p><Rich text={t.sync.restart} /></p></li>
+      <li><p><Rich text={t.sync.choose} /> <Rich text={t.sync.then} /></p></li>
+    </ol>
+  </section>
+
+  <section class="step" data-part="file" data-phone="menu" data-row="choose" id={t.file.id}>
+    <h2 class="title">{t.file.title}</h2>
+    <p><Rich text={t.file.text} /></p>
+    <ol class="list">{t.file.steps.map((x) => <li><p><Rich text={x} /></p></li>)}</ol>
+    <Aside title={t.file.missing.title} text={t.file.missing.text} />
+  </section>
+
+  <section class="step" data-part="template" data-phone="templates" data-row="templates" id={t.template.id}>
+    <h2 class="title">{t.template.title}</h2>
+    <p><Rich text={t.template.text} /></p>
+    <p><Rich text={t.template.then} /></p>
+  </section>
+</Guide>

@@ -1,107 +1,68 @@
 ---
-import Base from '../layouts/Base.astro';
+import Cases from './Cases.astro';
 import Choice from './Choice.astro';
 import Command from './Command.astro';
-import Lines from './Lines.astro';
+import Field from './Field.astro';
+import Fields from './Fields.astro';
+import Guide from './Guide.astro';
 import Rich from './Rich.astro';
 import Step from './Step.astro';
-import '../styles/guide.css';
-import { to, type Lang } from '../copy/home';
-import { EXAMPLE, local, places, PORT } from '../copy/local';
+import type { Lang } from '../copy/home';
+import { PORT, shared } from '../copy/guide';
+import { EXAMPLE, local } from '../copy/local';
 const { lang } = Astro.props as { lang: Lang };
 const t = local[lang];
+const s = shared[lang];
 const PREVIEW = '--preview-method auto';
+const full = `${EXAMPLE}:${PORT}`;
 ---
-<Base lang={lang} title={t.head.title} text={t.head.text} path="/guide/local-server">
-  <script is:inline slot="head">
-    document.documentElement.classList.add('js');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('play');
-  </script>
-  <main id="content" class="guide" data-stage={to('/stage/')} data-example={EXAMPLE} data-port={PORT}>
-    <canvas class="scene" aria-hidden="true"></canvas>
+<Guide lang={lang} path="/guide/local-server" head={t.head} title={t.title} lead={t.lead} where={s.where} places={s.places} small="form" glance next={s.next}>
+  <section class="step" data-part="start" data-phone="start" id={t.start.id}>
+    <Step n={1} title={t.start.title} />
+    <p><Rich text={t.start.text} /></p>
+    <Choice name="way" label={t.start.choice} options={t.start.ways} />
+    <div class="panels">
+      {t.start.ways.map((w) => (
+        <div data-for="way" data-value={w.id}>
+          <p><Rich text={w.text} /></p>
+          <Command lang={lang} text={w.code} extra={PREVIEW} class="large" />
+        </div>
+      ))}
+    </div>
+    <label class="switch"><input type="checkbox" role="switch" data-preview /><span class="track"></span><span>{t.start.preview}<small>{PREVIEW}</small></span></label>
+  </section>
 
-    <header class="intro" data-scene="intro">
-      <nav class="places" aria-label={t.where}>
-        {places[lang].map((p, i) => <a href={to(p.href)} aria-current={i === 0 ? 'page' : undefined}>{p.name}</a>)}
-      </nav>
-      <h1><Lines text={t.title} /></h1>
-      <p class="lead"><Rich text={t.lead} /></p>
-      <div class="glance" aria-hidden="true"><div class="device"><img src={to('/stage/guide-start.avif')} width="804" height="1748" alt="" /></div></div>
-    </header>
+  <section class="step" data-part="find" data-phone="start" id={t.find.id}>
+    <Step n={2} title={t.find.title} />
+    <p><Rich text={t.find.text} /></p>
+    <Choice name="system" label={t.find.choice} options={t.find.systems} />
+    <div class="panels">
+      {t.find.systems.map((x) => (
+        <div data-for="system" data-value={x.id}>
+          <Command lang={lang} text={x.code} class="large" />
+          <p class="answer"><span>{x.before}</span><b data-host>{EXAMPLE}</b></p>
+        </div>
+      ))}
+    </div>
+    <Field kind="ip" example={EXAMPLE} tail={`:${PORT}`} label={s.enter} hint={t.find.hint} wrong={t.find.wrong} />
+  </section>
 
-    <section class="step" data-scene="start" id={t.start.id}>
-      <Step n={1} title={t.start.title} />
-      <p><Rich text={t.start.text} /></p>
-      <Choice name="way" label={t.start.choice} options={t.start.ways} />
-      <div class="panels">
-        {t.start.ways.map((w) => (
-          <div data-for="way" data-value={w.id}>
-            <p><Rich text={w.text} /></p>
-            <Command lang={lang} text={w.code} extra={PREVIEW} class="large" />
-          </div>
-        ))}
-      </div>
-      <label class="switch"><input type="checkbox" role="switch" data-preview /><span class="track"></span><span>{t.start.preview}<small>{PREVIEW}</small></span></label>
-    </section>
+  <section class="step" data-part="add" data-phone="form" id={t.add.id}>
+    <Step n={3} title={t.add.title} />
+    <p><Rich text={t.add.text} /></p>
+    <Fields lang={lang} address={full} list={t.add.fields} />
+    <p><Rich text={t.add.then} /></p>
+  </section>
 
-    <section class="step" data-scene="find" id={t.find.id}>
-      <Step n={2} title={t.find.title} />
-      <p><Rich text={t.find.text} /></p>
-      <Choice name="system" label={t.find.choice} options={t.find.systems} />
-      <div class="panels">
-        {t.find.systems.map((s) => (
-          <div data-for="system" data-value={s.id}>
-            <Command lang={lang} text={s.code} class="large" />
-            <p class="answer"><span>{s.before}</span><b data-host>{EXAMPLE}</b></p>
-          </div>
-        ))}
-      </div>
-      <div class="field">
-        <label for="address">{t.find.label}</label>
-        <div class="line"><input id="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder={EXAMPLE} aria-describedby="address-hint" /><span class="port" aria-hidden="true">:{PORT}</span></div>
-        <p id="address-hint" data-wrong={t.find.wrong}><Rich text={t.find.hint} /></p>
-      </div>
-    </section>
+  <aside class="side"><div class="device" role="img" aria-label={t.add.alt}></div></aside>
 
-    <section class="step" data-scene="add" id={t.add.id}>
-      <Step n={3} title={t.add.title} />
-      <p><Rich text={t.add.text} /></p>
-      <dl class="fields">
-        {t.add.fields.map((f, i) => (
-          <div>
-            <dt lang="en">{f.name}</dt>
-            <dd>{i === 0 ? <div class="code large"><code data-address>{EXAMPLE}:{PORT}</code><button type="button" data-copy data-done={lang === 'zh' ? '已拷贝' : 'Copied'}>{lang === 'zh' ? '拷贝' : 'Copy'}</button></div> : <span>{f.value}</span>}{f.note && <small><Rich text={f.note} /></small>}</dd>
-          </div>
-        ))}
-      </dl>
-      <p><Rich text={t.add.then} /></p>
-    </section>
-
-    <aside class="side"><div class="device" role="img" aria-label={t.add.alt}></div></aside>
-
-    <section class="trouble" data-scene="trouble" id={t.trouble.id}>
-      <h2>{t.trouble.title}</h2>
-      <p><Rich text={t.trouble.text} /></p>
-      <div class="test">
-        <svg class="qr" role="img" aria-label={`${t.trouble.code} ${EXAMPLE}:${PORT}`}><path></path></svg>
-        <p><span class="ask"><Rich text={t.trouble.ask} /></span><span class="ask here"><Rich text={t.trouble.here} /></span><span class="scan"><Rich text={t.trouble.scan} /></span><span class="open">{t.trouble.open}</span> <a class="link" data-url href={`http://${EXAMPLE}:${PORT}`} rel="noopener">http://{EXAMPLE}:{PORT}</a></p>
-      </div>
-      <dl class="cases">
-        {[t.trouble.no, t.trouble.yes, t.trouble.later].map((c) => (
-          <div>
-            <dt>{c.title}</dt>
-            <dd><p><Rich text={c.text} /></p>{c.list.length > 0 && <ul>{c.list.map((l) => <li><Rich text={l} /></li>)}</ul>}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section class="next" data-scene="next">
-      <h2><Lines text={t.next.title} /></h2>
-      <p><a class="pill big" href={to(t.next.links[0].href)}>{t.next.links[0].name}</a><a class="link" href={to(t.next.links[1].href)}>{t.next.links[1].name}</a></p>
-    </section>
-  </main>
-  <script>
-    import '../scripts/guide';
-  </script>
-</Base>
+  <section class="trouble" data-part="trouble" data-phone="failed" id={t.trouble.id}>
+    <h2 class="title">{t.trouble.title}</h2>
+    <p><Rich text={t.trouble.text} /></p>
+    <div class="test">
+      <svg class="qr" role="img" aria-label={`${t.trouble.code} ${full}`}><path></path></svg>
+      <p><span class="ask"><Rich text={t.trouble.ask} /></span><span class="ask here"><Rich text={t.trouble.here} /></span><span class="scan"><Rich text={t.trouble.scan} /></span><span class="open">{t.trouble.open}</span> <a class="link" data-url href={`http://${full}`} rel="noopener">http://{full}</a></p>
+    </div>
+    <Cases list={[t.trouble.no, t.trouble.yes, t.trouble.later]} />
+  </section>
+</Guide>

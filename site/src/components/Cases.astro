@@ -1,0 +1,14 @@
+---
+import Rich from './Rich.astro';
+// What can be wrong, and what helps. `app` are words that stand in the app, which speaks English.
+interface Props { list: readonly { title?: string; app?: string; text: string; list?: readonly string[] }[] }
+const { list } = Astro.props;
+---
+<dl class="cases">
+  {list.map((c) => (
+    <div>
+      <dt lang={c.app ? 'en' : undefined}>{c.app ?? c.title}</dt>
+      <dd><p><Rich text={c.text} /></p>{!!c.list?.length && <ul>{c.list.map((l) => <li><Rich text={l} /></li>)}</ul>}</dd>
+    </div>
+  ))}
+</dl>

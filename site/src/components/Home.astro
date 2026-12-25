@@ -18,7 +18,7 @@ const { agent } = t;
     // Without scripts, or with reduced motion, every act is a picture and the page does not move.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('play');
   </script>
-  <main id="content" data-stage={to('/stage/')}>
+  <main id="page-content" data-stage={to('/stage/')}>
     <canvas class="stage" aria-hidden="true"></canvas>
     <p class="hidden">{t.stage}</p>
 

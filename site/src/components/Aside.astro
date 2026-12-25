@@ -1,0 +1,6 @@
+---
+import Rich from './Rich.astro';
+// What only some readers need: it stays folded until it is asked for.
+const { title, text } = Astro.props as { title: string; text: string };
+---
+<details class="aside"><summary>{title}</summary><div><p><Rich text={text} /></p></div></details>

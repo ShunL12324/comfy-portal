@@ -1,0 +1,20 @@
+---
+import Rich from './Rich.astro';
+// A place for the reader's own address. The page then shows it wherever it is needed, and the phone writes it as it is typed.
+interface Props {
+  kind: 'ip' | 'domain' | 'pod';
+  example: string;
+  /** What follows the reader's part of the address. */
+  tail?: string;
+  label: string;
+  hint: string;
+  wrong: string;
+}
+const { kind, example, tail = '', label, hint, wrong } = Astro.props;
+const id = kind === 'ip' ? 'address' : kind;
+---
+<div class:list={['field', { long: kind === 'pod' }]} data-field={kind} data-example={example} data-tail={tail}>
+  <label for={id}>{label}</label>
+  <div class="line"><input id={id} type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder={example} aria-describedby={`${id}-hint`} /><span class="tail" aria-hidden="true">{tail}</span></div>
+  <p id={`${id}-hint`} data-wrong={wrong}><Rich text={hint} /></p>
+</div>

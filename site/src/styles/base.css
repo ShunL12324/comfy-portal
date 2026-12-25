@@ -16,7 +16,9 @@
   --ink: #f5f5f7;
   --soft: #bcbcc2;
   --faint: #98989f;
-  --line: rgb(255 255 255 / 0.11);
+  --veil: 255 255 255;
+  --line: rgb(var(--veil) / 0.11);
+  --box: rgb(26 26 29 / 0.86);
   --signal: #f2601f;
   --edge: max(1.5rem, calc((100vw - 76rem) / 2));
   --top: 3.5rem;
@@ -48,8 +50,8 @@ html:lang(zh) { line-break: strict; font-family: 'Plex SC Marks', Plex, 'Plex SC
 .top nav { display: flex; align-items: center; gap: 1.75rem; }
 .top nav a { color: var(--soft); transition: color 0.2s; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
-.top nav a.pill { color: var(--ink); background: rgb(255 255 255 / 0.12); font-weight: 500; padding: 0.34rem 0.95rem; border-radius: 99px; transition: background 0.25s; }
-.top nav a.pill:hover { background: rgb(255 255 255 / 0.2); }
+.top nav a.pill { color: var(--ink); background: rgb(var(--veil) / 0.12); font-weight: 500; padding: 0.34rem 0.95rem; border-radius: 99px; transition: background 0.25s; }
+.top nav a.pill:hover { background: rgb(var(--veil) / 0.2); }
 @media (max-width: 40rem) {
   :root { --edge: 1.25rem; }
   .top { font-size: 0.875rem; }
@@ -63,20 +65,20 @@ html:lang(zh) { line-break: strict; font-family: 'Plex SC Marks', Plex, 'Plex SC
 html:not(.ready) *, html:not(.ready) ::before, html:not(.ready) ::after { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 
-.link { color: var(--ink); text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 0.28em; transition: text-decoration-color 0.2s; }
+.link { color: var(--ink); text-decoration: underline; text-decoration-color: rgb(var(--veil) / 0.3); text-underline-offset: 0.28em; transition: text-decoration-color 0.2s; }
 .link:hover { text-decoration-color: var(--signal); }
-.pill.big { background: var(--ink); color: #0a0a0b; font-weight: 500; font-size: 1.0625rem; padding: 0.72rem 1.5rem; border-radius: 99px; transition: background 0.2s; }
+.pill.big { background: var(--ink); color: var(--paper); font-weight: 500; font-size: 1.0625rem; padding: 0.72rem 1.5rem; border-radius: 99px; transition: background 0.2s; }
 .pill.big:hover { background: #fff; }
 .badge { display: inline-block; border-radius: 9px; transition: opacity 0.2s; }
 .badge:hover { opacity: 0.86; }
 .badge img { height: 3.125rem; width: auto; }
 
-.code { margin-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; background: rgb(28 28 31 / 0.78); border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem 0.6rem 0.55rem 1rem; }
+.code { margin-top: 0.75rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; background: var(--box); border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem 0.6rem 0.55rem 1rem; }
 .code code { font-size: 0.8125rem; min-width: 0; overflow-wrap: anywhere; }
 .code code span { display: inline-block; }
-.code button { flex: none; min-width: 4.25rem; font-size: 0.8125rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 99px; background: rgb(255 255 255 / 0.1); transition: background 0.2s, color 0.2s; }
-.code button:hover { background: rgb(255 255 255 / 0.18); }
-.code button.done { background: var(--ink); color: #0a0a0b; }
+.code button { flex: none; min-width: 4.25rem; font-size: 0.8125rem; font-weight: 500; padding: 0.3rem 0.75rem; border-radius: 99px; background: rgb(var(--veil) / 0.1); transition: background 0.2s, color 0.2s; }
+.code button:hover { background: rgb(var(--veil) / 0.18); }
+.code button.done { background: var(--ink); color: var(--paper); }
 @media (max-width: 40rem) {
   .code { padding: 0.4rem 0.4rem 0.4rem 0.8rem; }
   .code code { font-size: 0.8rem; }

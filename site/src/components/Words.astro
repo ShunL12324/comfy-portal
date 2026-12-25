@@ -1,0 +1,6 @@
+---
+import { words } from '../copy/words';
+// Chinese words stay together at the end of a line.
+const { text } = Astro.props as { text: string };
+---
+{words(text).map((w) => (w.whole ? <span class="w">{w.text}</span> : w.text))}

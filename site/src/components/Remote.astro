@@ -1,0 +1,91 @@
+---
+import Block from './Block.astro';
+import Cases from './Cases.astro';
+import Choice from './Choice.astro';
+import Command from './Command.astro';
+import Field from './Field.astro';
+import Fields from './Fields.astro';
+import Guide from './Guide.astro';
+import Rich from './Rich.astro';
+import Step from './Step.astro';
+import type { Lang } from '../copy/home';
+import { PORT, shared } from '../copy/guide';
+import { caddyfile, DOMAIN, remote, TAILNET } from '../copy/remote';
+const { lang } = Astro.props as { lang: Lang };
+const t = remote[lang];
+const s = shared[lang];
+const { tailscale: a, https: b } = t;
+const [domain, file] = caddyfile(DOMAIN);
+const [before, after] = file.split('YOUR_TOKEN');
+---
+<Guide lang={lang} path="/guide/remote-server" head={t.head} title={t.title} lead={t.lead} where={s.where} places={s.places} small="token" next={s.next}>
+  <Choice slot="intro" name="server" label={t.choice} options={[{ id: 'tailscale', name: a.choice }, { id: 'https', name: b.choice }]} />
+
+  <div class="way" data-for="server" data-value="tailscale" id={a.id}>
+    <div class="about" data-with="intro" data-row="away">
+      <h2>{a.title}</h2>
+      <p><Rich text={a.text} /></p>
+    </div>
+    <section class="step" data-part="install" data-phone="start" data-row="away">
+      <Step n={1} level={3} title={a.install.title} />
+      <p><Rich text={a.install.text} /></p>
+    </section>
+    <section class="step" data-part="start" data-phone="start" data-row="away">
+      <Step n={2} level={3} title={a.start.title} />
+      <p><Rich text={a.start.text} /></p>
+      <Command lang={lang} text={a.start.code} class="large" />
+    </section>
+    <section class="step" data-part="find" data-phone="start" data-row="away">
+      <Step n={3} level={3} title={a.find.title} />
+      <p><Rich text={a.find.text} /></p>
+      <Command lang={lang} text={a.find.code} class="large" />
+      <p class="answer"><b data-host>{TAILNET}</b></p>
+      <Field kind="ip" example={TAILNET} tail={`:${PORT}`} label={s.enter} hint={a.find.hint} wrong={a.find.wrong} />
+    </section>
+    <section class="step" data-part="add" data-phone="form">
+      <Step n={4} level={3} title={a.add.title} />
+      <p><Rich text={a.add.text} /></p>
+      <Fields lang={lang} address={`${TAILNET}:${PORT}`} list={a.add.fields} />
+      <p><Rich text={a.add.then} /></p>
+    </section>
+  </div>
+
+  <div class="way" data-for="server" data-value="https" id={b.id}>
+    <div class="about" data-with="intro" data-row="cloud">
+      <h2>{b.title}</h2>
+      <p><Rich text={b.text} /></p>
+    </div>
+    <section class="step" data-part="start" data-phone="start" data-row="cloud">
+      <Step n={1} level={3} title={b.start.title} />
+      <p><Rich text={b.start.text} /></p>
+      <Command lang={lang} text={b.start.code} class="large" />
+    </section>
+    <section class="step" data-part="token" data-phone="start" data-row="cloud">
+      <Step n={2} level={3} title={b.token.title} />
+      <p><Rich text={b.token.text} /></p>
+      <Command lang={lang} text={b.token.code} class="large" />
+    </section>
+    <section class="step" data-part="find" data-phone="start" data-row="cloud">
+      <Step n={3} level={3} title={b.caddy.title} />
+      <p><Rich text={b.caddy.text} /></p>
+      <Block lang={lang}><b data-host>{domain}</b>{before}<b>YOUR_TOKEN</b>{after}</Block>
+      <Field kind="domain" example={DOMAIN} label={b.caddy.label} hint={b.caddy.hint} wrong={b.caddy.wrong} />
+      <p class="also"><Rich text={b.caddy.other} /></p>
+    </section>
+    <section class="step" data-part="add" data-phone="token">
+      <Step n={4} level={3} title={b.add.title} />
+      <p><Rich text={b.add.text} /></p>
+      <Fields lang={lang} address={DOMAIN} list={b.add.fields} />
+      <p><Rich text={b.add.then} /></p>
+      <div class="code large"><code><span>ssh</span> <span>-L 8188:127.0.0.1:8188</span> <span>you@<i data-host>{DOMAIN}</i></span></code><button type="button" data-copy data-done={lang === 'zh' ? '已拷贝' : 'Copied'}>{lang === 'zh' ? '拷贝' : 'Copy'}</button></div>
+    </section>
+  </div>
+
+  <aside class="side low"><div class="device" role="img" aria-label={t.alt}></div></aside>
+
+  <section class="trouble" data-part="trouble" data-phone="failed" data-https="refused" id={t.trouble.id}>
+    <h2 class="title">{t.trouble.title}</h2>
+    <p><Rich text={t.trouble.text} /></p>
+    <Cases list={t.trouble.cases} />
+  </section>
+</Guide>

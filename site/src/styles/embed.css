@@ -1,0 +1,28 @@
+/* Inside the app's own window (?embed=1&theme=dark|light): the page without the frame of the site, in the app's colours and sizes.
+   The app's bar already names the page and leads back. Colours are those of apps/react-native/src/constants/design-tokens.ts. */
+html.embed { --paper: #08080a; --ink: #f3f3f5; --soft: #b6b7be; --faint: #a5a5ac; --line: #36363a; --box: #242426; --edge: 16px; --top: 0px; font-size: 16px; background: var(--paper); scroll-padding-top: 16px; }
+html.embed.light { color-scheme: light; --paper: #f8f8f9; --ink: #17181a; --soft: #555861; --faint: #64666d; --line: #dedfe4; --veil: 23 24 26; --box: #f0f0f2; }
+html.embed, html.embed:lang(zh) { font-family: Plex, -apple-system, 'PingFang SC', system-ui, sans-serif; }
+.embed :is(.top, .foot, .skip, .scene, .side, .glance, .places, .guide h1, .text h1) { display: none !important; }
+.embed :is(.guide > *, .guide > :not(.scene, .side), .text) { width: auto; margin-inline: 16px; }
+.embed .text { padding-bottom: 32px; }
+.embed :is(.intro, .head) { padding: 16px 0 0; }
+.embed :is(.guide, .text) :is(p, li, dd, .lead, summary), .embed .guide .title + p { font-size: 15px; line-height: 23px; letter-spacing: 0; text-wrap: wrap; }
+.embed :is(.guide .lead, .head .lead, .head .date) { margin-top: 0; max-width: none; }
+.embed .head .date { color: var(--faint); }
+.embed .head .date + .lead { margin-top: 12px; }
+.embed :is(.guide .title, .guide h2, .group > h2) { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: 0; position: static; padding: 0; }
+.embed :is(.prose h3, .group summary h3, .rows span) { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0; }
+.embed :is(.step, .trouble, .next, .js .way > .about + .step) { min-height: 0; padding: 40px 0 0; scroll-margin-top: -24px; }
+.embed .way { scroll-margin-top: 64px; }
+.embed .next { padding-bottom: 32px; }
+.embed .next p { margin-top: 16px; }
+.embed .pill.big { font-size: 15px; padding: 10px 18px; }
+.embed .group { grid-template-columns: 1fr; gap: 10px; }
+.embed .group, .embed .group + .group { margin-top: 32px; }
+.embed .prose { padding: 0; border: 0; }
+.embed .prose h3 { margin-top: 20px; }
+.embed .rows { margin-top: 20px; }
+.embed :is(.code.large code, .block code, .guide .answer) { font-size: 13px; line-height: 20px; }
+.embed :is(.fields, .cases) > div { grid-template-columns: 1fr; gap: 4px; }
+.embed .link { text-underline-offset: 2px; }
