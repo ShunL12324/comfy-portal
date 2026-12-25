@@ -39,9 +39,9 @@ Each of these has its own privacy policy and decides how long it keeps your data
 - **Local Network:** to reach a ComfyUI server on your network.
 - **Camera and Photos:** to use a picture as input or attach it for Agent, and to save results. A picture you choose is sent to your ComfyUI server or your AI provider, depending on where you use it.
 
-## Age
+## Content
 
-The app is not intended for people under 13. It contains no AI models, but the models on your server may create content for adults.
+The app contains no AI models, but the models on your server may create content for adults.
 
 ## Changes and contact
 
