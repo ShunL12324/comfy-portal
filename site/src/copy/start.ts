@@ -8,7 +8,7 @@ export const start = {
     places: [
       { row: 'wifi', name: 'On a computer on your Wi-Fi', text: 'Use the address of the computer', href: '/guide/local-server' },
       { row: 'away', name: 'At home, while you are away', text: 'Reach it through Tailscale', href: '/guide/remote-server#with-tailscale' },
-      { row: 'cloud', name: 'On a host of your own on the internet', text: 'With HTTPS and a token', href: '/guide/remote-server#with-https-and-a-token' },
+      { row: 'cloud', name: 'On a public host of your own', text: 'With HTTPS and a token', href: '/guide/remote-server#with-https-and-a-token' },
       { row: 'cloud', name: 'On a rented GPU at RunPod', text: 'With the address of the Pod', href: '/guide/remote-server-runpod' },
     ],
     then: {

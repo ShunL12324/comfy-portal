@@ -12,7 +12,7 @@ html.embed, html.embed:lang(zh) { font-family: Plex, -apple-system, 'PingFang SC
 .embed .head .date { color: var(--faint); }
 .embed .head .date + .lead { margin-top: 12px; }
 .embed :is(.guide .title, .guide h2, .group > h2) { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: 0; position: static; padding: 0; }
-.embed :is(.prose h3, .group summary h3, .rows span) { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0; }
+.embed :is(.prose h3, .group summary h3, .rows a > span) { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0; }
 .embed :is(.step, .trouble, .next, .js .way > .about + .step) { min-height: 0; padding: 40px 0 0; scroll-margin-top: -24px; }
 .embed .way { scroll-margin-top: 64px; }
 .embed .next { padding-bottom: 32px; }

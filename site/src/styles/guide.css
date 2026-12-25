@@ -36,7 +36,7 @@
 /* The first page: where to go, as a list of large lines. */
 .rows { margin-top: 2.75rem; border-top: 1px solid var(--line); }
 .rows a { position: relative; display: block; padding: 1.0625rem 3rem 1.1875rem 0; border-bottom: 1px solid var(--line); transition: opacity 0.35s; }
-.rows span { display: block; font-size: 1.4375rem; line-height: 1.35; letter-spacing: -0.018em; }
+.rows a > span { display: block; font-size: 1.4375rem; line-height: 1.35; letter-spacing: -0.018em; text-wrap: balance; }
 .rows small { display: block; margin-top: 0.125rem; font-size: 1rem; line-height: 1.5; color: var(--faint); }
 .rows svg { position: absolute; right: 0.25rem; top: 50%; margin-top: -0.625rem; width: 1.25rem; height: 1.25rem; color: var(--faint); transition: translate 0.5s var(--settle), color 0.35s; }
 @media (hover: hover) {
@@ -191,6 +191,7 @@ html:not(.js) .side { display: none; }
   .glance { display: grid; position: relative; height: 23rem; padding-top: 3.25rem; margin: 0 calc(-1 * var(--edge)); }
 }
 @media (max-width: 40rem) {
+  .rows a > span { font-size: 1.3125rem; }
   .guide h1 { font-size: min(3.25rem, 13.2vw); }
   .guide p { font-size: 1.0625rem; }
   .guide .lead { font-size: 1.125rem; margin-top: 1.25rem; }
