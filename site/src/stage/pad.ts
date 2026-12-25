@@ -95,6 +95,8 @@ export class Pad {
       [spots[i], spots[j]] = [spots[j], spots[i]];
     }
     // The words stand at the top in the middle: whoever lies there leaves first.
+    // The bar with the links stays clear.
+    const below = (v: number) => (v > 0 ? v * 0.72 : v);
     const inTheWay = ([u, v]: number[]) => (v > 0.1 && Math.abs(u) < 0.36 ? 1 : 0);
     spots.sort((a, b) => inTheWay(b) - inTheWay(a));
     this.cards = cells.map(({ at: [x, y, cw, ch] }, i) => {
@@ -105,7 +107,7 @@ export class Pad {
         size: [cw * w, ch * h],
         cell: new Vector3((x + cw / 2 - 0.5) * w, (0.5 - y - ch / 2) * h, 0.03),
         loose: {
-          at: new Vector3((u + (next() - 0.5) * 0.15) * 11.4 * near, (v + (next() - 0.5) * 0.24) * 6.3 * near, z),
+          at: new Vector3((u + (next() - 0.5) * 0.15) * 11.4 * near, below(v + (next() - 0.5) * 0.24) * 6.3 * near, z),
           turn: new Euler((next() - 0.5) * 1.1, (next() - 0.5) * 1.5, (next() - 0.5) * 1.1),
           size: lerp(0.8, 1.35, next()),
           phase: next() * 6.28,

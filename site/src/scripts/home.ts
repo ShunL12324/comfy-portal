@@ -82,7 +82,8 @@ function speak(y: number) {
     // Above the iPad and beside the icon the words do not travel: they appear in their place once it is free.
     // In an upright window that is true of all of them, because the phone stands below the words there.
     const waits = name === 'end' ? [0.1, 0.32] : upright.matches && name === 'page' ? [0.02, 0.18] : i > 0 && (name === 'gallery' || upright.matches) ? [-0.12, 0.06] : null;
-    const [a, b] = waits ?? [-0.62, -0.18];
+    // The nodes of the workflow leave the place first where its words come up.
+    const [a, b] = waits ?? (name === 'page' ? [-0.44, -0.1] : [-0.62, -0.18]);
     const come = i === 0 ? 1 : smooth(seg((y - start) / view, a, b));
     const go = name === 'end' ? 1 : i === 0 ? 1 - smooth(seg(y / view, 0.12, 0.5)) : 1 - smooth(seg((y - start - stay) / view, 0.1, 0.46));
     words.style.setProperty('--seen', (come * go).toFixed(3));
