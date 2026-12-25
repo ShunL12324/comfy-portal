@@ -8,10 +8,19 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   let back = 0;
   b.addEventListener('click', async () => {
     const parts = [...from.querySelectorAll<HTMLElement>('span:not([hidden])')];
+    const text = parts.length ? parts.map((p) => p.textContent).join(' ') : from.textContent!.trim();
     try {
-      await navigator.clipboard.writeText(parts.length ? parts.map((p) => p.textContent).join(' ') : from.textContent!.trim());
+      await navigator.clipboard.writeText(text);
     } catch {
-      return getSelection()?.selectAllChildren(from);
+      // Some places give no clipboard to a page (an address without https): the older way.
+      const box = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+      box.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(box);
+      box.select();
+      const done = document.execCommand('copy');
+      box.remove();
+      b.focus({ preventScroll: true });
+      if (!done) return getSelection()?.selectAllChildren(from);
     }
     b.textContent = b.dataset.done!;
     b.classList.add('done');
