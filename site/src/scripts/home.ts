@@ -87,9 +87,17 @@ function speak(y: number) {
     const go = name === 'end' ? 1 : i === 0 ? 1 - smooth(seg(y / view, 0.12, 0.5)) : 1 - smooth(seg((y - start - stay) / view, 0.1, 0.46));
     words.style.setProperty('--seen', (come * go).toFixed(3));
     words.style.translate = waits ? `0 ${(Math.min(0, y - start) + (1 - come) * 28).toFixed(1)}px` : '';
-    words.inert = come * go < 0.05;
+    // Words that are not there yet can be read aloud and reached with the keyboard, but not clicked.
+    words.style.pointerEvents = come * go < 0.05 ? 'none' : '';
   });
 }
+/** The keyboard brings an act into its place. */
+function reach(e: FocusEvent) {
+  const i = acts.findIndex(({ words }) => words.contains(e.target as Node));
+  if (i < 0 || !root.classList.contains('play') || +acts[i].words.style.getPropertyValue('--seen') > 0.95) return;
+  scrollTo({ top: i === 0 ? 0 : places[i].start + places[i].stay * (i === acts.length - 1 ? 1 : 0.6), behavior: 'instant' });
+}
+main.addEventListener('focusin', reach);
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -265,7 +273,6 @@ if (root.classList.contains('play')) {
     root.classList.remove('play', 'live');
     for (const { words } of acts) {
       words.style.cssText = '';
-      words.inert = false;
     }
   });
 } else addEventListener('resize', measure);
