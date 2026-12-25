@@ -29,7 +29,9 @@ const video = film.querySelector('video')!;
 function openFilm() {
   if (film.open) return;
   film.showModal();
-  video.play().catch(() => {});
+  film.focus();
+  // Someone who comes by a link has not touched this page yet, and browsers do not play a film with sound then: the poster waits.
+  if (navigator.userActivation?.isActive ?? true) video.play().catch(() => video.load());
 }
 document.querySelector('[data-film]')!.addEventListener('click', (e) => {
   e.preventDefault();

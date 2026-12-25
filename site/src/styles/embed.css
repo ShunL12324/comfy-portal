@@ -3,7 +3,7 @@
 html.embed { --paper: #08080a; --ink: #f3f3f5; --soft: #b6b7be; --faint: #a5a5ac; --line: #36363a; --box: #242426; --edge: 16px; --top: 0px; font-size: 16px; background: var(--paper); scroll-padding-top: 16px; }
 html.embed.light { color-scheme: light; --paper: #f8f8f9; --ink: #17181a; --soft: #555861; --faint: #64666d; --line: #dedfe4; --veil: 23 24 26; --box: #f0f0f2; }
 html.embed, html.embed:lang(zh) { font-family: Plex, -apple-system, 'PingFang SC', system-ui, sans-serif; }
-.embed :is(.top, .foot, .skip, .scene, .side, .glance, .places, .guide h1, .text h1) { display: none !important; }
+.embed :is(.top, .foot, .skip, .scene, .side, .glance, .places, .guide h1, .text h1, .soon, .older) { display: none !important; }
 .embed :is(.guide > *, .guide > :not(.scene, .side), .text) { width: auto; margin-inline: 16px; }
 .embed .text { padding-bottom: 32px; }
 .embed :is(.intro, .head) { padding: 16px 0 0; }

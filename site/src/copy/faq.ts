@@ -1,5 +1,7 @@
 // Questions and answers. The facts are those of docs/guide/faq.md. An answer is made of paragraphs, and of lists where there is an array.
 import { ENDPOINT, REPO } from './home';
+import { OUT, release } from './release';
+const APK = `${REPO}/releases/tag/release-v1.1.0`;
 type Answer = (string | string[])[];
 type Group = { name: string; list: { q: string; a: Answer }[] };
 interface Page { head: { title: string; text: string }; title: string; where: string; groups: Group[]; more: { title: string; text: string } }
@@ -38,8 +40,9 @@ export const faq: Record<'en' | 'zh', Page> = {
       {
         name: 'Version 1.1.0',
         list: [
+          ...(OUT ? [] : [{ q: 'Can I get version 2.0 today?', a: [`Not yet. ${release.en.soon}`] }]),
           { q: 'What moves over when I update from 1.1.0 to 2.0?', a: ['Your servers with their tokens, workflows, results, AI settings and appearance. It happens the first time you open 2.0. Conversations with Agent don’t move over.'] },
-          { q: 'I use Android or an earlier iOS. What is different?', a: ['Version 1.1.0 has a different design. To add a server there, tap the plus button and fill in **Host** without `http://`, and **Port** in a field of its own. If it doesn’t connect, change **Use SSL**. The steps on the computer are the same.'] },
+          { q: OUT ? 'I use Android or an earlier iOS. What is different?' : 'I use version 1.1.0. What is different?', a: ['Version 1.1.0 has a different design. To add a server there, tap the plus button and fill in **Host** without `http://`, and **Port** in a field of its own. If it doesn’t connect, change **Use SSL**. The steps on the computer are the same.', `For Android, version 1.1.0 is an [APK on Releases](${APK}).`] },
         ],
       },
     ],
@@ -78,8 +81,9 @@ export const faq: Record<'en' | 'zh', Page> = {
       {
         name: '1.1.0 版',
         list: [
+          ...(OUT ? [] : [{ q: '现在可以下载 2.0 吗？', a: [`还不可以。${release.zh.soon}`] }]),
           { q: '从 1.1.0 更新到 2.0，哪些内容会保留？', a: ['服务器及其令牌、工作流、作品、AI 设置和外观，都会在首次打开 2.0 时自动搬过来。与 Agent 的对话不会保留。'] },
-          { q: '我使用 Android 或较早版本的 iOS，有什么不同？', a: ['1.1.0 的设计有所不同。添加服务器时，轻点加号按钮，在 **Host** 中填写不带 `http://` 的地址，**Port** 单独填写。如果连接失败，再调整 **Use SSL**。电脑上的步骤相同。'] },
+          { q: OUT ? '我使用 Android 或较早版本的 iOS，有什么不同？' : '我使用 1.1.0 版，有什么不同？', a: ['1.1.0 的设计有所不同。添加服务器时，轻点加号按钮，在 **Host** 中填写不带 `http://` 的地址，**Port** 单独填写。如果连接失败，再调整 **Use SSL**。电脑上的步骤相同。', `Android 使用 1.1.0，请在 [Releases](${APK}) 下载 APK。`] },
         ],
       },
     ],

@@ -1,3 +1,4 @@
+import { OUT } from './release';
 // The first page of the guide: where ComfyUI runs, and what comes after. The facts are those of docs/guide/index.md.
 export const start = {
   en: {
@@ -18,7 +19,9 @@ export const start = {
         { row: 'templates', name: 'Start from a template', text: 'Such as text to image', href: '/guide/workflow-json#start-from-a-template' },
       ],
     },
-    note: 'These guides are for Comfy Portal 2.0 on iPhone and iPad. On Android or an earlier iOS, see [Version 1.1.0](/guide/faq#version-1-1-0).',
+    note: OUT
+      ? 'These guides are for Comfy Portal 2.0 on iPhone and iPad. On Android or an earlier iOS, see [Version 1.1.0](/guide/faq#version-1-1-0).'
+      : 'These guides are for Comfy Portal 2.0, which is coming soon. The App Store has 1.1.0 today: see [Version 1.1.0](/guide/faq#version-1-1-0).',
   },
   zh: {
     head: { title: '设置 Comfy Portal', text: 'Comfy Portal 在你自己的 ComfyUI 服务器上运行工作流。选择 ComfyUI 运行的地方，几步就能连上。' },
@@ -38,6 +41,8 @@ export const start = {
         { row: 'templates', name: '从模板开始', text: '例如文生图', href: '/zh/guide/workflow-json#从模板开始' },
       ],
     },
-    note: '以上指南适用于 iPhone 与 iPad 上的 Comfy Portal 2.0。如果使用 Android 或较早版本的 iOS，请见 [1.1.0 版](/zh/guide/faq#_1-1-0-版)。',
+    note: OUT
+      ? '以上指南适用于 iPhone 与 iPad 上的 Comfy Portal 2.0。如果使用 Android 或较早版本的 iOS，请见 [1.1.0 版](/zh/guide/faq#_1-1-0-版)。'
+      : '以上指南适用于即将推出的 Comfy Portal 2.0。App Store 目前提供 1.1.0，请见 [1.1.0 版](/zh/guide/faq#_1-1-0-版)。',
   },
 } as const;

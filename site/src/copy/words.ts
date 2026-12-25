@@ -6,9 +6,12 @@ const LEANS = /^[后前里中内外上下时的了着过]$/;
 /** Small words that belong to the one after them: 请编辑, 并检查. */
 const LEADS = /^[请将从在并让把由为再也还可被向以与和或及带]$/;
 const HAN = /[\u4e00-\u9fff]/;
+/** Names of two words. */
+const NAMES = /\b(App|Comfy) (Store|Portal)\b/g;
 
 /** Chinese text in pieces: words of more than one character are `whole`, a line must not break inside them. */
 export function words(text: string) {
+  text = text.replace(NAMES, '$1\u00a0$2');
   if (!HAN.test(text)) return [{ text, whole: false }];
   text = text.replace(/^ (?=[后前里中内外上下时的])/, '\u00a0');
   const list: { text: string; whole: boolean }[] = [];

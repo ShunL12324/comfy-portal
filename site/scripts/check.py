@@ -5,7 +5,7 @@ from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlparse
 HERE = os.path.dirname(os.path.abspath(__file__)); DIST = os.path.join(HERE, '../dist'); DOCS = os.path.join(HERE, '../../docs'); BASE = '/comfy-portal'
-NEEDED = [f'{l}{p}' for l in ('', 'zh/') for p in ('', 'privacy', 'terms', 'guide/', 'guide/local-server', 'guide/remote-server', 'guide/remote-server-runpod', 'guide/workflow-json', 'guide/faq')]
+NEEDED = [f'{l}{p}' for l in ('', 'zh/') for p in ('', 'privacy', 'terms', 'guide/', 'guide/local-server', 'guide/remote-server', 'guide/remote-server-runpod', 'guide/workflow-json', 'guide/faq', 'privacy/', 'terms/')]
 class Page(HTMLParser):
     def __init__(s): super().__init__(); s.links, s.ids, s.old, s.words, s.deep, s.skip = [], [], '', [], 0, 0
     def handle_starttag(s, tag, attrs):
@@ -25,7 +25,7 @@ class Page(HTMLParser):
 pages, wrong = {}, []
 for d, _, fs in os.walk(DIST):
     for f in fs:
-        if f.endswith('.html'):
+        if f.endswith('.html') and not (f == 'index.html' and os.path.isfile(d + '.html')):  # privacy/index.html is privacy.html once more
             p = Page(); p.feed(open(os.path.join(d, f), encoding='utf-8').read()); pages[os.path.relpath(os.path.join(d, f), DIST)] = p
 def there(path):
     """The file GitHub Pages answers with."""

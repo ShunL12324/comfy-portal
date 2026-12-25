@@ -4,16 +4,18 @@ import Cases from './Cases.astro';
 import Field from './Field.astro';
 import Fields from './Fields.astro';
 import Guide from './Guide.astro';
+import Older from './Older.astro';
 import Rich from './Rich.astro';
 import Step from './Step.astro';
 import type { Lang } from '../copy/home';
 import { shared } from '../copy/guide';
+import { release } from '../copy/release';
 import { POD, runpod, TAIL } from '../copy/runpod';
 const { lang } = Astro.props as { lang: Lang };
 const t = runpod[lang];
 const s = shared[lang];
 ---
-<Guide lang={lang} path="/guide/remote-server-runpod" head={t.head} title={t.title} lead={t.lead} where={s.where} places={s.places} small="token" glance next={s.next}>
+<Guide lang={lang} path="/guide/remote-server-runpod" head={t.head} title={t.title} lead={t.lead} where={s.where} places={s.places} small="token" glance soon={release[lang].guide(3)} next={s.next}>
   <section class="step" data-part="deploy" data-phone="start" data-row="cloud" id={t.deploy.id}>
     <Step n={1} title={t.deploy.title} />
     <p><Rich text={t.deploy.text} /></p>
@@ -33,9 +35,10 @@ const s = shared[lang];
     <p><Rich text={t.add.text} /></p>
     <Fields lang={lang} address={`https://${POD}${TAIL}`} list={t.add.fields} />
     <p><Rich text={t.add.then} /></p>
+    <Older lang={lang} host={POD + TAIL} port="443" token={t.add.token} />
   </section>
 
-  <aside class="side low"><div class="device" role="img" aria-label={t.add.alt}></div></aside>
+  <aside class="side"><div class="device" role="img" aria-label={t.add.alt}></div></aside>
 
   <section class="step" data-part="done" data-phone="home">
     <h2 class="title">{t.done.title}</h2>

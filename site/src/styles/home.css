@@ -38,6 +38,8 @@
 .open .words { inset: 0 var(--edge) auto; padding-top: clamp(5.5rem, 14.5svh, 9.5rem); text-align: center; display: flex; flex-direction: column; align-items: center; }
 .open h1 { font-size: clamp(3rem, min(6.1vw, 10svh), 5.625rem); line-height: 1; letter-spacing: -0.046em; }
 .open .words p { margin-top: 1.625rem; }
+/* Until 2.0 is out. */
+.open .words .soon { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--faint); }
 .words p > span:not(.w) { display: inline-block; white-space: pre-wrap; }
 .do { margin-top: 2rem; display: flex; align-items: center; gap: 1.75rem; }
 .watch { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 500; color: var(--ink); padding: 0.6rem 0.5rem; margin-inline: -0.5rem; }
@@ -133,7 +135,7 @@ details[open]::details-content { block-size: auto; opacity: 1; }
 
 .film { position: fixed; inset: 0; margin: auto; width: min(100vw - 2rem, 80rem, (100svh - 7rem) * 16 / 9); max-width: none; max-height: none; border: 0; padding: 0; background: none; overflow: visible; opacity: 0; transform: scale(0.97); transition: opacity 0.35s, transform 0.6s var(--settle), overlay 0.6s allow-discrete, display 0.6s allow-discrete; }
 .film[open] { opacity: 1; transform: none; }
-/* Opened by its address, the window itself has the focus: it needs no ring. */
+/* The window itself has the focus at first: it needs no ring. */
 .film:focus-visible { outline: none; }
 @starting-style { .film[open] { opacity: 0; transform: scale(0.97); } }
 .film video { width: 100%; border-radius: 18px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 40px 120px rgb(0 0 0 / 0.8); }
@@ -145,6 +147,7 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   /* One picture passes into the next. */
   html:not(.play) .act:not(.end) .view { -webkit-mask: linear-gradient(transparent, #000 5rem calc(100% - 9rem), transparent); mask: linear-gradient(transparent, #000 5rem calc(100% - 9rem), transparent); }
   html:not(.play) .open .view { -webkit-mask: linear-gradient(#000 calc(100% - 9rem), transparent); mask: linear-gradient(#000 calc(100% - 9rem), transparent); }
+  html:not(.play) .open .view img { translate: 0 1.5rem; }
 }
 @media (max-aspect-ratio: 4 / 5) {
   .words h2, .solid h2 { font-size: clamp(2.375rem, 10.2vw, 3.5rem); }
@@ -193,8 +196,9 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   .film video { border-radius: 12px; }
 }
 @media (max-aspect-ratio: 4 / 5) and (pointer: coarse) {
-  /* A phone's browser keeps its bar on the colour of the page: the stage fades into it. */
-  .play main::after { content: ''; position: fixed; inset: auto 0 0; height: 2.75rem; background: linear-gradient(rgb(10 10 11 / 0), var(--paper)); pointer-events: none; }
+  /* A phone's browser keeps its bars on the colour of the page: the stage comes out of it above and fades into it below. */
+  .play main::before, .play main::after { content: ''; position: fixed; inset: auto 0 0; height: 2.75rem; background: linear-gradient(rgb(10 10 11 / 0), var(--paper)); pointer-events: none; }
+  .play main::before { z-index: 1; inset: 0 0 auto; height: 7.5rem; background: linear-gradient(var(--paper), rgb(10 10 11 / 0.72) 30%, rgb(10 10 11 / 0.3) 62%, rgb(10 10 11 / 0)); }
 }
 @media (max-aspect-ratio: 4 / 5) and (min-width: 37rem) {
   .words p, .solid p { font-size: 1.25rem; }
@@ -204,8 +208,10 @@ details[open]::details-content { block-size: auto; opacity: 1; }
 /* A phone on its side: titles, and only what belongs to them. */
 @media (max-height: 30rem) and (min-aspect-ratio: 4 / 5) {
   .open .words { padding-top: 3.75rem; }
+  html:not(.play) .open .words { padding-top: 4.375rem; }
   .open h1 { font-size: 2.25rem; }
-  .open .words p, .gallery .words p { display: none; }
+  .open .words p:not(.soon), .gallery .words p { display: none; }
+  .open .words .soon { margin-top: 0.5rem; }
   .do { margin-top: 0.875rem; gap: 1.25rem; }
   .badge img { height: 2.375rem; }
   .words h2 { font-size: 1.875rem; }

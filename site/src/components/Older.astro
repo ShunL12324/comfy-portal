@@ -1,0 +1,30 @@
+---
+import { frame, type Lang } from '../copy/home';
+import { release } from '../copy/release';
+import Rich from './Rich.astro';
+// How the same server is added in version 1.1.0, which has a field for the host and one for the port. It stays folded until it is asked for.
+interface Props {
+  lang: Lang;
+  host: string;
+  port: string;
+  token?: string;
+  /** 1.1.0 expects https outside the home network. */
+  plain?: boolean;
+}
+const { lang, host, port, token, plain } = Astro.props;
+const t = release[lang].older;
+const f = frame[lang];
+---
+<details class="aside older">
+  <summary>{t.title}</summary>
+  <div>
+    <p><Rich text={t.text} /></p>
+    <dl class="fields">
+      <div><dt lang="en">Name</dt><dd><span><Rich text={t.name} /></span></dd></div>
+      <div><dt lang="en">Host</dt><dd><div class="code large"><code data-machine>{host}</code><button type="button" data-copy data-done={f.copied}>{f.copy}</button></div></dd></div>
+      <div><dt lang="en">Port</dt><dd><span><code data-port={port}>{port}</code></span></dd></div>
+      {token && <div><dt lang="en">Authorization Token</dt><dd><span><Rich text={token} /></span></dd></div>}
+      {plain && <div><dt lang="en">Use SSL</dt><dd><span><Rich text={t.never} /></span></dd></div>}
+    </dl>
+  </div>
+</details>

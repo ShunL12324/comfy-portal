@@ -1,3 +1,4 @@
+import { OUT } from './release';
 // The words of the home page. A title may only break where a | stands.
 export type Lang = 'en' | 'zh';
 export const APP_STORE = 'https://apps.apple.com/us/app/comfy-portal/id6741044736';
@@ -64,8 +65,8 @@ export const home = {
     },
     end: {
       title: 'Your server |is waiting.',
-      need: 'Requires iOS 26.1 or iPadOS 26.1 or later, |and your own ComfyUI server.',
-      older: { text: 'On an earlier iOS, or on Android?', link: 'Version 1.1.0', href: '/guide/faq#version-1-1-0' },
+      need: `${OUT ? 'Requires' : 'Version 2.0 is coming soon. |It requires'} iOS 26.1 or iPadOS 26.1 or later, |and your own ComfyUI server.`,
+      older: { ...(OUT ? { text: 'On an earlier iOS, or on Android?', link: 'Version 1.1.0' } : { text: 'The App Store has 1.1.0 today.', link: 'About version 1.1.0' }), href: '/guide/faq#version-1-1-0' },
     },
   },
   zh: {
@@ -105,7 +106,7 @@ export const home = {
       steps: [
         { name: '启动 ComfyUI', text: '在电脑上运行，并允许其他设备访问。', code: START },
         { name: '填写地址', text: '在 App 中轻点 Add Server，填入地址，例如 192.168.1.20:8188。', code: '' },
-        { name: '带上工作流', text: '导入一个工作流，或安装 Comfy Portal Endpoint 扩展，同步服务器上保存的工作流。', code: '' },
+        { name: '带上工作流', text: '导入文件，或安装 Comfy Portal Endpoint 扩展，从服务器同步。', code: '' },
       ],
       where: '分步指南',
       links: [
@@ -126,8 +127,8 @@ export const home = {
     },
     end: {
       title: '你的服务器，|在等你。',
-      need: '需要 iOS 26.1 或 iPadOS 26.1 及更高版本，|以及你自己的 ComfyUI 服务器。|App 界面目前为英文。',
-      older: { text: '使用较早版本的 iOS，或 Android？', link: '1.1.0 版', href: '/zh/guide/faq#_1-1-0-版' },
+      need: `${OUT ? '' : '2.0 即将推出，|'}需要 iOS 26.1 或 iPadOS 26.1 及更高版本，|以及你自己的 ComfyUI 服务器。|App 界面目前为英文。`,
+      older: { ...(OUT ? { text: '使用较早版本的 iOS，或 Android？', link: '1.1.0 版' } : { text: 'App Store 目前提供 1.1.0。', link: '进一步了解 1.1.0' }), href: '/zh/guide/faq#_1-1-0-版' },
     },
   },
 } as const;
@@ -167,7 +168,7 @@ export const frame = {
       { name: 'App', links: [{ name: 'App Store', href: APP_STORE }, { name: 'GitHub', href: REPO }, { name: 'Endpoint 扩展', href: ENDPOINT }] },
       { name: '条款', links: [{ name: '隐私政策', href: '/zh/privacy' }, { name: '服务条款', href: '/zh/terms' }] },
     ],
-    note: 'Comfy Portal 是独立开发的 App，与 ComfyUI 官方无关联。',
+    note: 'Comfy Portal 是独立开发的\u00a0App，与 ComfyUI 官方无关联。',
   },
 } as const;
 

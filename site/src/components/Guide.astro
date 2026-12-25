@@ -6,6 +6,7 @@ import Rich from './Rich.astro';
 import '../styles/guide.css';
 import { to, type Lang } from '../copy/home';
 import { old } from '../copy/old';
+import { OUT } from '../copy/release';
 interface Props {
   lang: Lang;
   path: string;
@@ -21,9 +22,11 @@ interface Props {
   small?: string;
   /** In a small window: a picture of the first scene under the title. */
   glance?: boolean;
+  /** One quiet line below the lead. */
+  soon?: string;
   next?: { title: string; links: readonly { name: string; href: string }[] };
 }
-const { lang, path, head, title, lead, where, places, scene = 'start', row, small, glance, next } = Astro.props;
+const { lang, path, head, title, lead, where, places, scene = 'start', row, small, glance, soon, next } = Astro.props;
 const names = old[lang === 'zh' ? `/zh${path}` : path];
 ---
 <Base lang={lang} title={head.title} text={head.text} path={path}>
@@ -37,6 +40,7 @@ const names = old[lang === 'zh' ? `/zh${path}` : path];
       {places && <nav class="places" aria-label={where}>{places.map((p) => <a href={p.href.startsWith('#') ? p.href : to(p.href)} aria-current={p.href.endsWith(path) ? 'page' : undefined}>{p.name}</a>)}</nav>}
       <h1><Lines text={title} /></h1>
       <p class="lead"><Rich text={lead} /></p>
+      {soon && !OUT && <p class="soon"><Rich text={soon} /></p>}
       <slot name="intro" />
       {glance && <div class="glance" aria-hidden="true"><div class="device"><img src={to('/stage/guide-start.avif')} width="804" height="1748" alt="" /></div></div>}
     </header>

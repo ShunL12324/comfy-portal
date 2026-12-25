@@ -118,6 +118,10 @@ const fields = all('.field').map((box) => {
     tail.hidden = text !== '' && (kind === 'ip' ? /:/.test(text.replace(/^https?:/, '')) : /[^a-z0-9]/i.test(text));
     for (const e of all('[data-host]', scope)) e.textContent = use.host;
     for (const e of all('[data-address]', scope)) e.textContent = use.full;
+    // Version 1.1.0 asks for the machine and the port one by one.
+    const [, machine, port] = use.full.match(/^(?:https?:\/\/)?([^:/]+)(?::(\d+))?/)!;
+    for (const e of all('[data-machine]', scope)) e.textContent = machine;
+    for (const e of all('[data-port]', scope)) e.textContent = port ?? e.dataset.port!;
     test(use.full, f.known);
     // Something is only wrong once the reader has gone on.
     const wrong = !!text && !f.known && document.activeElement !== input;
@@ -162,16 +166,21 @@ function enter() {
 /* Which part is being read decides what the phone and the stage show. */
 let now: HTMLElement | null = null;
 let hinted: Row | null = null;
+const side = $('.side')!;
+const adding = parts.filter((p) => p.dataset.part === 'add');
+/** In a small window the phone has one scene: the server that is added, as it looks on the chosen way. */
+const resting = () => (adding.find(there)?.dataset.phone ?? main.dataset.small ?? 'start') as Scene;
 function play() {
   if (!now) return;
   const f = fields.find((f) => now!.contains(f.box));
   const typing = f && (f.known || document.activeElement === f.input);
-  const small = main.dataset.small as Scene | undefined;
   // On the page with two ways the same part can stand for another scene.
   const way = $<HTMLInputElement>('[data-choice=server] :checked')?.value;
-  const scene = !roomy.matches ? (small ?? 'start') : typing ? 'form' : ((now.dataset[way ?? ''] ?? now.dataset.phone) as Scene);
+  const scene = !roomy.matches ? resting() : typing ? 'form' : ((now.dataset[way ?? ''] ?? now.dataset.phone) as Scene);
   const mine = now.dataset.row ?? all(`[data-with=${now.dataset.part}]`).find(there)?.dataset.row;
-  const row = !roomy.matches ? (small === 'menu' ? 'sync' : null) : typing ? null : (hinted ?? (mine as Row | undefined) ?? null);
+  const row = !roomy.matches ? (scene === 'menu' ? 'sync' : null) : typing ? null : (hinted ?? (mine as Row | undefined) ?? null);
+  // In the scene with the token the sheet stands on the lower edge of the screen.
+  side.classList.toggle('low', scene === 'token');
   screen.show(scene);
   screen.point(row);
   if (calm) screen.settle();
@@ -272,7 +281,7 @@ enter();
 main.classList.add('led');
 const scenes = roomy.matches ? parts.flatMap((p) => [p.dataset.phone, p.dataset.https].filter(Boolean) as Scene[]) : [];
 if (fields.length && roomy.matches) scenes.push('form');
-if (main.dataset.small && !roomy.matches && !inside) scenes.push(main.dataset.small as Scene);
+if (main.dataset.small && !roomy.matches && !inside) scenes.push(main.dataset.small as Scene, ...adding.map((p) => p.dataset.phone as Scene));
 (scenes.length ? screen.load(files, scenes) : Promise.reject('no phone')).then(
   async () => {
     // The page begins with its first scene in place.

@@ -7,6 +7,7 @@ import Rich from './Rich.astro';
 import Still from './Still.astro';
 import '../styles/home.css';
 import { frame, home, to, type Lang } from '../copy/home';
+import { OUT, release } from '../copy/release';
 const { lang } = Astro.props as { lang: Lang };
 const t = home[lang];
 const view = (name: string) => ({ wide: to(`/stage/still-${name}-wide.avif`), tall: to(`/stage/still-${name}-tall.avif`) });
@@ -31,6 +32,7 @@ const { agent } = t;
           <Badge lang={lang} />
           <a class="watch" href={to(`/film/film-${lang}.mp4`)} data-film><svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8a.6.6 0 0 0 .92.5l10-6.4a.6.6 0 0 0 0-1l-10-6.4a.6.6 0 0 0-.92.5Z" fill="currentColor"></path></svg>{t.watch}</a>
         </div>
+        {!OUT && <p class="soon"><Rich text={release[lang].soon} /></p>}
       </div>
     </section>
 
@@ -102,7 +104,7 @@ const { agent } = t;
     </section>
   </main>
 
-  <dialog class="film" id="film" aria-label={t.watch}>
+  <dialog class="film" id="film" aria-label={t.watch} tabindex="-1">
     <video controls playsinline preload="none" poster={to('/film/poster.avif')} width="1920" height="1080"><source src={to(`/film/film-${lang}.mp4`)} type="video/mp4" /></video>
     <form method="dialog"><button aria-label={f.close}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button></form>
   </dialog>

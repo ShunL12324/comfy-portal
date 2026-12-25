@@ -22,6 +22,9 @@
 :lang(zh) :is(h1, h2, h3) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
 :lang(zh) :is(h1, h2) .stop:not(:last-child) { margin-right: 0.14em; }
 .guide .lead { margin-top: 1.625rem; font-size: 1.25rem; line-height: 1.5; }
+/* Until 2.0 is out. */
+.guide .soon { margin-top: 1.125rem; font-size: 1rem; line-height: 1.55; color: var(--faint); }
+.guide .soon b { color: var(--soft); }
 
 .step, .trouble { padding-top: 9.5rem; scroll-margin-top: calc(-9.5rem + var(--top) + 2.5rem); }
 .guide .title { font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.12; letter-spacing: -0.03em; }
@@ -73,6 +76,8 @@ html:not(.js) .way + .way { padding-top: 7rem; }
 .aside::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.55s var(--settle), opacity 0.4s, content-visibility 0.55s allow-discrete; }
 .aside[open]::details-content { block-size: auto; opacity: 1; }
 .guide .aside p { font-size: 1.0625rem; padding-bottom: 1.375rem; }
+.older .fields { margin: -0.25rem 0 0.5rem; }
+.older .fields > div:last-child { border: 0; }
 
 .choice { position: relative; border: 0; padding: 3px; margin: 1.875rem 0 0; display: inline-flex; max-width: 100%; background: var(--box); border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); }
 .choice::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 0; width: var(--wide, 0); translate: var(--at, 0) 0; background: rgb(var(--veil) / 0.15); border-radius: 99px; transition: translate 0.42s var(--settle), width 0.42s var(--settle); }

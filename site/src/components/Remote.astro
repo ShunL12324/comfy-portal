@@ -6,10 +6,12 @@ import Command from './Command.astro';
 import Field from './Field.astro';
 import Fields from './Fields.astro';
 import Guide from './Guide.astro';
+import Older from './Older.astro';
 import Rich from './Rich.astro';
 import Step from './Step.astro';
 import type { Lang } from '../copy/home';
 import { PORT, shared } from '../copy/guide';
+import { release } from '../copy/release';
 import { caddyfile, DOMAIN, remote, TAILNET } from '../copy/remote';
 const { lang } = Astro.props as { lang: Lang };
 const t = remote[lang];
@@ -18,7 +20,7 @@ const { tailscale: a, https: b } = t;
 const [domain, file] = caddyfile(DOMAIN);
 const [before, after] = file.split('YOUR_TOKEN');
 ---
-<Guide lang={lang} path="/guide/remote-server" head={t.head} title={t.title} lead={t.lead} where={s.where} places={s.places} small="token" next={s.next}>
+<Guide lang={lang} path="/guide/remote-server" head={t.head} title={t.title} lead={t.lead} where={s.where} places={s.places} small="token" soon={release[lang].guide(4)} next={s.next}>
   <Choice slot="intro" name="server" label={t.choice} options={[{ id: 'tailscale', name: a.choice }, { id: 'https', name: b.choice }]} />
 
   <div class="way" data-for="server" data-value="tailscale" id={a.id}>
@@ -47,6 +49,7 @@ const [before, after] = file.split('YOUR_TOKEN');
       <p><Rich text={a.add.text} /></p>
       <Fields lang={lang} address={`${TAILNET}:${PORT}`} list={a.add.fields} />
       <p><Rich text={a.add.then} /></p>
+      <Older lang={lang} host={TAILNET} port={PORT} plain />
     </section>
   </div>
 
@@ -78,10 +81,11 @@ const [before, after] = file.split('YOUR_TOKEN');
       <Fields lang={lang} address={DOMAIN} list={b.add.fields} />
       <p><Rich text={b.add.then} /></p>
       <div class="code large"><code><span>ssh</span> <span>-L 8188:127.0.0.1:8188</span> <span>you@<i data-host>{DOMAIN}</i></span></code><button type="button" data-copy data-done={lang === 'zh' ? '已拷贝' : 'Copied'}>{lang === 'zh' ? '拷贝' : 'Copy'}</button></div>
+      <Older lang={lang} host={DOMAIN} port="443" token={b.add.token} />
     </section>
   </div>
 
-  <aside class="side low"><div class="device" role="img" aria-label={t.alt}></div></aside>
+  <aside class="side"><div class="device" role="img" aria-label={t.alt}></div></aside>
 
   <section class="trouble" data-part="trouble" data-phone="failed" data-https="refused" id={t.trouble.id}>
     <h2 class="title">{t.trouble.title}</h2>

@@ -6,12 +6,13 @@ import Command from './Command.astro';
 import Guide from './Guide.astro';
 import Rich from './Rich.astro';
 import type { Lang } from '../copy/home';
+import { release } from '../copy/release';
 import { workflows } from '../copy/workflows';
 const { lang } = Astro.props as { lang: Lang };
 const t = workflows[lang];
 const ways = [t.sync, t.file, t.template].map((w) => ({ name: w.name, href: `#${w.id}` }));
 ---
-<Guide lang={lang} path="/guide/workflow-json" head={t.head} title={t.title} lead={t.lead} where={t.where} places={ways} scene="home" row="plus" small="menu" next={t.next}>
+<Guide lang={lang} path="/guide/workflow-json" head={t.head} title={t.title} lead={t.lead} where={t.where} places={ways} scene="home" row="plus" small="menu" soon={release[lang].workflows} next={t.next}>
   <aside class="side"><div class="device" role="img" aria-label={t.alt}></div></aside>
 
   <section class="step" data-part="sync" data-phone="menu" data-row="sync" id={t.sync.id}>

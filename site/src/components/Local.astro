@@ -5,18 +5,20 @@ import Command from './Command.astro';
 import Field from './Field.astro';
 import Fields from './Fields.astro';
 import Guide from './Guide.astro';
+import Older from './Older.astro';
 import Rich from './Rich.astro';
 import Step from './Step.astro';
 import type { Lang } from '../copy/home';
 import { PORT, shared } from '../copy/guide';
 import { EXAMPLE, local } from '../copy/local';
+import { release } from '../copy/release';
 const { lang } = Astro.props as { lang: Lang };
 const t = local[lang];
 const s = shared[lang];
 const PREVIEW = '--preview-method auto';
 const full = `${EXAMPLE}:${PORT}`;
 ---
-<Guide lang={lang} path="/guide/local-server" head={t.head} title={t.title} lead={t.lead} where={s.where} places={s.places} small="form" glance next={s.next}>
+<Guide lang={lang} path="/guide/local-server" head={t.head} title={t.title} lead={t.lead} where={s.where} places={s.places} small="form" glance soon={release[lang].guide(3)} next={s.next}>
   <section class="step" data-part="start" data-phone="start" id={t.start.id}>
     <Step n={1} title={t.start.title} />
     <p><Rich text={t.start.text} /></p>
@@ -52,6 +54,7 @@ const full = `${EXAMPLE}:${PORT}`;
     <p><Rich text={t.add.text} /></p>
     <Fields lang={lang} address={full} list={t.add.fields} />
     <p><Rich text={t.add.then} /></p>
+    <Older lang={lang} host={EXAMPLE} port={PORT} />
   </section>
 
   <aside class="side"><div class="device" role="img" aria-label={t.add.alt}></div></aside>
