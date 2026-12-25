@@ -1,4 +1,5 @@
 import { DoubleSide, InstancedBufferAttribute, InstancedMesh, Matrix4, PlaneGeometry, Quaternion, ShaderMaterial, Vector3, type Texture } from 'three';
+import { DARK } from './shapes';
 import row from './works.json';
 import { clamp } from './motion';
 
@@ -29,9 +30,8 @@ const fragmentShader = /* glsl */ `
       vec2 p = clamp(at + vec2(cos(turn), sin(turn)) * far * blur / vSize, vec2(.004), vec2(.996));
       c += texture2D(map, vRect.xy + vRect.zw * vec2(p.x, 1. - p.y), .6).rgb;
     }
-    // The light comes from above.
-    c *= vLit / 16. * mix(.58, 1.06, at.y);
-    gl_FragColor = vec4(c, a);
+    // The light comes from above; what it does not reach has the colour of the dark.
+    gl_FragColor = vec4(mix(${DARK}, c / 16. * mix(.58, 1.06, at.y), vLit), a);
     #include <colorspace_fragment>
   }`;
 

@@ -30,7 +30,7 @@ import { Glow } from './glow';
 import { Graph } from './graph';
 import { Pad } from './pad';
 import { Print } from './print';
-import { ARCS, CENTRE, DISC, disc, plate, rail, slab } from './shapes';
+import { ARCS, CENTRE, DISC, disc, GROUND, plate, rail, slab } from './shapes';
 import { Works } from './works';
 
 export type Place = readonly [number, number, number];
@@ -68,7 +68,6 @@ export interface Pictures {
   cards: Texture;
 }
 
-const GROUND = '#0a0a0b';
 /** The height of the bar at the top of the window. */
 export const BAR = 56;
 

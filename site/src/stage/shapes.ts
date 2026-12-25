@@ -15,6 +15,10 @@ export const ARCS: [number, number][] = [
 ];
 export const RAIL_HEIGHT = 0.05;
 
+/** The colour of the dark, for the page and for shaders (there as light). */
+export const GROUND = '#0a0a0b';
+export const DARK = 'vec3(.00303, .00303, .00334)';
+
 const rad = (degrees: number) => (degrees * Math.PI) / 180;
 
 interface Mesh {

@@ -1,6 +1,6 @@
 import { Group, InstancedBufferAttribute, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, ShaderMaterial, Vector3, type Material, type Texture } from 'three';
 import cells from './gallery.json';
-import { plate, slab } from './shapes';
+import { DARK, plate, slab } from './shapes';
 
 export const PAD = { width: 5.5, height: 4.125, edge: 0.125 };
 export const CORNER = 0.056;
@@ -19,7 +19,8 @@ const fragmentShader = /* glsl */ `
   void main() {
     float r = ${CORNER}; vec2 q = abs(vPoint) - vSize * .5 + r; float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; float a = clamp(.5 - d / fwidth(d), 0., 1.) * vState.y;
     if (a < .003) discard;
-    gl_FragColor = vec4(texture2D(map, vRect.xy + vRect.zw * vec2(vUv.x, 1. - vUv.y), -.4).rgb * vState.x, a);
+    // Without light a work has the colour of the dark, so that no black frame waits for it.
+    gl_FragColor = vec4(mix(${DARK}, texture2D(map, vRect.xy + vRect.zw * vec2(vUv.x, 1. - vUv.y), -.4).rgb, vState.x), a);
     #include <colorspace_fragment>
   }`;
 

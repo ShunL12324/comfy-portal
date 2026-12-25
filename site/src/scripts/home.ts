@@ -248,7 +248,7 @@ async function live() {
       scrollTo({ top: y, behavior: 'instant' });
       return y;
     };
-    Object.assign(window, { stage, look, seek, score: () => t });
+    Object.assign(window, { stage, look, seek, toPage, score: () => t });
     const at = new URLSearchParams(location.search).get('t');
     if (at) seek(+at);
   }
