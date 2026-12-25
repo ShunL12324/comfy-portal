@@ -33,6 +33,7 @@ const url = (p: string) => new URL(to(p), Astro.site).href;
     <link rel="alternate" hreflang="zh-Hans" href={url(`/zh${path}`)} />
     <link rel="icon" href={to('/icon.svg')} type="image/svg+xml" />
     {['sans-Medium', 'sans-Regular', ...(lang === 'zh' ? ['sc-Medium', 'sc-Regular'] : [])].map((f) => <link rel="preload" href={to(`/fonts/plex-${f}.woff2`)} as="font" type="font/woff2" crossorigin />)}
+    <noscript><style is:inline>.top { --ground: 1; }</style></noscript>
     <slot name="head" />
   </head>
   <body>

@@ -43,8 +43,7 @@ html:lang(zh) { line-break: strict; font-family: 'Plex SC Marks', Plex, 'Plex SC
 .skip:focus { top: 0.6rem; }
 
 .top { position: fixed; z-index: 20; inset: 0 0 auto; height: var(--top); padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; font-size: 0.9375rem; }
-.top::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; transition: opacity 0.4s; background: rgb(10 10 11 / 0.84); backdrop-filter: blur(22px) saturate(1.5); border-bottom: 1px solid var(--line); }
-html:not(.over) .top::after { opacity: 0; }
+.top::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgb(10 10 11 / 0.84); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border-bottom: 1px solid var(--line); opacity: var(--ground, 0); }
 .top .name { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; letter-spacing: -0.01em; }
 .top nav { display: flex; align-items: center; gap: 1.75rem; }
 .top nav a { color: var(--soft); transition: color 0.2s; }

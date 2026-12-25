@@ -172,6 +172,11 @@ details[open]::details-content { block-size: auto; opacity: 1; }
   html:not(.play) .act:not(.open) .words { padding-top: 5rem; }
   html:not(.play) .view { position: relative; aspect-ratio: 390 / calc(844 - var(--from)); width: min(100%, 34rem); margin: 0 auto; -webkit-mask: linear-gradient(transparent, #000 1.75rem calc(100% - 4rem), transparent); mask: linear-gradient(transparent, #000 1.75rem calc(100% - 4rem), transparent); }
   html:not(.play) .view img { position: absolute; inset: 0; object-position: 50% 100%; }
+  /* At the end the icon stands above the words. */
+  html:not(.play) .end { flex-direction: column; padding: 7rem 0 6rem; }
+  html:not(.play) .act.end .words { padding-top: 0.5rem; }
+  html:not(.play) .end .view { aspect-ratio: 390 / 180; width: min(100%, 26rem); overflow: clip; -webkit-mask: none; mask: none; }
+  html:not(.play) .end .view img { inset: 0 0 auto; height: auto; translate: 0 -16%; }
   .open { --from: 420; }
   .page { --from: 300; }
   .shape { --from: 0; }

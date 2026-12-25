@@ -1,6 +1,7 @@
 import './copy';
-import { clamp } from '../stage/motion';
+import { clamp, seg } from '../stage/motion';
 import { Screen, type Scene } from '../stage/screen';
+import { ground } from './bar';
 import { qr } from './qr';
 
 const root = document.documentElement;
@@ -95,7 +96,7 @@ function play() {
   if (calm) screen.settle();
 }
 function follow() {
-  root.classList.toggle('over', scrollY > 12);
+  ground(seg(scrollY, 8, 48));
   const line = innerHeight * 0.56;
   let now = parts[0];
   for (const p of parts) if (p.getBoundingClientRect().top + parseFloat(getComputedStyle(p).paddingTop) < line) now = p;
@@ -169,7 +170,7 @@ async function live() {
   };
   requestAnimationFrame(tick);
   root.classList.add('live');
-  if (import.meta.env.DEV) Object.assign(window, { stage, setting: s, phone: screen });
+  if (import.meta.env.MODE !== 'production') Object.assign(window, { stage, setting: s, phone: screen });
 }
 
 enter();

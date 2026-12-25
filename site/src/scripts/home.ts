@@ -2,6 +2,7 @@ import './copy';
 import { clamp, lerp, seg, smooth } from '../stage/motion';
 import type { Act, Look, Screens } from '../stage/score';
 import type { Stage } from '../stage/stage';
+import { ground } from './bar';
 
 const main = document.querySelector<HTMLElement>('main')!;
 const canvas = main.querySelector<HTMLCanvasElement>('.stage')!;
@@ -48,17 +49,18 @@ let view = innerHeight;
 let edge = { top: 0, bottom: 0 };
 let text = { top: 0, bottom: 0 };
 let spoken: Pick<Look, 'words' | 'last'> = { words: { open: 0, page: 0, gallery: 0 }, last: 0 };
-/** Text that passes under the bar at the top needs a ground there; the stage does not. */
+/** The text gets a ground under the bar; the stage does not need one, but for the icon at the end (its size and place: `end` in score.ts). */
 function bar() {
   const y = scrollY;
-  root.classList.toggle('over', play() ? (y > text.top - 56 && y < text.bottom) || y > places[places.length - 1].to + view * 0.6 : y > view * 0.2);
+  const end = places[places.length - 1].to + spoken.last - 1.42 * clamp(0.155 * view, 60, 148);
+  ground(play() ? Math.max(Math.min(seg(y, text.top - 104, text.top - 64), 1 - seg(y, text.bottom, text.bottom + 40)), seg(y, end - 104, end - 64)) : seg(y, 8, 48));
 }
 function measure() {
   view = canvas.clientHeight || innerHeight;
   const y = scrollY;
   const r = solid.getBoundingClientRect();
   edge = { top: r.top + y, bottom: r.bottom + y };
-  text = { top: solid.firstElementChild!.getBoundingClientRect().top + y, bottom: solid.lastElementChild!.getBoundingClientRect().bottom + y };
+  text = { top: edge.top + solid.querySelector('h2')!.offsetTop, bottom: solid.lastElementChild!.getBoundingClientRect().bottom + y };
   places = acts.map(({ el }, i) => {
     const top = el.getBoundingClientRect().top + y;
     if (i === acts.length - 1) return { from: top - view * 0.7, to: top + el.offsetHeight - view };
@@ -242,7 +244,7 @@ async function live() {
   bare = page;
   open = running;
   stage.furnish({ nodes, portrait, pad, empty, cards });
-  if (import.meta.env.DEV) {
+  if (import.meta.env.MODE !== 'production') {
     const seek = (at: number) => {
       const y = toPage(at);
       scrollTo({ top: y, behavior: 'instant' });
