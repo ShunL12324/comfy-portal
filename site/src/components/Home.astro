@@ -108,7 +108,8 @@ const { agent } = t;
   </main>
 
   <dialog class="film" id="film" aria-label={t.watch} tabindex="-1">
-    <video controls playsinline preload="none" poster={to('/film/poster.avif')} width="1920" height="1080"><source src={to(`/film/film-${lang}.mp4`)} type="video/mp4" /></video>
+    <video playsinline preload="none" poster={to('/film/poster.avif')} width="1920" height="1080"><source src={to(`/film/film-${lang}.mp4`)} type="video/mp4" /></video>
+    <button class="go" type="button" aria-label={t.watch}><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M9.4 5.2v19.6a1.1 1.1 0 0 0 1.69.93l15.2-9.8a1.1 1.1 0 0 0 0-1.86l-15.2-9.8a1.1 1.1 0 0 0-1.69.93Z" fill="currentColor"></path></svg></button>
     <form method="dialog"><button aria-label={f.close}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button></form>
   </dialog>
   <script>

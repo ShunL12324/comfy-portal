@@ -26,13 +26,23 @@ const last = acts[acts.length - 1];
 /* The film opens over the page. */
 const film = document.querySelector<HTMLDialogElement>('.film')!;
 const video = film.querySelector('video')!;
+function playFilm() {
+  film.classList.add('on');
+  video.controls = true;
+  video.play().catch(() => {
+    film.classList.remove('on');
+    video.controls = false;
+    video.load();
+  });
+}
 function openFilm() {
   if (film.open) return;
   film.showModal();
   film.focus();
   // Someone who comes by a link has not touched this page yet, and browsers do not play a film with sound then: the poster waits.
-  if (navigator.userActivation?.isActive ?? true) video.play().catch(() => video.load());
+  if (video.currentTime || (navigator.userActivation?.isActive ?? true)) playFilm();
 }
+film.querySelector('.go')!.addEventListener('click', () => (playFilm(), film.focus()));
 document.querySelector('[data-film]')!.addEventListener('click', (e) => {
   e.preventDefault();
   openFilm();
