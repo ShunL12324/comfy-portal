@@ -1,5 +1,5 @@
 import './copy';
-import { clamp, lerp } from '../stage/motion';
+import { clamp } from '../stage/motion';
 import { Screen, type Scene } from '../stage/screen';
 import { qr } from './qr';
 
@@ -142,8 +142,7 @@ async function live() {
   const pointer = { x: 0, y: 0 };
   addEventListener('pointermove', (e) => e.pointerType === 'mouse' && Object.assign(pointer, { x: (e.clientX / innerWidth) * 2 - 1, y: 1 - (e.clientY / innerHeight) * 2 }));
   document.addEventListener('pointerleave', () => Object.assign(pointer, { x: 0, y: 0 }));
-  const s = { screen: map, rails: [0, 0, 0, 0], broken: 0, beat: 9, way: 0, opening: 0, time: 0, px: 0, py: 0, aspect: 1 };
-  const names = parts.map((p) => p.dataset.scene!);
+  const s = { screen: map, way: 0, opening: 0, time: 0, px: 0, py: 0, aspect: 1 };
   let before = performance.now();
   let slow = 0;
   let count = 0;
@@ -155,18 +154,13 @@ async function live() {
     before = now;
     if (document.hidden || !roomy.matches) return;
     if (screen.step(dt)) map.needsUpdate = true;
-    const at = names.indexOf(part);
-    const goals = [at > 0, at > 1, at > 2, part === 'next'].map(Number);
-    s.rails = s.rails.map((v, i) => (goals[i] > v ? Math.min(goals[i], v + dt / 1.15) : near(v, goals[i], dt, 0.3)));
-    s.beat = part === 'next' && s.rails[3] >= 1 ? s.beat + dt : part === 'next' ? 0 : 9;
-    s.broken = near(s.broken, part === 'trouble' ? 1 : 0, dt, 0.28);
-    s.way = near(s.way, clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight)), dt, 0.25);
-    s.opening = Math.min(1, s.opening + dt / 1.6);
+    s.way = near(s.way, clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight)), dt, 0.4);
+    s.opening = Math.min(1, s.opening + dt / 1.8);
     s.time += dt;
-    s.px = near(s.px, pointer.x, dt, 0.28);
-    s.py = near(s.py, pointer.y, dt, 0.28);
+    s.px = near(s.px, pointer.x, dt, 0.45);
+    s.py = near(s.py, pointer.y, dt, 0.45);
     s.aspect = innerWidth / innerHeight;
-    stage.draw(set({ ...s, rails: s.rails.map(ease), beat: part === 'next' ? s.beat + (s.rails[3] >= 1 ? 0 : 9) : 9 }));
+    stage.draw(set(s));
     if (++count > 20) slow += (gone > 24 ? 1 : 0) - slow * 0.03;
     if (slow > 9 && ratio > 1) {
       ratio = Math.max(1, ratio * 0.8);
@@ -174,7 +168,6 @@ async function live() {
       fit();
     }
   };
-  const ease = (v: number) => lerp(v, v * v * (3 - 2 * v), 0.7);
   requestAnimationFrame(tick);
   root.classList.add('live');
   if (import.meta.env.DEV) Object.assign(window, { stage, setting: s, phone: screen });

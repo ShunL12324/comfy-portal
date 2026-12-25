@@ -1,4 +1,4 @@
-import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Path, Shape, ShapeGeometry } from 'three';
+import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Shape, ShapeGeometry } from 'three';
 
 /**
  * The stage is the app icon laid flat: a disc with four arcs that are open towards the viewer. One unit is a hundred
@@ -13,7 +13,7 @@ export const ARCS: [number, number][] = [
   [2.01, 2.32],
   [1.44, 1.75],
 ];
-export const RAIL_HEIGHT = 0.16;
+export const RAIL_HEIGHT = 0.05;
 
 const rad = (degrees: number) => (degrees * Math.PI) / 180;
 
@@ -90,72 +90,16 @@ export function sweep(outline: [number, number][], from = OPENING, to = 360 - OP
   return finish(m);
 }
 
-/** The body of a rail: bevelled, with a groove for the light. */
+/** The body of a rail: a low step whose edges are rounded, so that a line of light lies on them. */
 export function rail([inner, outer]: [number, number]) {
   const h = RAIL_HEIGHT;
-  const bevel = 0.022;
-  const groove = 0.02;
-  const middle = (inner + outer) / 2;
+  const bevel = 0.016;
   const left = [0, 1, 2, 3, 4].map((i): [number, number] => {
     const turn = (Math.PI / 2) * (i / 4);
     return [inner + bevel * (1 - Math.cos(turn)), h - bevel * (1 - Math.sin(turn))];
   });
   const right: [number, number][] = [...left].reverse().map(([r, y]) => [outer - (r - inner), y]);
-  return sweep([
-    [inner, 0],
-    ...left,
-    [middle - groove, h],
-    [middle - groove, h - 0.006],
-    [middle + groove, h - 0.006],
-    [middle + groove, h],
-    ...right,
-    [outer, 0],
-  ]);
-}
-
-/** A flat band along the arc: u runs along it, v across it. */
-export function band(radius: number, width: number, y: number, from = OPENING, to = 360 - OPENING, segments = 260) {
-  const m = mesh();
-  for (let i = 0; i <= segments; i++) {
-    const a = rad(from + ((to - from) * i) / segments);
-    for (const [k, v] of [
-      [-1, 0],
-      [1, 1],
-    ]) {
-      const r = radius + (width / 2) * k;
-      m.position.push(r * Math.sin(a), y, r * Math.cos(a));
-      m.normal.push(0, 1, 0);
-      m.uv.push(i / segments, v);
-    }
-    if (i < segments) m.index.push(i * 2, i * 2 + 1, i * 2 + 3, i * 2, i * 2 + 3, i * 2 + 2);
-  }
-  return finish(m);
-}
-
-/** The scale of a dial: `count` lines between two radii, every tenth one longer. */
-export function ticks(inner: number, outer: number, y: number, count: number, width: number, from = OPENING, to = 360 - OPENING) {
-  const m = mesh();
-  for (let i = 0; i <= count; i++) {
-    const a = rad(from + ((to - from) * i) / count);
-    const s = Math.sin(a);
-    const c = Math.cos(a);
-    const big = i % 10 === 0;
-    const end = big ? outer : inner + (outer - inner) * (i % 5 === 0 ? 0.74 : 0.46);
-    const w = (width / 2) * (big ? 1.6 : 1);
-    const k = m.position.length / 3;
-    for (const [r, t] of [
-      [inner, -w],
-      [end, -w],
-      [end, w],
-      [inner, w],
-    ]) {
-      m.position.push(r * s + t * c, y, r * c - t * s);
-      m.normal.push(0, 1, 0);
-      m.uv.push(i / count, 0);
-    }
-    m.index.push(k, k + 1, k + 2, k, k + 2, k + 3);
-  }
-  return finish(m);
+  return sweep([[inner, 0], ...left, ...right, [outer, 0]]);
 }
 
 /** A disc with a small bevel, seen from above and from the side. */
@@ -232,16 +176,4 @@ export function slab(width: number, height: number, depth: number, radius: numbe
   });
   g.translate(0, 0, -depth + bevel);
   return g;
-}
-
-/** The outline of a ring of a squircle, for a thin frame. */
-export function frame(width: number, height: number, radius: number, thickness: number) {
-  const outer = shape(squircle(width, height, radius, 16));
-  const hole = new Path();
-  squircle(width - thickness * 2, height - thickness * 2, radius - thickness, 16)
-    .reverse()
-    .forEach(([x, y], i) => (i ? hole.lineTo(x, y) : hole.moveTo(x, y)));
-  hole.closePath();
-  outer.holes.push(hole);
-  return new ShapeGeometry(outer);
 }

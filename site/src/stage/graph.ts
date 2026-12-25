@@ -1,270 +1,166 @@
-import {
-  Group,
-  InstancedBufferAttribute,
-  InstancedBufferGeometry,
-  Float32BufferAttribute,
-  Mesh,
-  PlaneGeometry,
-  Quaternion,
-  ShaderMaterial,
-  Vector3,
-  Vector4,
-  type Material,
-  type Texture,
-} from 'three';
-import faces from './nodes.json';
-import { clamp, fast, lerp, seg, slow, smooth, smoother, spring } from './motion';
-import { slab } from './shapes';
+import { Float32BufferAttribute, Group, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, Quaternion, ShaderMaterial, Vector3, Vector4, type Texture } from 'three';
+import faces from './page.json';
+import { lerp, seg, smooth, smoother } from './motion';
 
 type Name = keyof typeof faces;
-const WIDE = 1.12;
-const PORTS: Partial<Record<Name, [number, number]>> = {
-  checkpoint: [0, 3],
-  image: [0, 2],
-  lora: [1, 2],
-  adapter: [2, 1],
-  latent: [0, 1],
-  control: [2, 1],
-  sampler: [5, 1],
-  decode: [1, 2],
-};
+type Face = { ratio: number; uv: number[]; at?: number[] };
+const face = (n: Name) => faces[n] as Face;
 
-/** Where the nodes float: place in the window (-1…1 from the middle), how far before the phone, and when the light arrives. */
+/** Where the nodes float before they settle: the middle of each, in windows from the top left, and when its turn comes (0…1). */
 interface Plan {
-  at: Partial<Record<Name, [number, number, number]>>;
-  light: Partial<Record<Name, number>>;
-  links: [Name, number, Name, number][];
-  size: number;
-  /** In which order the pinned nodes land. */
-  order: Partial<Record<Name, number>>;
-  /** Their way: how soon they are above their place, how high and how far forward they swing. */
-  arch: [number, number, number];
+  at: Partial<Record<Name, [x: number, y: number, when: number]>>;
+  links: [from: Name, port: number, to: Name | 'phone', port: number][];
+  /** The width of a node, of the window's width and at most of its height. */
+  size: [number, number];
 }
 const wide: Plan = {
-  size: 1,
-  at: {
-    checkpoint: [-0.83, 0.4, -0.7],
-    image: [-0.83, -0.24, -0.9],
-    lora: [-0.49, 0.62, 0.1],
-    adapter: [-0.5, 0.06, -0.3],
-    mask: [-0.5, -0.4, -0.7],
-    prompt: [-0.17, 0.75, 0.5],
-    negative: [-0.18, 0.34, 0.3],
-    latent: [-0.17, -0.06, 0.5],
-    control: [-0.17, -0.5, 0.1],
-    sampler: [0.13, 0.12, 0.9],
-    decode: [0.5, 0.67, -0.6],
-    upscale: [0.84, 0.74, -1.0],
-    video: [0.86, 0.36, -1.0],
-  },
-  light: { checkpoint: 0.05, image: 0.1, lora: 0.25, adapter: 0.3, mask: 0.3, prompt: 0.42, negative: 0.46, latent: 0.42, control: 0.5, sampler: 0.68, decode: 0.84, upscale: 0.97, video: 0.97 },
+  at: { checkpoint: [0.12, 0.42, 0], lora: [0.319, 0.236, 0.28], prompt: [0.319, 0.42, 0.33], negative: [0.319, 0.584, 0.38], latent: [0.319, 0.732, 0.43], sampler: [0.518, 0.484, 0.68] },
   links: [
-    ['checkpoint', 0, 'lora', 0],
-    ['checkpoint', 1, 'adapter', 0],
-    ['image', 0, 'adapter', 1],
-    ['image', 1, 'mask', 0],
-    ['lora', 0, 'prompt', 0],
-    ['lora', 1, 'negative', 0],
-    ['mask', 0, 'control', 0],
-    ['prompt', 0, 'sampler', 0],
-    ['negative', 0, 'sampler', 1],
-    ['adapter', 0, 'sampler', 2],
-    ['latent', 0, 'sampler', 3],
-    ['control', 0, 'sampler', 4],
-    ['sampler', 0, 'decode', 0],
-    ['decode', 0, 'upscale', 0],
-    ['decode', 1, 'video', 0],
+    ['checkpoint', 0.5, 'lora', 0.5],
+    ['checkpoint', 0.5, 'prompt', 0.5],
+    ['checkpoint', 0.5, 'negative', 0.5],
+    ['lora', 0.5, 'sampler', 0.24],
+    ['prompt', 0.5, 'sampler', 0.41],
+    ['negative', 0.5, 'sampler', 0.59],
+    ['latent', 0.5, 'sampler', 0.76],
+    ['sampler', 0.5, 'phone', 0],
   ],
-  order: { lora: 0, prompt: 1, sampler: 2 },
-  arch: [0.55, 0.35, 1.1],
+  size: [0.15, 0.27],
 };
 const tall: Plan = {
-  size: 1,
-  at: {
-    checkpoint: [-0.66, 0.67, 0],
-    image: [-0.66, 0.41, -0.2],
-    latent: [-0.66, 0.2, 0],
-    lora: [0, 0.765, 0.2],
-    prompt: [0, 0.59, 0.4],
-    negative: [0, 0.45, 0.2],
-    control: [0, 0.28, 0],
-    sampler: [0.655, 0.5, 0.4],
-  },
-  light: { checkpoint: 0.05, image: 0.1, latent: 0.2, lora: 0.35, prompt: 0.42, negative: 0.46, control: 0.5, sampler: 0.8 },
+  at: { checkpoint: [0.265, 0.135, 0], latent: [0.265, 0.3, 0.2], lora: [0.735, 0.125, 0.4], prompt: [0.735, 0.222, 0.5], sampler: [0.735, 0.315, 0.62] },
   links: [
-    ['checkpoint', 0, 'lora', 0],
-    ['checkpoint', 1, 'prompt', 0],
-    ['checkpoint', 2, 'negative', 0],
-    ['image', 0, 'control', 0],
-    ['lora', 0, 'sampler', 0],
-    ['prompt', 0, 'sampler', 1],
-    ['negative', 0, 'sampler', 2],
-    ['latent', 0, 'control', 1],
-    ['control', 0, 'sampler', 3],
+    ['checkpoint', 0.5, 'lora', 0.5],
+    ['checkpoint', 0.5, 'prompt', 0.5],
+    ['latent', 0.5, 'sampler', 0.5],
+    ['checkpoint', 0.5, 'sampler', 0.3],
   ],
-  order: { sampler: 0, lora: 1, prompt: 2 },
-  arch: [0.8, 0.1, 0.45],
+  size: [0.4, 0.27],
 };
-
-/** The three nodes that are pinned to the page: where on the screen, in points. */
-const PINNED: Partial<Record<Name, [number, number]>> = { lora: [201, 800], prompt: [201, 597], sampler: [201, 716] };
-const LAYERS: [number, number] = [38, 822];
+/** The three that are pinned to the page land from the top down. */
+const LANDS: Name[] = ['prompt', 'sampler', 'lora'];
 
 const faceVertex = /* glsl */ `
   varying vec2 vUv; varying vec2 vPoint; uniform vec2 size;
-  void main() { vUv = uv; vPoint = position.xy * size; gl_Position = projectionMatrix * modelViewMatrix * vec4(position.xy * size, 0., 1.); }`;
+  void main() { vUv = uv; vPoint = position.xy * size; gl_Position = projectionMatrix * modelViewMatrix * vec4(vPoint, 0., 1.); }`;
 const faceFragment = /* glsl */ `
-  uniform sampler2D map; uniform vec4 rect; uniform vec2 size; uniform float light; uniform float ring; uniform float blank; uniform float gone; uniform float glow;
-  varying vec2 vUv; varying vec2 vPoint;
+  uniform sampler2D map; uniform vec4 rect; uniform vec2 size; uniform float light, seen, rim; varying vec2 vUv; varying vec2 vPoint;
   void main() {
-    float r = .058;
-    vec2 q = abs(vPoint) - size * .5 + r;
-    float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r;
-    float w = fwidth(d);
-    float a = clamp(.5 - d / w, 0., 1.);
-    vec3 c = mix(texture2D(map, rect.xy + rect.zw * vec2(vUv.x, 1. - vUv.y), -.5).rgb, vec3(.0112, .0112, .0130), blank);
-    float up = vPoint.y / size.y + .5;
-    c = c * light * (.86 + .5 * up * up) + vec3(.010) * light * up;
-    float rim = 1. - smoothstep(.0, .007 + w, abs(d + .004));
-    c += rim * mix(.035, .16, up) * light;
-    float line = 1. - smoothstep(.0, .008 + w, abs(d + .010));
-    c = mix(c, vec3(.887, .117, .0137) * 1.15, line * min(ring, 1.));
-    if (glow > .5) c = vec3(.887, .117, .0137) * line * ring * 1.6;
-    gl_FragColor = vec4(c, a * (1. - gone));
+    float r = .086; vec2 q = abs(vPoint) - size * .5 + r; float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; float w = fwidth(d);
+    vec3 c = texture2D(map, rect.xy + rect.zw * vec2(vUv.x, 1. - vUv.y), -.5).rgb * light;
+    // In the dark a card needs an edge of its own; the light comes from above.
+    float edge = 1. - smoothstep(0., .003 + w, abs(d + .002)); c += edge * mix(.018, .085, vUv.y) * rim * light;
+    gl_FragColor = vec4(c, clamp(.5 - d / w, 0., 1.) * seen);
     #include <colorspace_fragment>
   }`;
 
-const cableVertex = /* glsl */ `
-  attribute vec3 from; attribute vec3 to; attribute vec4 lit;
-  uniform float width;
-  varying vec2 vAt; varying vec4 vLit;
+const threadVertex = /* glsl */ `
+  attribute vec3 from; attribute vec3 to; attribute vec2 part; uniform vec2 window; varying float vAcross; varying float vT; varying vec2 vPart;
   vec3 path(float t) {
-    float pull = max(abs(to.x - from.x), .55) * .52;
-    vec3 a = from; vec3 b = from + vec3(pull, 0., 0.); vec3 c = to - vec3(pull, 0., 0.); vec3 d = to; float s = 1. - t;
-    return a * s * s * s + b * 3. * s * s * t + c * 3. * s * t * t + d * t * t * t;
+    float pull = max(abs(to.x - from.x) * .5, .12); vec3 b = from + vec3(pull, 0., 0.); vec3 c = to - vec3(pull, 0., 0.); float s = 1. - t;
+    return from * s * s * s + b * 3. * s * s * t + c * 3. * s * t * t + to * t * t * t;
   }
   void main() {
-    float t = position.x; vAt = vec2(t, position.y); vLit = lit;
-    vec4 v = viewMatrix * vec4(path(t), 1.);
-    vec3 way = (viewMatrix * vec4(path(min(t + .012, 1.)) - path(max(t - .012, 0.)), 0.)).xyz;
-    vec2 n = normalize(vec2(-way.y, way.x) + 1e-6);
-    v.xy += n * position.y * width;
-    gl_Position = projectionMatrix * v;
+    vT = position.x; vPart = part; vec4 v = projectionMatrix * viewMatrix * vec4(path(vT), 1.);
+    vec4 a = projectionMatrix * viewMatrix * vec4(path(max(vT - .01, 0.)), 1.); vec4 b = projectionMatrix * viewMatrix * vec4(path(min(vT + .01, 1.)), 1.);
+    vec2 way = normalize((b.xy / b.w - a.xy / a.w) * window + 1e-6);
+    // Two and a half points wide, whatever the distance: a line of one point with soft sides.
+    vAcross = position.y * 1.6; v.xy += vec2(-way.y, way.x) * vAcross * 2. / window * v.w; gl_Position = v;
   }`;
-const cableFragment = /* glsl */ `
-  uniform float glow; varying vec2 vAt; varying vec4 vLit;
+const threadFragment = /* glsl */ `
+  varying float vAcross; varying float vT; varying vec2 vPart; uniform float light;
   void main() {
-    if (vAt.x < vLit.x) discard;
-    float round = sqrt(max(1. - vAt.y * vAt.y, 0.));
-    float w = fwidth(vAt.y); float a = clamp((1. - abs(vAt.y)) / w, 0., 1.) * vLit.w;
-    float on = smoothstep(vLit.y + .004, vLit.y - .004, vAt.x);
-    float head = exp(-max(vLit.y - vAt.x, 0.) * 16.) * step(vLit.y, .999);
-    vec3 steel = vec3(.012) + vec3(.09) * pow(max(round * .75 + vAt.y * .5, 0.), 6.) ;
-    vec3 orange = vec3(.887, .117, .0137) * (.45 + .75 * round) + vec3(1., .45, .2) * head * .8;
-    vec3 c = mix(steel, orange * vLit.z, on);
-    if (glow > .5) { c = orange * on * vLit.z * .9; }
-    gl_FragColor = vec4(c, a);
+    float a = smoothstep(1.25, .25, abs(vAcross)) * step(vPart.x, vT) * step(vT, vPart.y);
+    // It comes and goes softly at its two ends.
+    a *= mix(1., smoothstep(vPart.y, vPart.y - .14, vT), step(vPart.y, .9995)) * mix(1., smoothstep(vPart.x, vPart.x + .14, vT), step(.0005, vPart.x));
+    if (a < .004) discard; gl_FragColor = vec4(vec3(.30, .30, .31), a * light * .82);
     #include <colorspace_fragment>
   }`;
-
 const dotFragment = /* glsl */ `
   varying vec2 vUv; uniform float light;
-  void main() { vec2 p = (vUv - .5) * 2.; float d = length(p); float a = clamp((1. - d) / fwidth(d), 0., 1.) * light; float s = pow(max(dot(normalize(vec3(p, sqrt(max(1. - d * d, 0.)))), normalize(vec3(-.4, .7, .6))), 0.), 5.); gl_FragColor = vec4(vec3(.02 + s * .5), a);
+  void main() { float d = length(vUv - .5) * 2.; float w = fwidth(d); gl_FragColor = vec4(vec3(.36, .36, .37), clamp((1. - d) / w, 0., 1.) * light);
     #include <colorspace_fragment>
   }`;
 
-interface Plate {
+interface Node {
   name: Name;
-  group: Group;
-  face: ShaderMaterial;
-  body: Mesh;
+  mesh: Mesh<PlaneGeometry, ShaderMaterial>;
+  dots: Mesh<PlaneGeometry, ShaderMaterial>[];
   high: number;
   home: Vector3;
-  mid: Vector3;
-  dots: { side: -1 | 1; k: number; material: ShaderMaterial }[];
+  when: number;
+  at: Vector3;
+  scale: number;
 }
 
+/** A small workflow in the dark. Threads lead from node to node and into the phone; then three nodes settle on its page. */
 export class Graph {
   readonly group = new Group();
-  private plates: Plate[] = [];
+  private nodes: Node[] = [];
   private plan = wide;
-  /** The nodes that leave the window, from the left to the right: the words need the place. */
-  private order: Name[] = [];
-  private cables!: Mesh<InstancedBufferGeometry, ShaderMaterial>;
+  private threads!: Mesh<InstancedBufferGeometry, ShaderMaterial>;
   private from!: InstancedBufferAttribute;
   private to!: InstancedBufferAttribute;
-  private lit!: InstancedBufferAttribute;
+  private part!: InstancedBufferAttribute;
+  private size = 1;
   private readonly target = new Vector3();
-  private readonly turn = new Quaternion();
-  private readonly rest = new Quaternion();
+  private readonly side = new Vector3();
 
+  /** @param wideAs the width of a card on the phone's page, in units of the stage */
   constructor(
     private readonly map: Texture,
-    private readonly metal: Material,
+    private readonly wideAs: number,
   ) {}
 
-  /** Builds the nodes for this shape of window and puts them where `spot` says. */
-  layout(upright: boolean, spot: (u: number, v: number, depth: number) => Vector3) {
+  /** Puts the nodes where the window has room for them; `spot` turns a place in the window into one on the stage. */
+  layout(upright: boolean, window: { width: number; height: number }, spot: (x: number, y: number) => Vector3) {
     const plan = upright ? tall : wide;
-    if (plan !== this.plan || !this.plates.length) this.build((this.plan = plan));
-    for (const p of this.plates) {
-      const [u, v, z] = plan.at[p.name]!;
-      p.home.copy(spot(u, v, z));
+    if (plan !== this.plan || !this.nodes.length) this.build((this.plan = plan));
+    const across = spot(1, 0.5).distanceTo(spot(0, 0.5));
+    const down = spot(0.5, 1).distanceTo(spot(0.5, 0));
+    this.size = Math.min(plan.size[0] * across, plan.size[1] * down) / this.wideAs;
+    for (const n of this.nodes) {
+      const [x, y] = plan.at[n.name]!;
+      n.home.copy(spot(x, y));
     }
+    this.threads.material.uniforms.window.value = [window.width, window.height];
   }
 
   private build(plan: Plan) {
     this.group.clear();
-    this.order = (Object.keys(plan.at) as Name[]).filter((n) => !PINNED[n]).sort((a, b) => plan.at[a]![0] - plan.at[a]![1] * 0.2 - (plan.at[b]![0] - plan.at[b]![1] * 0.2));
-    this.plates = (Object.keys(plan.at) as Name[]).map((name) => {
-      const high = WIDE * faces[name].ratio;
-      const group = new Group();
-      const face = new ShaderMaterial({
-        vertexShader: faceVertex,
-        fragmentShader: faceFragment,
-        transparent: true,
-        uniforms: {
-          map: { value: this.map },
-          rect: { value: new Vector4(...faces[name].uv) },
-          size: { value: [WIDE, high] },
-          light: { value: 1 },
-          ring: { value: 0 },
-          blank: { value: 0 },
-          gone: { value: 0 },
-          glow: { value: 0 },
-        },
+    const dot = new PlaneGeometry(0.03, 0.03);
+    this.nodes = (Object.keys(plan.at) as Name[]).map((name) => {
+      const f = face(name);
+      const high = this.wideAs * f.ratio;
+      const mesh = new Mesh(
+        new PlaneGeometry(1, 1),
+        new ShaderMaterial({
+          vertexShader: faceVertex,
+          fragmentShader: faceFragment,
+          transparent: true,
+          depthWrite: false,
+          uniforms: { map: { value: this.map }, rect: { value: new Vector4(...f.uv) }, size: { value: [this.wideAs, high] }, light: { value: 1 }, seen: { value: 0 }, rim: { value: 1 } },
+        }),
+      );
+      mesh.renderOrder = 6;
+      const ends = new Map<string, [number, number]>();
+      for (const [a, i, b, j] of plan.links) {
+        if (a === name) ends.set(`1${i}`, [1, i]);
+        if (b === name) ends.set(`0${j}`, [-1, j]);
+      }
+      const dots = [...ends.values()].map(([side, y]) => {
+        const m = new Mesh(dot, new ShaderMaterial({ vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`, fragmentShader: dotFragment, transparent: true, depthWrite: false, uniforms: { light: { value: 1 } } }));
+        m.position.set((side * this.wideAs) / 2, high * (0.5 - y), 0.004);
+        m.renderOrder = 7;
+        mesh.add(m);
+        return m;
       });
-      const front = new Mesh(new PlaneGeometry(1, 1), face);
-      front.renderOrder = 6;
-      const body = new Mesh(slab(WIDE - 0.004, high - 0.004, 0.05, 0.056, 0.012), this.metal);
-      body.position.z = -0.004;
-      group.add(body, front);
-      const [left, right] = PORTS[name] ?? [1, 1];
-      const dots: Plate['dots'] = [];
-      for (const [side, count] of [
-        [-1, left],
-        [1, right],
-      ] as const)
-        for (let k = 0; k < count; k++) {
-          const material = new ShaderMaterial({
-            vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
-            fragmentShader: dotFragment,
-            transparent: true,
-            uniforms: { light: { value: 1 } },
-          });
-          const dot = new Mesh(new PlaneGeometry(0.036, 0.036), material);
-          dot.position.set((side * WIDE) / 2, high / 2 - 0.104 - k * 0.128, 0.008);
-          dot.renderOrder = 8;
-          group.add(dot);
-          dots.push({ side, k, material });
-        }
-      this.group.add(group);
-      return { name, group, face, body, high, home: new Vector3(), mid: new Vector3(), dots };
+      this.group.add(mesh);
+      return { name, mesh, dots, high, home: new Vector3(), when: plan.at[name]![2], at: new Vector3(), scale: 1 };
     });
-
     const n = plan.links.length;
     const g = new InstancedBufferGeometry();
-    const steps = 72;
+    const steps = 64;
     const position: number[] = [];
     const index: number[] = [];
     for (let i = 0; i <= steps; i++) {
@@ -275,112 +171,73 @@ export class Graph {
     g.setIndex(index);
     g.setAttribute('from', (this.from = new InstancedBufferAttribute(new Float32Array(n * 3), 3)));
     g.setAttribute('to', (this.to = new InstancedBufferAttribute(new Float32Array(n * 3), 3)));
-    g.setAttribute('lit', (this.lit = new InstancedBufferAttribute(new Float32Array(n * 4), 4)));
+    g.setAttribute('part', (this.part = new InstancedBufferAttribute(new Float32Array(n * 2), 2)));
     g.instanceCount = n;
-    this.cables = new Mesh(g, new ShaderMaterial({ vertexShader: cableVertex, fragmentShader: cableFragment, transparent: true, depthWrite: false, side: 2, uniforms: { width: { value: 0.0135 }, glow: { value: 0 } } }));
-    this.cables.frustumCulled = false;
-    this.cables.renderOrder = 5;
-    this.group.add(this.cables);
+    this.threads = new Mesh(g, new ShaderMaterial({ vertexShader: threadVertex, fragmentShader: threadFragment, transparent: true, depthWrite: false, depthTest: false, side: 2, uniforms: { window: { value: [1, 1] }, light: { value: 1 } } }));
+    this.threads.frustumCulled = false;
+    this.threads.renderOrder = 5;
+    this.group.add(this.threads);
   }
 
   /**
-   * @param show 0…1 the nodes come out of the dark
-   * @param run 0…1 the light runs through the cables
-   * @param cut 0…1 the cables let go
-   * @param fly 0…1 the nodes find their place on the page
-   * @param point the place on the phone's screen, in points, and its direction
+   * @param grow 0…1 node after node comes out of the dark, and the threads between them
+   * @param leave 0…1 the threads run into the phone, and what is not pinned goes dark
+   * @param land 0…1 the pinned nodes settle on the page, one after the other
+   * @param point a place on the phone's screen, in points
    */
-  update(v: { show: number; run: number; cut: number; fly: number; time: number }, point: (x: number, y: number, lift: number, out: Vector3) => void, facing: Quaternion, scale: number) {
-    this.group.visible = v.show > 0.001 && v.fly < 1;
+  update(v: { grow: number; leave: number; land: number; shown: number }, point: (x: number, y: number, lift: number, out: Vector3) => void, facing: Quaternion) {
+    this.group.visible = v.grow > 0.001 && v.shown > 0.001;
     if (!this.group.visible) return;
-    const { size, light, links, arch } = this.plan;
-    for (const p of this.plates) {
-      const pinned = PINNED[p.name];
-      const u = p.face.uniforms;
-      const arrive = light[p.name]!;
-      const lit = smooth(seg(v.run, arrive - 0.04, arrive + 0.05));
-      const flash = v.run > arrive ? Math.exp(-(v.run - arrive) / 0.09) : 0;
-      const g = p.group;
-      const sway = 0.022;
-      const phase = p.home.x * 1.7 + p.home.y;
-      const s = v.time;
-      p.mid.copy(p.home);
-      p.mid.x += Math.sin(s * 0.5 + phase) * sway;
-      p.mid.y += Math.sin(s * 0.63 + phase * 2) * sway;
-      this.rest.setFromAxisAngle(this.target.set(0.25, 1, 0).normalize(), 0.12 + Math.sin(s * 0.4 + phase) * 0.03);
+    for (const n of this.nodes) {
+      const order = LANDS.indexOf(n.name);
+      const seen = smooth(seg(v.grow, n.when, n.when + 0.3));
+      const u = n.mesh.material.uniforms;
       let gone = 0;
-      let blank = 0;
-      let ring = 0;
-      if (pinned) {
-        const [x, y] = pinned;
-        const order = this.plan.order[p.name]!;
-        const start = 0.03 + order * 0.2;
-        const k = seg(v.fly, start, start + 0.42);
-        const lift = spring(seg(v.fly, 0, 0.3), 0.7, 0.9);
-        ring = smooth(seg(v.cut, 0.3 + order * 0.1, 0.8 + order * 0.1)) * (1 - smooth(seg(v.fly, start + 0.4, start + 0.52)));
-        p.mid.z += 0.55 * lift;
+      let k = 0;
+      n.at.copy(n.home);
+      if (order >= 0) {
+        // They overlap a little: the next one sets out while the one before comes to rest.
+        k = seg(v.land, order * 0.24, order * 0.24 + 0.52);
         const t = smoother(k);
-        point(x, y, 0.1 - 0.074 * slow(seg(v.fly, start + 0.36, start + 0.46)), this.target);
-        const cx = lerp(p.mid.x, this.target.x, arch[0]);
-        const cy = lerp(p.mid.y, this.target.y, 0.55) + arch[1];
-        const cz = lerp(p.mid.z, this.target.z, 0.55) + arch[2];
-        const a = (1 - t) ** 2;
-        const b = 2 * t * (1 - t);
-        const c = t * t;
-        g.position.set(p.mid.x * a + cx * b + this.target.x * c, p.mid.y * a + cy * b + this.target.y * c, p.mid.z * a + cz * b + this.target.z * c);
-        g.quaternion.slerpQuaternions(this.rest, facing, smooth(k));
-        g.scale.setScalar(lerp(size, scale / WIDE, smooth(k)));
-        blank = smooth(seg(v.fly, start + 0.39, start + 0.45));
-        gone = smooth(seg(v.fly, start + 0.45, start + 0.55));
+        const [x, y] = face(n.name).at!;
+        point(x, y, lerp(0.14, 0.0032 + order * 0.0004, smooth(seg(t, 0.55, 1))), this.target);
+        n.at.lerpVectors(n.home, this.target, t);
+        n.at.y += Math.sin(Math.PI * t) * 0.1;
+        n.scale = lerp(this.size, 1, t);
       } else {
-        const start = 0.3 * (this.order.indexOf(p.name) / Math.max(1, this.order.length - 1));
-        const k = seg(v.fly, start, start + 0.34);
-        const t = smoother(k);
-        point(LAYERS[0], LAYERS[1], 0.05, this.target);
-        const cx = lerp(p.mid.x, this.target.x, 0.5);
-        const cy = lerp(p.mid.y, this.target.y, 0.35) - 0.2;
-        const cz = lerp(p.mid.z, this.target.z, 0.5) + 0.8;
-        const a = (1 - t) ** 2;
-        const b = 2 * t * (1 - t);
-        const c = t * t;
-        g.position.set(p.mid.x * a + cx * b + this.target.x * c, p.mid.y * a + cy * b + this.target.y * c, p.mid.z * a + cz * b + this.target.z * c);
-        g.quaternion.slerpQuaternions(this.rest, facing, smooth(k));
-        g.scale.setScalar(size * lerp(1, 0.035, fast(k, 1.6)));
-        gone = smooth(seg(v.fly, start + 0.3, start + 0.345));
+        n.scale = this.size;
+        gone = smooth(seg(v.leave, n.when * 0.5, n.when * 0.5 + 0.6));
       }
-      g.position.z -= (1 - fast(v.show)) * 1.6;
-      u.light.value = v.show * (0.36 + 0.64 * lit + 0.6 * flash);
-      u.ring.value = ring;
-      u.blank.value = blank;
-      // They come out of the dark as light, not as black plates.
-      const there = smooth(seg(v.show, 0, 0.55));
-      u.gone.value = 1 - (1 - gone) * there;
-      g.visible = gone < 1;
-      p.body.visible = blank < 0.5 && gone < 0.5 && there > 0.98;
-      for (const d of p.dots) d.material.uniforms.light.value = v.show * (1 - blank) * (1 - smooth(seg(v.cut, 0.6, 1)) * (pinned ? 1 : 0));
-      g.updateMatrixWorld(true);
+      n.mesh.position.copy(n.at);
+      n.mesh.quaternion.copy(facing);
+      n.mesh.scale.setScalar(n.scale);
+      u.light.value = 1;
+      u.seen.value = seen * (1 - gone) * v.shown;
+      u.rim.value = 1 - smooth(seg(k, 0.6, 1));
+      n.mesh.visible = u.seen.value > 0.002;
+      const dots = seen * (1 - gone) * (1 - smooth(seg(v.leave, 0.35, 0.9))) * (1 - smooth(seg(k, 0, 0.2)));
+      for (const d of n.dots) (d.material.uniforms.light.value = dots), (d.visible = dots > 0.01);
     }
-    const find = (name: Name) => this.plates.find((p) => p.name === name)!;
-    links.forEach(([a, i, b, j], n) => {
+    const find = (name: string) => this.nodes.find((p) => p.name === name)!;
+    this.plan.links.forEach(([a, i, b, j], n) => {
       const A = find(a);
-      const B = find(b);
-      this.target.set(WIDE / 2, A.high / 2 - 0.104 - i * 0.128, 0.006).applyMatrix4(A.group.matrixWorld);
-      this.from.setXYZ(n, this.target.x, this.target.y, this.target.z);
-      this.target.set(-WIDE / 2, B.high / 2 - 0.104 - j * 0.128, 0.006).applyMatrix4(B.group.matrixWorld);
-      this.to.setXYZ(n, this.target.x, this.target.y, this.target.z);
-      const T0 = light[a]! + 0.02;
-      const T1 = Math.max(light[b]! + 0.005, T0 + 0.1);
-      const cut = slow(clamp(v.cut * 1.5 - n * 0.03), 2) * 1.02;
-      this.lit.setXYZW(n, v.cut > 0 ? cut : 0, 1.02 * smooth(seg(v.run, T0, T1)), 0.95, v.show);
+      const end = (o: Node, side: number, y: number) => this.side.set((side * this.wideAs) / 2, o.high * (0.5 - y), 0.002).multiplyScalar(o.scale).applyQuaternion(facing).add(o.home);
+      end(A, 1, i);
+      this.from.setXYZ(n, this.side.x, this.side.y, this.side.z);
+      const T0 = A.when + 0.16;
+      let T1 = 1;
+      if (b === 'phone') {
+        point(-9, face('sampler').at![1], -0.02, this.side);
+      } else {
+        const B = find(b);
+        T1 = B.when + 0.18;
+        end(B, -1, j);
+      }
+      this.to.setXYZ(n, this.side.x, this.side.y, this.side.z);
+      const off = b === 'phone' ? 0.42 : T0 * 0.4;
+      this.part.setXY(n, 1.02 * smooth(seg(v.leave, off, off + 0.5)), smooth(seg(v.grow, T0, Math.max(T1, T0 + 0.12))));
     });
-    this.from.needsUpdate = this.to.needsUpdate = this.lit.needsUpdate = true;
-  }
-
-  set glow(on: boolean) {
-    for (const p of this.plates) {
-      p.face.uniforms.glow.value = on ? 1 : 0;
-      for (const d of p.dots) d.material.visible = !on;
-    }
-    if (this.cables) this.cables.material.uniforms.glow.value = on ? 1 : 0;
+    this.threads.material.uniforms.light.value = v.shown;
+    this.from.needsUpdate = this.to.needsUpdate = this.part.needsUpdate = true;
   }
 }
