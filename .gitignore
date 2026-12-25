@@ -40,10 +40,6 @@ yarn-error.*
 /output/
 /apps/react-native/output/
 
-# Docs (VitePress)
-docs/.vitepress/dist
-docs/.vitepress/cache
-
 # Fastlane (apps/react-native/fastlane)
 /apps/react-native/fastlane/report.xml
 /apps/react-native/fastlane/Preview.html
