@@ -9,6 +9,7 @@
 .head .lead { margin-top: 2rem; max-width: 44rem; font-size: 1.25rem; line-height: 1.55; }
 .text :is(h1, h2, h3) { font-weight: 400; }
 .text h1 { font-size: clamp(3.25rem, 5.4vw, 4.875rem); line-height: 1.02; letter-spacing: -0.042em; }
+:lang(zh) .text h1 { line-height: 1.14; }
 .text h1 span { display: inline-block; white-space: pre-wrap; }
 :lang(zh) :is(h1, h2) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
 .text :is(p, li) { color: var(--soft); line-height: 1.6; text-wrap: pretty; }

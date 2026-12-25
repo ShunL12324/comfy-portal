@@ -18,6 +18,8 @@
 .places a[aria-current] { color: var(--ink); }
 .guide :is(h1, h2, h3) { font-weight: 400; }
 .guide h1 { font-size: clamp(3.25rem, 5.4vw, 4.875rem); line-height: 1.02; letter-spacing: -0.042em; }
+/* Chinese characters fill the line from top to bottom: set as tight as the English headings, the tail of a y stands on the character below it. */
+:lang(zh) .guide h1 { line-height: 1.14; }
 .guide h1 span, .next h2 span { display: inline-block; white-space: pre-wrap; }
 :lang(zh) :is(h1, h2, h3) { font-feature-settings: 'halt'; letter-spacing: -0.01em; }
 :lang(zh) :is(h1, h2) .stop:not(:last-child) { margin-right: 0.14em; }
@@ -160,6 +162,7 @@ html:not(.js) :is(.switch, .field, [data-copy]) { display: none; }
 
 .next { min-height: 100svh; padding: 8rem 0 9rem; display: flex; flex-direction: column; justify-content: center; }
 .guide .next h2 { font-size: clamp(2.5rem, 4.3vw, 3.875rem); line-height: 1.04; }
+:lang(zh) .next h2 { line-height: 1.14; }
 .next h2 + p { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
 .next .link { font-size: 1.0625rem; }
 

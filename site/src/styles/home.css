@@ -37,6 +37,7 @@
 
 .open .words { inset: 0 var(--edge) auto; padding-top: clamp(5.5rem, 14.5svh, 9.5rem); text-align: center; display: flex; flex-direction: column; align-items: center; }
 .open h1 { font-size: clamp(3rem, min(6.1vw, 10svh), 5.625rem); line-height: 1; letter-spacing: -0.046em; }
+:lang(zh) .open h1 { line-height: 1.14; }
 .open .words p { margin-top: 1.625rem; }
 /* Until 2.0 is out. */
 .open .words .soon { margin-top: 1.25rem; font-size: 0.9375rem; color: var(--faint); }
