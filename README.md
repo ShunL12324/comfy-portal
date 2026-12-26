@@ -1,9 +1,9 @@
 <div align="center">
-  <a href="https://comfyportal.com/#film"><img src="repo-assets/readme/film.webp" width="100%" alt="The app icon opens into rings of light, a portrait takes shape out of noise, and pictures gather around it. Opens the film."></a>
+  <a href="https://comfyportal.com/#film"><img src="https://comfyportal.com/readme/film.webp" width="100%" alt="The app icon opens into rings of light, a portrait takes shape out of noise, and pictures gather around it. Opens the film."></a>
   <h1>Comfy Portal</h1>
   <p><b>ComfyUI on iPhone and iPad</b></p>
   <p>
-    <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="repo-assets/badges/app-store.svg" alt="Download on the App Store" height="44"></a>
+    <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="https://comfyportal.com/app-store.svg" alt="Download on the App Store" height="44"></a>
     <br><sub>Version 2.0 is coming soon. The App Store has 1.1.0 today.</sub>
   </p>
   <p>
@@ -23,9 +23,9 @@ You need your own ComfyUI server. The app does not include one, and it contains 
 Pin the settings you use and leave the rest out of sight. Prompts, models, sizes, seeds and images each have a control made for them. Follow each step of a run, with a preview when your server provides one, and line up several runs in the queue.
 
 <p align="center">
-  <img src="repo-assets/readme/01-in-your-hand-en.webp" width="32%" alt="The workflows on a server, the latest one with its picture on top">
-  <img src="repo-assets/readme/05-set-what-matters-en.webp" width="32%" alt="A workflow with its prompt, a dial for the steps, a LoRA and the Generate button">
-  <img src="repo-assets/readme/02-take-shape-en.webp" width="32%" alt="A portrait appears out of noise at step 15 of 20">
+  <img src="https://comfyportal.com/readme/01-in-your-hand-en.webp" width="32%" alt="The workflows on a server, the latest one with its picture on top">
+  <img src="https://comfyportal.com/readme/05-set-what-matters-en.webp" width="32%" alt="A workflow with its prompt, a dial for the steps, a LoRA and the Generate button">
+  <img src="https://comfyportal.com/readme/02-take-shape-en.webp" width="32%" alt="A portrait appears out of noise at step 15 of 20">
 </p>
 
 ## Every result, in order
@@ -33,7 +33,7 @@ Pin the settings you use and leave the rest out of sight. Prompts, models, sizes
 Images and videos in one gallery, sorted by date, each with the settings behind it. Leave the app during a run and find the results when you come back. Save them to Photos or share them.
 
 <p align="center">
-  <img src="repo-assets/readme/03-in-order-en.webp" width="97%" alt="The gallery on iPad, with images and videos sorted by date">
+  <img src="https://comfyportal.com/readme/03-in-order-en.webp" width="97%" alt="The gallery on iPad, with images and videos sorted by date">
 </p>
 
 ## Something fails? Ask the agent
@@ -41,8 +41,8 @@ Images and videos in one gallery, sorted by date, each with the settings behind 
 The agent finds out why a run failed, changes the workflow and checks the server. You can undo the edits it makes to a workflow. It works with the AI provider you choose, using your own API key. Keys and server tokens are kept in Keychain.
 
 <p align="center">
-  <img src="repo-assets/readme/06-ask-the-agent-en.webp" width="32%" alt="The agent finds a missing model, switches to another one and runs the workflow again">
-  <img src="repo-assets/readme/04-connect-en.webp" width="32%" alt="The list of servers, with the graphics memory of the one in use">
+  <img src="https://comfyportal.com/readme/06-ask-the-agent-en.webp" width="32%" alt="The agent finds a missing model, switches to another one and runs the workflow again">
+  <img src="https://comfyportal.com/readme/04-connect-en.webp" width="32%" alt="The list of servers, with the graphics memory of the one in use">
 </p>
 
 ## Coming in 2.0

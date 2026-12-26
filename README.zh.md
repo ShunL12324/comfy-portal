@@ -1,9 +1,9 @@
 <div align="center">
-  <a href="https://comfyportal.com/zh/#film"><img src="repo-assets/readme/film.webp" width="100%" alt="App 图标化为一圈圈光环，肖像从噪点中成形，作品环绕在它四周。点按可观看影片。"></a>
+  <a href="https://comfyportal.com/zh/#film"><img src="https://comfyportal.com/readme/film.webp" width="100%" alt="App 图标化为一圈圈光环，肖像从噪点中成形，作品环绕在它四周。点按可观看影片。"></a>
   <h1>Comfy Portal</h1>
   <p><b>ComfyUI，尽在 iPhone 与 iPad</b></p>
   <p>
-    <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="repo-assets/badges/app-store.svg" alt="在 App Store 下载" height="44"></a>
+    <a href="https://apps.apple.com/us/app/comfy-portal/id6741044736"><img src="https://comfyportal.com/app-store.svg" alt="在 App Store 下载" height="44"></a>
     <br><sub>2.0 即将推出，App Store 目前提供 1.1.0。</sub>
   </p>
   <p>
@@ -23,9 +23,9 @@ Comfy Portal 连接你自己的 [ComfyUI](https://github.com/comfyanonymous/Comf
 常用的参数固定在眼前，其余的收起来。提示词、模型、尺寸、种子、图片，各有顺手的控件。运行到哪一步，一目了然。服务器开启预览后，还能看着画面成形。多个任务依次排队，谁在等候，清清楚楚。
 
 <p align="center">
-  <img src="repo-assets/readme/01-in-your-hand-zh.webp" width="32%" alt="服务器上的工作流，最近使用的一个带着大图排在最前">
-  <img src="repo-assets/readme/05-set-what-matters-zh.webp" width="32%" alt="一个工作流：提示词、步数刻度、LoRA，以及 Generate 按钮">
-  <img src="repo-assets/readme/02-take-shape-zh.webp" width="32%" alt="一幅肖像从噪点中显现，进行到第 15 步，共 20 步">
+  <img src="https://comfyportal.com/readme/01-in-your-hand-zh.webp" width="32%" alt="服务器上的工作流，最近使用的一个带着大图排在最前">
+  <img src="https://comfyportal.com/readme/05-set-what-matters-zh.webp" width="32%" alt="一个工作流：提示词、步数刻度、LoRA，以及 Generate 按钮">
+  <img src="https://comfyportal.com/readme/02-take-shape-zh.webp" width="32%" alt="一幅肖像从噪点中显现，进行到第 15 步，共 20 步">
 </p>
 
 ## 每一幅作品，井然有序
@@ -33,7 +33,7 @@ Comfy Portal 连接你自己的 [ComfyUI](https://github.com/comfyanonymous/Comf
 图片与视频同在一处，按日期排好。每件作品用了什么参数，随时可查。运行时离开 App 也无妨，回来时，结果已在等你。存到照片，或分享出去。
 
 <p align="center">
-  <img src="repo-assets/readme/03-in-order-zh.webp" width="97%" alt="iPad 上的图库，图片与视频按日期排列">
+  <img src="https://comfyportal.com/readme/03-in-order-zh.webp" width="97%" alt="iPad 上的图库，图片与视频按日期排列">
 </p>
 
 ## 出了状况？问问 Agent
@@ -41,8 +41,8 @@ Comfy Portal 连接你自己的 [ComfyUI](https://github.com/comfyanonymous/Comf
 它会查明运行为何失败，修改工作流，查看服务器状态。它对工作流的改动，可以撤销。AI 服务商由你选择，使用你自己的 API 密钥。令牌与密钥，存于钥匙串。
 
 <p align="center">
-  <img src="repo-assets/readme/06-ask-the-agent-zh.webp" width="32%" alt="Agent 发现缺少模型，换上另一个，并重新运行">
-  <img src="repo-assets/readme/04-connect-zh.webp" width="32%" alt="服务器列表，以及当前服务器的显存用量">
+  <img src="https://comfyportal.com/readme/06-ask-the-agent-zh.webp" width="32%" alt="Agent 发现缺少模型，换上另一个，并重新运行">
+  <img src="https://comfyportal.com/readme/04-connect-zh.webp" width="32%" alt="服务器列表，以及当前服务器的显存用量">
 </p>
 
 ## 2.0 即将推出
