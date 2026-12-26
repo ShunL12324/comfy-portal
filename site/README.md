@@ -15,3 +15,4 @@ pnpm build && python3 scripts/check.py    # links, anchors, addresses, the words
 - **The home page** is one 3D stage that is played by scrolling. `src/stage/score.ts` says where everything is at each moment, `src/scripts/home.ts` ties it to the page. With reduced motion, or without scripts, each act is a picture.
 - **Fonts** hold only the Chinese characters the site uses. Run `scripts/fonts.py` when the Chinese words change.
 - **Pictures** come from the other files in `scripts/`; each one says at its top what it makes and when to run it again.
+- **`public/readme/`** holds the pictures of the repository's READMEs and issue forms. They are here because GitHub often fails to load pictures from a repository. The pages of the site don't use them.

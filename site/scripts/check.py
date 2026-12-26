@@ -1,6 +1,7 @@
 """check.py: looks through the built site (dist). Every link inside it must lead somewhere, also to the place on the page it names; the words
-of the privacy policy and the terms must be those of docs/*.md, one by one; and the addresses the apps and App Store Connect use must be there."""
-import os, re, sys
+of the privacy policy and the terms must be those of docs/*.md, one by one; and the addresses that the apps, App Store Connect, the READMEs
+and the issue forms use must be there."""
+import glob, os, re, sys
 from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlparse
@@ -48,6 +49,11 @@ for name, p in sorted(pages.items()):
         if new not in p.ids: wrong.append(f'{name}: an old name leads to {new}, which is not there')
 for n in NEEDED:
     if not there(n): wrong.append(f'{n} is missing')
+# The READMEs and the issue forms show pictures of this site and lead to its pages.
+for f in glob.glob(f'{HERE}/../../README*.md') + glob.glob(f'{HERE}/../../.github/ISSUE_TEMPLATE/*.yml'):
+    for a in re.findall(SITE + r'''([^\s"'<>)\]]*)''', open(f, encoding='utf-8').read()):
+        links += 1; path, _, place = a.partition('#'); to = there(unquote(path))
+        if not to or place and to in pages and unquote(place) not in pages[to].ids: wrong.append(f'{os.path.basename(f)}: {SITE}{a} leads nowhere')
 # The former address may stand nowhere, and the map for search engines names every page once.
 for d, _, fs in os.walk(DIST):
     for f in fs:
